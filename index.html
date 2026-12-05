@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio Ilay</title>
+<meta name="description" content="Studio Ilay: four small mobile games you can play in your browser.">
+<meta name="theme-color" content="#0d0b14">
+<style>
+  :root {
+    --bg: #0d0b14; --panel: #17141f; --line: #2a2536; --text: #f4f1fa; --dim: #a59fb3;
+    --accent: #ffb547; --accent2: #ff5f8a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 56px 0 28px; }
+  .mark { display: inline-flex; align-items: center; gap: 12px; }
+  .logo { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #1a0f12; font-weight: 900; font-size: 22px; }
+  h1 { margin: 0; font-size: clamp(34px, 6vw, 56px); letter-spacing: -0.02em; line-height: 1.05; }
+  .tag { color: var(--dim); margin: 14px 0 0; font-size: 18px; max-width: 560px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; padding: 12px 0 56px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+    display: flex; flex-direction: column; transition: transform .18s ease, border-color .18s ease; }
+  .card:hover { transform: translateY(-3px); border-color: #423a55; }
+  .shot { position: relative; aspect-ratio: 9 / 13; overflow: hidden; background: #000; display: block; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
+  .badge { position: absolute; top: 12px; left: 12px; font-size: 12px; font-weight: 700; letter-spacing: .02em;
+    background: rgba(13, 11, 20, .78); border: 1px solid rgba(255,255,255,.14); padding: 4px 9px; border-radius: 999px; }
+  .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .kind { color: var(--accent); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+  h2 { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
+  .body p { margin: 0; color: var(--dim); font-size: 15px; flex: 1; }
+  .actions { display: flex; gap: 8px; margin-top: 8px; }
+  .btn { flex: 1; text-align: center; text-decoration: none; font-weight: 700; font-size: 15px; padding: 11px 12px;
+    border-radius: 12px; border: 1px solid transparent; background: var(--text); color: var(--bg); }
+  .btn:hover { background: #fff; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); flex: 0 0 auto; }
+  .btn.ghost:hover { border-color: #5a5070; }
+  footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; padding: 22px 0 40px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mark"><div class="logo">I</div><h1>Studio Ilay</h1></div>
+    <p class="tag">Small one-thumb games built for the Throne app. Every one plays in your browser, best on a phone.</p>
+  </header>
+
+  <main class="grid">
+    <article class="card">
+      <a class="shot" href="powder-dash/">
+        <img src="img/powder-dash.jpg" alt="Powder Dash: a snowboarder riding down a snowy mountain run" loading="lazy">
+        <span class="badge">3D &middot; 130 MB</span>
+      </a>
+      <div class="body">
+        <div class="kind">Endless runner</div>
+        <h2>Powder Dash</h2>
+        <p>Snowboard down the mountain: swipe between lanes, duck the gates and jump for style in the air.</p>
+        <div class="actions"><a class="btn" href="powder-dash/">Play</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="shot" href="https://ilay-asayag.github.io/throne-rock-play/">
+        <img src="img/throne-rock.jpg" alt="Throne Rock: four glowing lanes with chord tiles" loading="lazy">
+      </a>
+      <div class="body">
+        <div class="kind">Rhythm</div>
+        <h2>Throne Rock</h2>
+        <p>Every tap plays the chord. Hit the tiles on the beat, hold the long ones and slide between lanes.</p>
+        <div class="actions"><a class="btn" href="https://ilay-asayag.github.io/throne-rock-play/">Play</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="shot" href="sky-swish/">
+        <img src="img/sky-swish.jpg" alt="Sky Swish: a winged basketball on fire dropping through a hoop over a city skyline" loading="lazy">
+        <span class="badge">New</span>
+      </a>
+      <div class="body">
+        <div class="kind">Arcade</div>
+        <h2>Sky Swish</h2>
+        <p>Flap a winged basketball over the city and drop it through every hoop. Clean swishes in a row set it on fire.</p>
+        <div class="actions">
+          <a class="btn" href="sky-swish/">Play</a>
+          <a class="btn ghost" href="sky-swish/#settings">Settings</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="shot" href="spin-strike/">
+        <img src="img/spin-strike.jpg" alt="Spin Strike: knives stuck in a spinning wooden wheel with apples on the rim" loading="lazy">
+        <span class="badge">New</span>
+      </a>
+      <div class="body">
+        <div class="kind">Arcade</div>
+        <h2>Spin Strike</h2>
+        <p>Throw knives into a spinning wheel that brakes and whips back. Hit another knife and the wheel breaks. Beat the boss.</p>
+        <div class="actions"><a class="btn" href="spin-strike/">Play</a></div>
+      </div>
+    </article>
+  </main>
+
+  <footer>Studio Ilay &middot; prototypes made at Play Perfect</footer>
+</div>
+</body>
+</html>

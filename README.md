@@ -1,0 +1,15 @@
+# Studio Ilay
+
+**https://ilay-asayag.github.io/studio-ilay/**
+
+A landing page for four small games, all playable in the browser:
+
+- **Powder Dash** (`powder-dash/`): the Unity WebGL build. The data file is stored gzipped in pieces (GitHub's
+  100 MB file limit); the page joins and unzips them in the browser before Unity reads them.
+- **Throne Rock**: links to https://ilay-asayag.github.io/throne-rock-play/.
+- **Sky Swish** (Floppy Dunk, `sky-swish/`): a settings page with switches for hearts, boosters, tricky hoops,
+  combo scoring, solid made hoops, starting balls, the glider, see-through hoops and the bot. It opens
+  https://ilay-asayag.github.io/floppy-dunk/ with the matching URL switches and remembers the choices.
+- **Spin Strike** (Knife Storm, `spin-strike/`): the Unity WebGL build.
+
+Compiled builds and static pages only; no source code.

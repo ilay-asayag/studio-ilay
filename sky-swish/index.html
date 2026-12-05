@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sky Swish · Settings · Studio Ilay</title>
+<meta name="theme-color" content="#0d0b14">
+<style>
+  :root { --bg: #0d0b14; --panel: #17141f; --line: #2a2536; --text: #f4f1fa; --dim: #a59fb3; --accent: #ffb547; --on: #3ddc84; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 620px; margin: 0 auto; padding: 20px 18px 48px; }
+  .back { color: var(--dim); text-decoration: none; font-size: 14px; }
+  .back:hover { color: var(--text); }
+  .hero { display: flex; gap: 16px; align-items: center; margin: 18px 0 22px; }
+  .hero img { width: 84px; height: 120px; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); }
+  h1 { margin: 0; font-size: 32px; letter-spacing: -0.02em; line-height: 1.1; }
+  .hero p { margin: 6px 0 0; color: var(--dim); font-size: 15px; }
+  .play { display: block; width: 100%; text-align: center; text-decoration: none; font-weight: 800; font-size: 18px;
+    padding: 15px; border-radius: 14px; background: var(--accent); color: #1a0f12; }
+  .play:hover { filter: brightness(1.06); }
+  .summary { color: var(--dim); font-size: 13px; text-align: center; margin: 8px 0 26px; min-height: 20px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); margin: 26px 0 8px; }
+  .group { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .row { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-top: 1px solid var(--line); cursor: pointer; }
+  .row:first-child { border-top: 0; }
+  .row .txt { flex: 1; }
+  .row b { display: block; font-size: 16px; font-weight: 650; }
+  .row span { display: block; color: var(--dim); font-size: 13.5px; line-height: 1.4; margin-top: 2px; }
+  .switch { position: relative; width: 50px; height: 30px; flex: 0 0 auto; }
+  .switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .switch i { position: absolute; inset: 0; border-radius: 999px; background: #3a3448; transition: background .15s; pointer-events: none; }
+  .switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%;
+    background: #fff; transition: transform .15s; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+  .switch input:checked + i { background: var(--on); }
+  .switch input:checked + i::after { transform: translateX(20px); }
+  .switch input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .stepper { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+  .stepper button { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: #221e2c;
+    color: var(--text); font-size: 18px; cursor: pointer; }
+  .stepper button:disabled { opacity: .35; cursor: default; }
+  .stepper output { min-width: 26px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .tools { display: flex; gap: 8px; margin-top: 22px; }
+  .tools button { flex: 1; padding: 11px; border-radius: 12px; border: 1px solid var(--line); background: transparent;
+    color: var(--text); font: inherit; font-weight: 650; cursor: pointer; }
+  .tools button:hover { border-color: #5a5070; }
+  .link { margin-top: 12px; font: 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--dim);
+    word-break: break-all; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">&larr; Studio Ilay</a>
+
+  <div class="hero">
+    <img src="../img/sky-swish.jpg" alt="">
+    <div>
+      <h1>Sky Swish</h1>
+      <p>Tap to flap. Drop the ball through every hoop; a clean swish scores more, and clean swishes in a row set it on fire.</p>
+    </div>
+  </div>
+
+  <a class="play" id="play" href="#">Play</a>
+  <div class="summary" id="summary"></div>
+
+  <section id="settings">
+    <h2>Rules</h2>
+    <div class="group">
+      <label class="row"><div class="txt"><b>Hearts</b><span>Hearts on the course. Every 3 you collect earn an extra ball (up to 3 extra). Off: one ball, the first mistake ends the run.</span></div>
+        <div class="switch"><input type="checkbox" data-key="lives" data-default="1"><i></i></div></label>
+      <label class="row"><div class="txt"><b>Boosters</b><span>Shield (blocks one mistake) and x2 (doubles your next 5 baskets) between the hoops.</span></div>
+        <div class="switch"><input type="checkbox" data-key="boosters" data-default="1"><i></i></div></label>
+      <label class="row"><div class="txt"><b>Tricky hoops</b><span>Moving, tilted and upside-down hoops, saws on the rims and locked hoops as you go further. Off: plain hoops only.</span></div>
+        <div class="switch"><input type="checkbox" data-key="variety" data-default="1"><i></i></div></label>
+      <label class="row"><div class="txt"><b>Combo scoring</b><span>Clean baskets in a row pay 2, 4, 6, 8&hellip; Off: the classic doubling ladder.</span></div>
+        <div class="switch"><input type="checkbox" data-key="combo" data-default="1"><i></i></div></label>
+      <label class="row"><div class="txt"><b>Solid made hoops</b><span>A hoop you already scored still blocks the ball with its rim. Off: the ball passes through it.</span></div>
+        <div class="switch"><input type="checkbox" data-key="solid" data-default="0"><i></i></div></label>
+      <div class="row" style="cursor:default"><div class="txt"><b>Starting balls</b><span>Start with more balls, handy for seeing the later hoops.</span></div>
+        <div class="stepper"><button type="button" id="ballsDown" aria-label="Fewer balls">&minus;</button><output id="balls">1</output><button type="button" id="ballsUp" aria-label="More balls">+</button></div></div>
+    </div>
+
+    <h2>Look</h2>
+    <div class="group">
+      <label class="row"><div class="txt"><b>Play as the glider</b><span>Floppy Bird's pixel sugar glider instead of the ball. Same game, different look.</span></div>
+        <div class="switch"><input type="checkbox" data-key="skin" data-on="glider" data-default="0"><i></i></div></label>
+      <label class="row"><div class="txt"><b>See-through made hoops</b><span>A hoop you scored fades, so it's clear it is behind you.</span></div>
+        <div class="switch"><input type="checkbox" data-key="fade" data-default="1"><i></i></div></label>
+    </div>
+
+    <h2>Watch</h2>
+    <div class="group">
+      <label class="row"><div class="txt"><b>Watch the bot</b><span>The bot plays for you. Turn on more starting balls to see it go further.</span></div>
+        <div class="switch"><input type="checkbox" data-key="bot" data-default="0"><i></i></div></label>
+    </div>
+
+    <div class="tools">
+      <button type="button" id="reset">Reset to default</button>
+      <button type="button" id="copy">Copy link</button>
+    </div>
+    <div class="link" id="link"></div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var GAME = "https://ilay-asayag.github.io/floppy-dunk/";
+  var STORE = "studio-ilay.sky-swish.v1";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("input[data-key]"));
+  var ballsOut = document.getElementById("balls"), balls = 1;
+  var names = { lives: "hearts", boosters: "boosters", variety: "tricky hoops", combo: "combo scoring",
+    solid: "solid made hoops", skin: "glider", fade: "see-through hoops", bot: "bot" };
+
+  function load() {
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) {}
+    boxes.forEach(function (b) {
+      var k = b.dataset.key;
+      b.checked = k in saved ? !!saved[k] : b.dataset.default === "1";
+    });
+    balls = saved.balls >= 1 && saved.balls <= 9 ? saved.balls : 1;
+  }
+  function save() {
+    var s = { balls: balls };
+    boxes.forEach(function (b) { s[b.dataset.key] = b.checked; });
+    try { localStorage.setItem(STORE, JSON.stringify(s)); } catch (e) {}
+  }
+  function url() {
+    var q = [];
+    boxes.forEach(function (b) {
+      var def = b.dataset.default === "1";
+      if (b.checked === def) return; // only what differs from the game's defaults
+      var k = b.dataset.key;
+      if (k === "skin") q.push("skin=" + (b.checked ? "glider" : "ball"));
+      else q.push(k + "=" + (b.checked ? "1" : "0"));
+    });
+    if (balls !== 1) q.push("balls=" + balls);
+    return GAME + (q.length ? "?" + q.join("&") : "");
+  }
+  function render() {
+    ballsOut.textContent = balls;
+    document.getElementById("ballsDown").disabled = balls <= 1;
+    document.getElementById("ballsUp").disabled = balls >= 9;
+    var u = url();
+    document.getElementById("play").href = u;
+    document.getElementById("link").textContent = u;
+    var changed = [];
+    boxes.forEach(function (b) {
+      if (b.checked !== (b.dataset.default === "1")) changed.push((b.checked ? "" : "no ") + names[b.dataset.key]);
+    });
+    if (balls !== 1) changed.push(balls + " starting balls");
+    document.getElementById("summary").textContent = changed.length ? "Custom: " + changed.join(", ") : "Default settings";
+    save();
+  }
+
+  boxes.forEach(function (b) { b.addEventListener("change", render); });
+  document.getElementById("ballsDown").onclick = function () { if (balls > 1) { balls--; render(); } };
+  document.getElementById("ballsUp").onclick = function () { if (balls < 9) { balls++; render(); } };
+  document.getElementById("reset").onclick = function () {
+    boxes.forEach(function (b) { b.checked = b.dataset.default === "1"; });
+    balls = 1; render();
+  };
+  document.getElementById("copy").onclick = function () {
+    var btn = this, u = url();
+    var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy link"; }, 1400); };
+    if (navigator.clipboard) navigator.clipboard.writeText(u).then(done, function () { prompt("Copy this link:", u); });
+    else prompt("Copy this link:", u);
+  };
+
+  load(); render();
+})();
+</script>
+</body>
+</html>
