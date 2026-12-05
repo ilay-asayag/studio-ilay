@@ -1,8 +1,8 @@
-# Studio Ilay
+# Game Studio Hub
 
 **https://ilay-asayag.github.io/studio-ilay/**
 
-A landing page for four small games, all playable in the browser:
+A landing page (by Studio Ilay) for four small games, all playable in the browser:
 
 - **Powder Dash** (`powder-dash/`): the Unity WebGL build. The data file is stored gzipped in pieces (GitHub's
   100 MB file limit); the page joins and unzips them in the browser before Unity reads them.
@@ -13,3 +13,5 @@ A landing page for four small games, all playable in the browser:
 - **Spin Strike** (Knife Storm, `spin-strike/`): the Unity WebGL build.
 
 Compiled builds and static pages only; no source code.
+
+Ratings and reviews for the Play Perfect team live in a claude.ai page: https://claude.ai/artifact/GmNWp2tFnx1vXH1kw65rDA
