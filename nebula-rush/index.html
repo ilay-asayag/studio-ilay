@@ -55,7 +55,7 @@
         <img src="TemplateData/logo.png" alt="Nebula Rush">
         <p><b>Drag</b> anywhere (or use the arrow keys) to fly. Your guns fire on their own. Pick a challenge on the title screen: <b>Casual</b>, <b>Normal</b> or <b>Veteran</b>.</p>
         <p>Enemy squadrons swoop in on curved paths. A glow at an enemy's nose means it is about to fire &ndash; move. Every stage ends with a <b>boss</b>; hit its core when it opens for double damage.</p>
-        <p><b>Power-ups</b>: golden chevrons upgrade your gun (6 levels), and the green, orange and teal orbs add chain lightning, homing missiles or wing drones. Hearts, shields, x2 score and bombs too. <b>BOMB</b> (button or <kbd>Space</kbd>) wipes every bullet off the screen.</p>
+        <p><b>Power-ups</b>: golden chevrons upgrade your gun (up to level 4 in the first stage, 5 in the second, 6 in the last), and the green, orange and teal orbs add chain lightning, homing missiles or wing drones. Hearts, shields, x2 score and bombs too. <b>BOMB</b> (button or <kbd>Space</kbd>) wipes every bullet off the screen.</p>
         <p class="small">Switches: <a href="?diff=casual">casual</a> &middot; <a href="?diff=veteran">veteran</a> &middot; <a href="?curve=gentle">gentle curve</a> &middot; <a href="?curve=steep">steep curve</a> &middot; <a href="?stages=1">1 stage</a> &middot; <a href="?bot=1&amp;go=1">watch the bot</a> &middot; <a href="?seed=preview">fixed seed</a> &middot; <a href="?">default</a></p>
         <p class="small">A Play Perfect prototype. Unity WebGL build of the platform game package.</p>
     </div>
@@ -85,6 +85,7 @@
         status.textContent = "Could not start: " + message;
     });
 </script>
+<!-- Game Studio Hub leaderboard (served next to the game on studio-ilay; harmless 404 elsewhere). -->
 <script src="../lb.js" data-game="nebula-rush"></script>
 </body>
 </html>
