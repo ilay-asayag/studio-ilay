@@ -10,7 +10,7 @@ A landing page (by Studio Ilay) for four small games, all playable in the browse
 - **Sky Swish** (Floppy Dunk, `sky-swish/`): a settings page with switches for hearts, boosters, tricky hoops,
   combo scoring, solid made hoops, starting balls, the glider, see-through hoops and the bot. It opens
   https://ilay-asayag.github.io/floppy-dunk/ with the matching URL switches and remembers the choices.
-- **Spin Strike** (Knife Storm, `spin-strike/`): the Unity WebGL build.
+- **Knife Storm** (`spin-strike/`): the Unity WebGL build.
 
 Compiled builds and static pages only; no source code.
 

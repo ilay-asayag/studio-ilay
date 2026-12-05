@@ -6,9 +6,9 @@
         // iOS: game audio follows the ringer switch, like the native app.
         if (navigator.audioSession) { try { navigator.audioSession.type = 'ambient'; } catch (e) {} }
     </script>
-    <title>Spin Strike</title>
+    <title>Knife Storm</title>
     <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="description" content="Spin Strike: throw knives into spinning wheels. A Play Perfect prototype built in Unity.">
+    <meta name="description" content="Knife Storm: throw knives into spinning wheels. A Play Perfect prototype built in Unity.">
     <meta name="theme-color" content="#1a0c12">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="icon" href="TemplateData/favicon.png">
@@ -46,13 +46,13 @@
     <div id="frame">
         <canvas id="unity-canvas" tabindex="-1"></canvas>
         <div id="loader">
-            <img src="TemplateData/logo.png" alt="Spin Strike">
+            <img src="TemplateData/logo.png" alt="Knife Storm">
             <div id="bar"><div id="fill"></div></div>
             <div id="status">Sharpening knives…</div>
         </div>
     </div>
     <div id="side">
-        <img src="TemplateData/logo.png" alt="Spin Strike">
+        <img src="TemplateData/logo.png" alt="Knife Storm">
         <p><b>Tap</b> (or click / <kbd>Space</kbd>) to throw a knife into the spinning wheel. Every knife that sticks scores; quick throws build a <b>combo</b>.</p>
         <p>Hit a knife that is already in the wood and the <b>wheel breaks</b>. You have <b>3 wheels</b> (the last one is the <b>boss</b>). The wheel speeds up, slows down, brakes and <b>whips back the other way</b> &ndash; read it.</p>
         <p><b>Apples</b> pay more the <b>faster</b> you hit them. <b>Golden apple</b>: double knife points for a while. <b>Frost</b>: slows the wheel to a crawl. <b>Bomb</b>: blows nearby knives out of the wood. <b>Shield</b>: one free clash. Every 6 knives a new pickup appears; every 10 is a bonus.</p>
