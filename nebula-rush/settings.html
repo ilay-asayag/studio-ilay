@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nebula Rush · Settings</title>
+<link rel="icon" href="TemplateData/favicon.png">
+<style>
+  :root { color-scheme: dark; --ink: #eef6ff; --muted: #9fb3d9; --accent: #3fd0ff; --card: #0d1330; --line: #24305e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink);
+    background: radial-gradient(110% 70% at 50% 0%, #1c2a5a 0%, #0a0e28 55%, #04050f 100%); }
+  main { max-width: 520px; margin: 0 auto; padding: 28px 18px 40px; }
+  img.logo { width: 100%; max-width: 420px; display: block; margin: 0 auto 8px; }
+  h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 26px 0 10px; }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .row.two { grid-template-columns: repeat(2, 1fr); }
+  label { display: block; cursor: pointer; }
+  input { position: absolute; opacity: 0; pointer-events: none; }
+  .opt { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 12px 10px; text-align: center; transition: .15s; height: 100%; }
+  .opt b { display: block; font-size: 15px; }
+  .opt small { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+  input:checked + .opt { border-color: var(--accent); background: #13306a; box-shadow: 0 0 0 1px var(--accent) inset; }
+  .play { display: block; width: 100%; margin-top: 30px; padding: 16px; border: 0; border-radius: 14px; font-size: 18px; font-weight: 700; color: #04101f;
+    background: linear-gradient(90deg, #b06bff, var(--accent)); cursor: pointer; text-align: center; text-decoration: none; }
+  .note { color: var(--muted); font-size: 13px; text-align: center; margin-top: 14px; }
+  a.back { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="TemplateData/logo.png" alt="Nebula Rush">
+  <form id="f">
+    <h2>Difficulty</h2>
+    <div class="row">
+      <label><input type="radio" name="diff" value="casual"><div class="opt"><b>Casual</b><small>5 lives, 3 bombs, auto-bomb saves you</small></div></label>
+      <label><input type="radio" name="diff" value="normal" checked><div class="opt"><b>Normal</b><small>3 lives, 2 bombs</small></div></label>
+      <label><input type="radio" name="diff" value="veteran"><div class="opt"><b>Veteran</b><small>1 bomb, fast shots, a hit costs your guns</small></div></label>
+    </div>
+    <h2>Difficulty curve</h2>
+    <div class="row">
+      <label><input type="radio" name="curve" value="gentle"><div class="opt"><b>Gentle</b><small>climbs slowly over the run</small></div></label>
+      <label><input type="radio" name="curve" value="wave" checked><div class="opt"><b>Wave</b><small>builds to each boss, then a breather</small></div></label>
+      <label><input type="radio" name="curve" value="steep"><div class="opt"><b>Steep</b><small>hard from the start</small></div></label>
+    </div>
+    <h2>Stages (one boss each)</h2>
+    <div class="row">
+      <label><input type="radio" name="stages" value="1"><div class="opt"><b>1</b><small>about 1.5 min</small></div></label>
+      <label><input type="radio" name="stages" value="3" checked><div class="opt"><b>3</b><small>about 3 min</small></div></label>
+      <label><input type="radio" name="stages" value="6"><div class="opt"><b>6</b><small>marathon</small></div></label>
+    </div>
+    <h2>Who plays</h2>
+    <div class="row two">
+      <label><input type="radio" name="bot" value="0" checked><div class="opt"><b>Me</b></div></label>
+      <label><input type="radio" name="bot" value="1"><div class="opt"><b>Watch the bot</b></div></label>
+    </div>
+    <a class="play" id="go" href="./">Play</a>
+  </form>
+  <p class="note">The title screen also lets you switch difficulty. <a class="back" href="../">Back to the hub</a></p>
+</main>
+<script>
+  const f = document.getElementById('f'), go = document.getElementById('go');
+  function url() {
+    const d = new FormData(f), q = new URLSearchParams();
+    q.set('diff', d.get('diff')); q.set('curve', d.get('curve')); q.set('stages', d.get('stages'));
+    if (d.get('bot') === '1') { q.set('bot', '1'); q.set('go', '1'); }
+    return './?' + q.toString();
+  }
+  f.addEventListener('change', () => go.href = url());
+  go.href = url();
+</script>
+</body>
+</html>
