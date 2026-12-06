@@ -124,9 +124,12 @@
         ' <a href="' + link + '" target="_blank" rel="noopener" style="color:#ffbe0b;text-decoration:none">Leaderboard &rsaquo;</a>', 5000);
     }).catch(function () { toast("&#10003; Saved &middot; " + item.s.toLocaleString(), 3500); });
   }
+  // Test versions (a build copied under .../v/<name>/, or opened with ?tuning=<name>) never post to the real boards.
+  var TEST = /\/v\/[^/]+\//.test(location.pathname) || /[?&]tuning=/.test(location.search);
   function report(game, score) {
     var g = GAME || game, s = Math.max(0, Math.floor(+score || 0));
     if (!g || !NAMES[g]) return;
+    if (TEST) { toast("Test version &middot; score " + s.toLocaleString() + " not saved to the leaderboard", 3500); return; }
     var q = queue();
     q.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), g: g, s: s, live: true });
     store(QKEY, q.slice(-50));
@@ -139,7 +142,7 @@
 
   function start() {
     store(QKEY, queue().map(function (x) { x.live = false; return x; })); // older queued scores upload quietly
-    if (!player().name && !(me && me.dataset.prompt === "off")) askName(); else flush();
+    if (!player().name && !TEST && !(me && me.dataset.prompt === "off")) askName(); else flush();
   }
   if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
 })();
