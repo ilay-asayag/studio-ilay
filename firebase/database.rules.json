@@ -38,7 +38,7 @@
           ".write": "$space.matches(/^[0-9a-f]{64}$/) && newData.exists()",
           ".validate": "newData.hasChildren(['g','by','text','t','st'])",
           "g": {
-            ".validate": "newData.isString() && newData.val().matches(/^(throne-rock|powder-dash|nebula-rush|pixel-picnic|sky-dunes|sky-swish|knife-storm)$/)"
+            ".validate": "newData.isString() && newData.val().matches(/^(throne-rock|powder-dash|nebula-rush|pixel-picnic|sky-dunes|sky-swish|knife-storm|flick-kick)$/)"
           },
           "by": {
             ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30"
