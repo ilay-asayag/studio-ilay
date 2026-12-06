@@ -7,18 +7,72 @@
       "$pid": {
         ".write": "$pid.matches(/^p_[A-Za-z0-9]{8,24}$/)",
         ".validate": "newData.hasChildren(['name', 'at']) && newData.child('name').isString() && newData.child('name').val().length >= 2 && newData.child('name').val().length <= 20 && newData.child('at').val() == now",
-        "$other": { ".validate": "$other == 'name' || $other == 'at'" }
+        "$other": {
+          ".validate": "$other == 'name' || $other == 'at'"
+        }
       }
     },
     "scores": {
       ".read": true,
       "$game": {
-        ".indexOn": ["s"],
+        ".indexOn": [
+          "s"
+        ],
         ".validate": "$game.matches(/^(nebula-rush|sky-dunes|pixel-picnic|sky-swish|spin-strike|throne-rock|powder-dash|shatter-score|neon-derby|whack-attack|pop-n-drop)$/)",
         "$id": {
           ".write": "!data.exists()",
           ".validate": "newData.hasChildren(['p', 'n', 's', 't']) && newData.child('p').isString() && newData.child('p').val().matches(/^p_[A-Za-z0-9]{8,24}$/) && newData.child('n').isString() && newData.child('n').val().length >= 2 && newData.child('n').val().length <= 20 && newData.child('s').isNumber() && newData.child('s').val() >= 0 && newData.child('s').val() <= 100000000 && newData.child('s').val() % 1 == 0 && newData.child('t').val() == now",
-          "$other": { ".validate": "$other == 'p' || $other == 'n' || $other == 's' || $other == 't'" }
+          "$other": {
+            ".validate": "$other == 'p' || $other == 'n' || $other == 's' || $other == 't'"
+          }
+        }
+      }
+    },
+    "artnotes": {
+      "$space": {
+        ".read": "$space.matches(/^[0-9a-f]{64}$/)",
+        ".indexOn": [
+          "t"
+        ],
+        "$id": {
+          ".write": "$space.matches(/^[0-9a-f]{64}$/) && newData.exists()",
+          ".validate": "newData.hasChildren(['g','by','text','t','st'])",
+          "g": {
+            ".validate": "newData.isString() && newData.val().matches(/^(throne-rock|powder-dash)$/)"
+          },
+          "by": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30"
+          },
+          "cat": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "sev": {
+            ".validate": "newData.isString() && newData.val().matches(/^(must|should|idea)$/)"
+          },
+          "text": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 3000"
+          },
+          "ctx": {
+            ".validate": "newData.isString() && newData.val().length <= 300"
+          },
+          "style": {
+            ".validate": "newData.isString() && newData.val().length <= 20000"
+          },
+          "shot": {
+            ".validate": "newData.isString() && newData.val().length <= 400000 && newData.val().beginsWith('data:image/jpeg;base64,')"
+          },
+          "re": {
+            ".validate": "newData.isString() && newData.val().length <= 2000"
+          },
+          "t": {
+            ".validate": "(!data.exists() && newData.val() == now) || (data.exists() && newData.val() == data.val())"
+          },
+          "st": {
+            ".validate": "newData.isString() && newData.val().matches(/^(open|done)$/)"
+          },
+          "$other": {
+            ".validate": false
+          }
         }
       }
     }
