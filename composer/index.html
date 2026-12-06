@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Throne Rock Composer</title>
+<meta name="description" content="Write songs for Throne Rock: pick chords and an instrument, paint the notes, hear the band, then play your own song.">
+<style>
+:root{
+  --bg:#0c0a11;--panel:#16121e;--panel2:#1d1828;--line:#2c2539;--text:#f3eefa;--muted:#a99fbc;--accent:#ff5c8a;--accent2:#ffb03a;
+  --l0:#3ddc84;--l1:#ff4d5e;--l2:#ffd23f;--l3:#3fa7ff;--cell:17px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-weight:600}
+button:hover{border-color:#4a3f5e}
+button.primary{background:linear-gradient(135deg,var(--accent),#ff7a4d);border-color:transparent;color:#fff}
+button.go{background:linear-gradient(135deg,#ffb03a,#ff6a3a);border-color:transparent;color:#1b0f05}
+button.ghost{background:transparent}
+button.small{padding:4px 8px;font-size:12px;border-radius:8px}
+button.on{outline:2px solid var(--accent);outline-offset:-1px}
+select,input[type=text],input[type=number]{background:#100d16;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+input[type=range]{accent-color:var(--accent)}
+a{color:var(--accent2)}
+header.top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:rgba(12,10,17,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:900;color:#1b0f05}
+.brand h1{margin:0;font-size:17px;letter-spacing:.5px}
+.brand small{display:block;color:var(--muted);font-size:11.5px;font-weight:500}
+main{max-width:1280px;margin:0 auto;padding:16px;display:grid;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.card h2{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:11.5px;color:var(--muted);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent;padding:6px 11px}
+.seg button.sel{background:var(--accent);color:#fff}
+.pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pad{border-radius:14px;padding:10px;border:1px solid var(--line);background:var(--panel2);position:relative;overflow:hidden}
+.pad::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
+.pad .nm{font-size:26px;font-weight:900;letter-spacing:.5px;cursor:pointer;color:var(--c)}
+.pad .ln{font-size:11px;color:var(--muted);font-weight:700}
+.pad .ctl{display:flex;gap:6px;margin-top:6px}
+.pad select{flex:1;min-width:0;padding:4px}
+.sec{border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:10px;margin-bottom:10px}
+.sec.playing{border-color:var(--accent)}
+.sechead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.sechead input.name{font-weight:800;width:150px;text-transform:uppercase}
+.sechead .sp{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.bars{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.lanelabels{display:grid;grid-template-rows:repeat(4,var(--cell));gap:1px;padding-top:15px;font-size:10px;font-weight:800}
+.lanelabels div{display:flex;align-items:center;color:var(--c)}
+.bar{position:relative}
+.bar .bn{font-size:10px;color:var(--muted);height:15px;display:flex;justify-content:space-between}
+.bar .bn button{padding:0 4px;font-size:10px;border-radius:5px;line-height:13px;border:0;background:transparent;color:var(--muted)}
+.bar .bn button:hover{color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(8,var(--cell));grid-template-rows:repeat(4,var(--cell));gap:1px;background:#08070b;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.grid.bad{border-color:#ff4d5e;box-shadow:0 0 0 1px #ff4d5e}
+.cell{background:#141019;touch-action:none;cursor:crosshair;position:relative}
+.cell.beat{background:#1a1521}
+.cell.ph{box-shadow:inset 0 0 0 99px rgba(255,255,255,.12)}
+.cell.att{background:var(--c);border-radius:4px;box-shadow:0 0 6px var(--c)}
+.cell.swp{background:var(--c);clip-path:polygon(0 50%,45% 0,100% 0,100% 100%,45% 100%);}
+.cell.hold::after{content:"";position:absolute;left:0;right:0;top:34%;bottom:34%;background:var(--c);opacity:.75}
+.addbar{height:calc(var(--cell)*4 + 5px);margin-top:15px;width:30px;border-style:dashed;padding:0}
+.status{font-size:12.5px;color:var(--muted)}
+.status .err{color:#ff7b88;font-weight:700}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.hint{font-size:12px;color:var(--muted)}
+kbd{background:#221c2e;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;font-size:11px}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:18px;max-width:min(680px,94vw);width:100%}
+dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
+dialog h3{margin:0 0 12px}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:8px 0 14px}
+.lib button{text-align:left;padding:10px;display:flex;flex-direction:column;gap:2px}
+.lib button small{color:var(--muted);font-weight:500}
+textarea{width:100%;min-height:220px;background:#0a080e;color:#e6dcf5;border:1px solid var(--line);border-radius:10px;padding:10px;font:12px/1.45 ui-monospace,Menlo,monospace}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#241d31;border:1px solid var(--line);padding:10px 16px;border-radius:12px;z-index:99;opacity:0;transition:opacity .2s;pointer-events:none;font-weight:600}
+.toast.show{opacity:1}
+#stage{position:fixed;inset:0;z-index:50;background:#07060a;display:none}
+#stage.show{display:block}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#stage .hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+#stage .hud > *{pointer-events:auto}
+#stage .score{font-size:28px;font-weight:900}
+#stage .score small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+#results{position:absolute;inset:0;display:none;place-items:center;background:rgba(7,6,10,.75)}
+#results.show{display:grid}
+#results .box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;min-width:260px}
+#results .big{font-size:44px;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (max-width:760px){
+  .pads{grid-template-columns:repeat(2,minmax(0,1fr))}
+  :root{--cell:15px}
+  main{padding:10px}
+  .brand small{display:none}
+  header.top{position:static;padding:10px;gap:6px}
+  header.top button{padding:6px 9px;font-size:13px}
+  .brand{width:100%}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo">&#9835;</div><div><h1>THRONE ROCK COMPOSER</h1><small>Write a song, hear the band, then play it</small></div></div>
+  <button id="bLib">&#128193; Songs</button>
+  <button id="bGen">&#127922; Generate</button>
+  <button id="bPlay" class="primary">&#9654; Listen</button>
+  <button id="bTry" class="go">&#127928; Play it</button>
+  <button id="bUndo" title="Undo (Ctrl+Z)">&#8630;</button>
+  <button id="bSave">Save</button>
+  <button id="bShare">Share</button>
+  <button id="bExport">Export</button>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Song</h2>
+    <div class="row">
+      <div class="field"><label>Title</label><input type="text" id="fTitle" style="width:210px"></div>
+      <div class="field"><label>Tempo (BPM)</label><input type="number" id="fBpm" min="60" max="220" style="width:80px"></div>
+      <div class="field"><label>Instrument</label>
+        <div class="seg" id="fInst"><button data-v="guitar">Guitar</button><button data-v="piano">Piano</button><button data-v="synth" title="Composer preview only for now">Synth</button></div>
+      </div>
+      <div class="field" id="driveField"><label>Amp drive <span id="driveVal"></span></label><input type="range" id="fDrive" min="0" max="1" step="0.01" style="width:140px"></div>
+      <div class="field"><label>Seed</label><input type="number" id="fSeed" style="width:100px" title="The same seed always generates the same song"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Chords &middot; one chord per lane</h2>
+    <div class="row" style="margin-bottom:10px">
+      <div class="field"><label>Key</label><div class="row" style="gap:6px"><select id="kRoot"></select><select id="kMode"><option value="major">major</option><option value="minor">minor</option></select></div></div>
+      <div class="field"><label>Progression</label><select id="kProg"></select></div>
+      <div class="field"><label>Sound</label><select id="kPower"><option value="full">Full chords</option><option value="power">Power chords</option></select></div>
+      <div class="field"><label>&nbsp;</label><button id="kApply">Use these chords</button></div>
+    </div>
+    <div class="pads" id="pads"></div>
+  </section>
+
+  <section class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:8px">
+      <h2 style="margin:0">Arrangement</h2>
+      <div class="tools">
+        <div class="seg" id="tool"><button data-v="note" class="sel">&#9679; Note</button><button data-v="swipe">&#10140; Swipe</button><button data-v="erase">&#10005; Erase</button></div>
+        <label class="hint"><input type="checkbox" id="loopSec"> Loop the section I click</label>
+      </div>
+    </div>
+    <p class="hint" style="margin:0 0 10px">Tap a square to place a chord hit. Drag right to hold it. <b>Swipe</b> slides a held note one or two lanes over. Each bar is eight 8th-notes. <kbd>Space</kbd> listen/stop, <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo.</p>
+    <div id="secs"></div>
+    <div class="row">
+      <select id="newSecKind"><option>INTRO</option><option selected>VERSE</option><option>PRE-CHORUS</option><option>CHORUS</option><option>BREAKDOWN</option><option>BRIDGE</option><option>OUTRO</option></select>
+      <button id="bAddSec">+ Add section</button>
+      <span class="status" id="status"></span>
+    </div>
+  </section>
+
+  <p class="hint" style="text-align:center">Songs use the same format as Throne Rock in the app: four chord lanes, bars of eight, a drum groove and bass line per section. <b>Export</b> gives the code to add a song to the game. Made by <a href="../">Studio Ilay</a>.</p>
+</main>
+
+<dialog id="dLib">
+  <h3>Songs</h3>
+  <div class="hint">Start from a Throne Rock song and remix it, or open one of yours.</div>
+  <h2 style="font-size:12px;color:var(--muted);margin:12px 0 0">THRONE ROCK SONGS</h2>
+  <div class="lib" id="libSeeds"></div>
+  <h2 style="font-size:12px;color:var(--muted);margin:0">MY SONGS</h2>
+  <div class="lib" id="libMine"></div>
+  <div class="row" style="justify-content:flex-end"><button id="bBlank">New blank song</button><button onclick="this.closest('dialog').close()">Close</button></div>
+</dialog>
+
+<dialog id="dGen">
+  <h3>&#127922; Generate a song</h3>
+  <p class="hint" style="margin-top:0">Uses your four chords. The same seed always makes the same song, so a good seed can be shared.</p>
+  <div class="row">
+    <div class="field"><label>Style</label><select id="gStyle"><option value="rock">Rock</option><option value="punk">Pop-punk</option><option value="dance">Dance rock</option><option value="stomp">Stomp &amp; clap</option><option value="ballad">Ballad</option></select></div>
+    <div class="field"><label>Length</label><select id="gLen"><option value="full">Full song (~2 min)</option><option value="short">Short (~45 s)</option></select></div>
+    <div class="field"><label>Seed</label><input type="number" id="gSeed" style="width:110px"></div>
+    <div class="field"><label>&nbsp;</label><button id="gDice">&#127922; New seed</button></div>
+  </div>
+  <label class="hint" style="display:block;margin-top:10px"><input type="checkbox" id="gSwipe"> Add swipes (slides between lanes)</label>
+  <label class="hint" style="display:block;margin-top:4px"><input type="checkbox" id="gTempo" checked> Pick tempo and amp drive for the style</label>
+  <div class="row" style="justify-content:flex-end;margin-top:14px"><button onclick="this.closest('dialog').close()">Cancel</button><button class="primary" id="gGo">Generate</button></div>
+</dialog>
+
+<dialog id="dExport">
+  <h3>Export</h3>
+  <div class="seg" id="exTab" style="margin-bottom:10px"><button data-v="cs" class="sel">Game code (C#)</button><button data-v="json">Song file (JSON)</button></div>
+  <p class="hint" id="exHint" style="margin-top:0"></p>
+  <textarea id="exText" readonly></textarea>
+  <div class="row" style="justify-content:flex-end;margin-top:10px"><button id="exCopy">Copy</button><button id="exDl">Download</button><button onclick="this.closest('dialog').close()">Close</button></div>
+</dialog>
+
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <div class="hud">
+    <div class="score"><span id="hScore">0</span><small id="hCombo">combo 0</small></div>
+    <div style="text-align:right"><div id="hTitle" style="font-weight:800"></div><button class="small" id="hQuit" style="margin-top:6px">&#10005; Back to composer</button></div>
+  </div>
+  <div id="results"><div class="box"><div class="hint">SONG COMPLETE</div><div class="big" id="rScore">0</div><div id="rLine" class="hint" style="margin:6px 0 14px"></div><div class="row" style="justify-content:center"><button id="rAgain" class="go">Play again</button><button id="rBack">Back to composer</button></div></div></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+// ============================================================ music theory
+const NOTE = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+const LANES = 4;
+const LANE_COLORS = ["var(--l0)","var(--l1)","var(--l2)","var(--l3)"];
+const LANE_HEX = ["#3ddc84","#ff4d5e","#ffd23f","#3fa7ff"];
+const TYPES = {
+  power:{suffix:"5", iv:[0,7,12,19]},
+  major:{suffix:"", iv:[0,7,12,16,19]},
+  minor:{suffix:"m", iv:[0,7,12,15,19]},
+  seven:{suffix:"7", iv:[0,7,10,16,19]},
+  sus2:{suffix:"sus2", iv:[0,7,12,14,19]},
+  sus4:{suffix:"sus4", iv:[0,7,12,17,19]},
+};
+const pcOfMidi = m => ((m % 12) + 12) % 12;
+const aRoot = pc => (pc - 9 + 12) % 12;      // game roots are A-based (A=0)
+const pcFromA = r => (r + 9) % 12;
+function makeChord(pc, type){
+  const bass = 40 + ((pc - 4 + 12) % 12);    // lowest guitar-like root: E2..D#3
+  return { name: NOTE[pc] + TYPES[type].suffix, root: aRoot(pc), type, notes: TYPES[type].iv.map(i => bass + i) };
+}
+function typeOfName(name){
+  if (/sus2$/.test(name)) return "sus2"; if (/sus4$/.test(name)) return "sus4";
+  if (/5$/.test(name)) return "power"; if (/7$/.test(name)) return "seven";
+  if (/m$/.test(name)) return "minor"; return "major";
+}
+const PROGS = {
+  major: [["I V vi IV",[0,7,9,5],["major","major","minor","major"]],["vi IV I V",[9,5,0,7],["minor","major","major","major"]],
+          ["I IV V vi",[0,5,7,9],["major","major","major","minor"]],["I ii iii IV",[0,2,4,5],["major","minor","minor","major"]],
+          ["I vi IV V",[0,9,5,7],["major","minor","major","major"]]],
+  minor: [["i III IV V",[0,3,5,7],["minor","major","major","major"]],["i VI III VII",[0,8,3,10],["minor","major","major","major"]],
+          ["i VII VI VII",[0,10,8,7],["minor","major","major","major"]],["i iv VI V",[0,5,8,7],["minor","minor","major","major"]]],
+};
+
+// ============================================================ seed songs (ported 1:1 from OriginalSongs.cs)
+const S = (name, groove, bass, fill, glide, ...bars) => ({name, groove, bass, fill, glide, bars});
+const K = (name, root, ...notes) => ({name, root, type: typeOfName(name), notes});
+const SEEDS = [
+  {id:"neon-riot", title:"Neon Riot", bpm:168, drive:.62, label:"Original pop-punk · D major",
+   chords:[K("D5",5,50,57,62,69),K("G5",10,43,50,55,62),K("A5",0,45,52,57,64),K("B5",2,47,54,59,66)],
+   sections:[S("INTRO","hits","r-------","ssssssss",true,"3-------","1-------","0-------","2.2.2.2."),
+     S("VERSE","rock","r.r.r.r.","s.s.hhll",false,"3--.3.3.","1--.1.1.","0--.0.0.","2--.2.2.","3--.3.3.","1--.1.1.","0--.0.0.","2.2.2.2."),
+     S("PRE-CHORUS","build","rrrrrrrr",null,false,"1.1.1.1.","1.1.1.1.","2.2.2.2.","2-----.."),
+     S("CHORUS","punk","rrrrrrrr","ssssssss",false,"3.33.3.3","1.11.1.1","0.00.0.0","2.22.2.2","3.33.3.3","1.11.1.1","0.00.0.0","2.22.2-."),
+     S("BREAKDOWN","half","r-------","s.s.hhll",true,"3-------","1-------","0-------","2-----.."),
+     S("FINAL CHORUS","punk","rrrrrrrr","ssssssss",false,"3.33.3.3","1.11.1.1","0.00.0.0","2.22.2.2","3.33.3.3","1.11.1.1","0.00.0.0","2.22.2.2"),
+     S("OUTRO","hits","r-------",null,false,"0-------","------..")]},
+  {id:"throne-room-stomp", title:"Throne Room Stomp", bpm:104, drive:.5, label:"Original stomp rock · A minor",
+   chords:[K("A5",0,45,52,57,64),K("C5",3,48,55,60,67),K("D5",5,50,57,62,69),K("E5",7,40,47,52,59)],
+   sections:[S("INTRO","stomp","........",null,true,"00..00..","00..00..","0-------","1-----.."),
+     S("VERSE","stomp2","rr..rr..","s.s.hhll",false,"00..00..","1.1.2-..","00..00..","1.1.3---","00..00..","1.1.2-..","2.2.1.1.","3-------"),
+     S("CHORUS","rock","rrrrrrrr","ssssssss",false,"0-..0.0.","1-..1.1.","2-..2.2.","3-.33.3.","0-..0.0.","1-..1.1.","2-..2.2.","3--.3---"),
+     S("BREAKDOWN","stomp","r-------","s.s.hhll",true,"0-------","1-------","2-------","3-----.."),
+     S("FINAL CHORUS","rock","rrrrrrrr","ssssssss",false,"0-..0.0.","1-..1.1.","2-..2.2.","3-.33.3.","0-..0.0.","1-..1.1.","2-..2.2.","3-.33.3."),
+     S("OUTRO","stomp","r.r.....",null,false,"00..00..","0-----..")]},
+  {id:"overdrive-heart", title:"Overdrive Heart", bpm:124, drive:.3, label:"Original synth-rock · C major",
+   chords:[K("Am",0,45,52,57,60,64),K("F",8,41,48,53,57,60,65),K("C",3,48,52,55,60,64),K("G",10,43,47,50,55,59,67)],
+   sections:[S("INTRO","dance",".r.r.r.r","s.s.hhll",true,"0-------","1-------","2-------","3--.3.3."),
+     S("VERSE","dance",".r.r.r.r","s.s.hhll",false,"0..0..0.","1..1..1.","2..2..2.","3..3.3.3","0..0..0.","1..1..1.","2..2..2.","3..3.3.3"),
+     S("BUILD","build","rrrrrrrr",null,false,"0.0.0.0.","1.1.1.1.","2.2.2.2.","3.3.3333"),
+     S("DROP","drive","rrrrrrrr","ssssssss",false,"0--.0.01","---.1.12","---.2.23","---.3.3.","0--.0.01","---.1.12","---.2.23","---.3-.."),
+     S("BREAKDOWN","half","r-------","s.s.hhll",true,"3-------","2-------","1-------","0-----.."),
+     S("FINAL DROP","drive","rrrrrrrr","ssssssss",false,"0--.0.01","---.1.12","---.2.23","---.3.3.","0--.0.01","---.1.12","---.2.23","---.3.3."),
+     S("OUTRO","hits","r-------",null,false,"2-------","------..")]},
+  {id:"zigzag-kingdom", title:"Zigzag Kingdom", bpm:116, drive:.35, label:"Swipe run · A major · staircases",
+   chords:[K("A",0,45,52,57,61,64),K("Bm",2,47,54,59,62,66),K("C#m",4,49,56,61,64,68),K("D",5,50,57,62,66,69)],
+   sections:[S("INTRO","half","r-------","s.s.hhll",true,"0-------","1-------","2-------","3-----.."),
+     S("VERSE","rock","rrrrrrrr","s.s.hhll",false,"0-b-a-..","0.0.0.1.","1-c-b-..","1.1.1.2.","2-d-c-..","2.2.2.3.","3-c-b-a-","------.."),
+     S("STAIRWAY","build","r.r.r.r.",null,false,"0-b-c-d-","c-b-a-..","0.1.2.3.","3-c-d-.."),
+     S("CHORUS","drive","rrrrrrrr","ssssssss",false,"0bcd---.","3.3.3.2.","1cba---.","0.0.0.1.","2bcd---.","3.3.3.3.","3cba----","------.."),
+     S("BREAKDOWN","half","r-------","s.s.hhll",false,"0---b---","a---b---","c---b---","a-----.."),
+     S("FINAL CHORUS","drive","rrrrrrrr","ssssssss",false,"0bcd---.","3.3.3.2.","1cba---.","0.0.0.1.","2bcd---.","3.3.3.3.","3cba----","----...."),
+     S("OUTRO","hits","r-------",null,false,"0-------","------..")]},
+  {id:"lightning-lanes", title:"Lightning Lanes", bpm:138, drive:.6, label:"Swipe run · E minor · half-beat snakes",
+   chords:[K("E5",7,40,47,52,59),K("G5",10,43,50,55,62),K("A5",0,45,52,57,64),K("B5",2,47,54,59,66)],
+   sections:[S("INTRO","hits","r.r.r.r.","ssssssss",false,"0.0.0.0.","1.1.1.1.","2.2.2.2.","3-c-b-a."),
+     S("VERSE","rock","rrrrrrrr","s.s.hhll",false,"0.0.0b..","1.1.1c..","2.2.2d..","3.3.3c..","0.0.0b..","1.1.1c..","2.2.2b..","1.1.1a.."),
+     S("TRILL","build","rrrrrrrr",null,false,"0bababa-","2dcdcdc-","1cbcbcb-","3-----.."),
+     S("CHORUS","punk","rrrrrrrr","ssssssss",false,"0bcd.3.3","3cba.0.0","0bcb.1.1","1cdc.2.2","0bcd.3.3","3cba.0.0","0bcdcba-","--......"),
+     S("BREAKDOWN","half","r-------","s.s.hhll",false,"0---c---","a---c---","b---d---","b-----.."),
+     S("FINAL CHORUS","punk","rrrrrrrr","ssssssss",false,"0bcd.3.3","3cba.0.0","0bcb.1.1","1cdc.2.2","0bcd.3.3","3cba.0.0","0bcdcba-","--......"),
+     S("OUTRO","hits","r-------",null,false,"0-------","------..")]},
+  {id:"switchback-groove", title:"Switchback Groove", bpm:104, drive:.22, label:"Swipe run · D major · off-beat switchbacks",
+   chords:[K("D",5,50,57,62,66),K("Em",7,52,59,64,67),K("F#m",9,54,61,66,69),K("G",10,43,50,55,59,62,67)],
+   sections:[S("INTRO","dance",".r.r.r.r","s.s.hhll",false,"0--b--..","1--c--..","2--d--..","3--c-b-."),
+     S("VERSE","dance",".r.r.r.r","s.s.hhll",false,"0.0b.1.c","-.2.2d..","3.3c.2.b","-.1.1a..","0.0b.1.c","-.2.2d..","3cba.0.0","........"),
+     S("CHORUS","drive","rrrrrrrr","ssssssss",false,"0-b-c-d.","3.3.3cb.","1-c-d-c.","2.2.2ba.","0-b-c-d.","3.3.3cb.","1-a-b-c-","------.."),
+     S("BREAKDOWN","half","r-------","s.s.hhll",false,"0---c---","b---d---","b---a---","c-----.."),
+     S("FINAL CHORUS","drive","rrrrrrrr","ssssssss",false,"0-b-c-d.","3.3.3cb.","1-c-d-c.","2.2.2ba.","0-b-c-d.","3.3.3cb.","1-a-b-c-","----...."),
+     S("OUTRO","hits","r-------",null,false,"0-------","------..")]},
+];
+
+const GROOVES = [["hits","Hits (kick + crash on each chord)"],["rock","Rock"],["half","Half-time"],["punk","Punk"],["drive","Drive"],["dance","Dance"],["stomp","Stomp & clap"],["stomp2","Stomp & clap + hats"],["build","Snare build"]];
+const BASSES = [["r.r.r.r.","Quarter roots"],["rrrrrrrr","Eighth roots"],[".r.r.r.r","Off-beat"],["r-------","One long note"],["r---r---","Half notes"],["rr..rr..","Stomp"],["r.r5r.o.","Root, fifth, octave"],["r..r..r.","Push"],["........","No bass"]];
+const FILLS = [["","No fill"],["s.s.hhll","Tom fill"],["ssssssss","Snare roll"],["s.s.s.s.","Snare 8ths"]];
+
+// ============================================================ state
+let song, history = [], tool = "note";
+const $ = id => document.getElementById(id);
+const clone = o => JSON.parse(JSON.stringify(o));
+function blankSong(){
+  const c = PROGS.major[0];
+  return { v:1, title:"My Song", bpm:120, instrument:"guitar", drive:.45, seed:1,
+    chords: c[1].map((iv,i) => makeChord(iv % 12, c[2][i])),
+    sections:[{name:"VERSE", groove:"rock", bass:"r.r.r.r.", fill:"s.s.hhll", glide:false, bars:["........","........","........","........"]}] };
+}
+function fromSeed(sd){
+  return { v:1, title:sd.title, bpm:sd.bpm, instrument:"guitar", drive:sd.drive, seed:hash(sd.id), basedOn:sd.title,
+    chords:clone(sd.chords), sections:clone(sd.sections) };
+}
+function hash(s){ let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) % 100000; }
+function snapshot(){ history.push(JSON.stringify(song)); if (history.length > 150) history.shift(); }
+function undo(){ if (!history.length) return toast("Nothing to undo"); song = JSON.parse(history.pop()); renderAll(); persist(); }
+function persist(){ try { localStorage.setItem("trc.current", JSON.stringify(song)); } catch(e){} }
+function mySongs(){ try { return JSON.parse(localStorage.getItem("trc.songs") || "[]"); } catch(e){ return []; } }
+
+// ============================================================ compiler (JS port of OriginalSongs.Tune)
+function compile(s){
+  const lead = [], bass = [], drums = [], sections = [], harmony = [], errors = [];
+  let cursor = 0, open = -1;
+  const chordAt = beat => { let c = 0; for (const h of harmony) { if (h[0] <= beat + 1e-4) c = h[1]; else break; } return c; };
+  s.sections.forEach((sec, si) => {
+    const start = cursor;
+    sections.push({name: sec.name, beat: start});
+    sec.bars.forEach((bar, b) => {
+      const barStart = start + b * 4;
+      for (let i = 0; i < 8; i++) {
+        const c = bar[i], at = barStart + i * .5;
+        if (c === "-") { if (open >= 0) lead[open].beats += .5; continue; }
+        const source = open; open = -1;
+        if (c === ".") continue;
+        const swipe = c >= "a" && c <= "d";
+        const chord = swipe ? c.charCodeAt(0) - 97 : c.charCodeAt(0) - 48;
+        if (!(chord >= 0 && chord < s.chords.length)) { errors.push({si, b, msg: `${sec.name} bar ${b+1}: unknown chord "${c}"`}); continue; }
+        if (swipe) {
+          if (!lead.length) { errors.push({si, b, msg: `${sec.name} bar ${b+1}: a swipe needs a note before it`}); continue; }
+          const from = lead[lead.length - 1], d = Math.abs(from.lane - chord);
+          if (d < 1 || d > 2) { errors.push({si, b, msg: `${sec.name} bar ${b+1}: a swipe must move one or two lanes`}); continue; }
+          if (source < 0) from.beats = at - from.beat;
+        }
+        lead.push({beat: at, beats: .5, chord, lane: chord, swipe});
+        harmony.push([at, chord]);
+        open = lead.length - 1;
+      }
+      addDrums(drums, sec.groove, barStart, b, sec.bars.length, b === sec.bars.length - 1 ? (sec.fill || null) : null);
+      addBass(bass, sec.bass, barStart, s.chords, chordAt);
+    });
+    if (sec.groove !== "hits" && sec.groove !== "stomp") drums.push({beat: start, v: "crash", vel: .9});
+    if (sec.groove === "hits") for (const n of lead) if (n.beat >= start - 1e-4) { drums.push({beat: n.beat, v: "kick", vel: 1}); drums.push({beat: n.beat, v: "crash", vel: .55}); }
+    cursor = start + sec.bars.length * 4;
+  });
+  lead.sort((a, b) => a.beat - b.beat); drums.sort((a, b) => a.beat - b.beat);
+  return {lead, bass, drums, sections, beats: cursor, errors};
+}
+function addBass(out, fig, barStart, chords, chordAt){
+  fig = (fig || "........").padEnd(8, ".");
+  for (let i = 0; i < 8; i++) {
+    const c = fig[i]; if (c === "." || c === "-") continue;
+    let len = 1; while (i + len < 8 && fig[i + len] === "-") len++;
+    const at = barStart + i * .5, ch = chords[chordAt(at)];
+    let root = ch ? ch.notes[0] : 40; while (root > 40) root -= 12; while (root < 28) root += 12;
+    out.push({beat: at, beats: len * .5 - .06, midi: c === "5" ? root + 7 : c === "o" ? root + 12 : root, vel: i % 2 === 0 ? .5 : .42});
+  }
+}
+function addDrums(out, groove, bar, index, count, fill){
+  const body = fill ? 8 : 16;
+  const steps = (p, v, vel, limit = 16) => { for (let i = 0; i < p.length && i < limit; i++) if (p[i] === "x") out.push({beat: bar + i * .25, v, vel: vel * (i % 4 === 0 ? 1 : .82)}); };
+  switch (groove) {
+    case "rock": steps("x.......x.x.....","kick",1,body); steps("....x.......x...","snare",.9,body); steps("x.x.x.x.x.x.x.x.","hat",.6,body); break;
+    case "half": steps("x.........x.....","kick",1,body); steps("........x.......","snare",1,body); steps("x...x...x...x...","hat",.55,body); break;
+    case "punk": steps("x...x...x...x...","kick",1,body); steps("..x...x...x...x.","snare",.85,body); steps("x.x.x.x.x.x.x.x.","hat",.55,body); break;
+    case "drive": steps("x...x...x...x...","kick",1,body); steps("....x.......x...","snare",1,body); steps("..x...x...x...x.","ohat",.55,body); steps("x...x...x...x...","hat",.5,body); break;
+    case "dance": steps("x...x...x...x...","kick",1,body); steps("....x.......x...","clap",.9,body); steps("..x...x...x...x.","ohat",.5,body); steps("x.x.x.x.x.x.x.x.","hat",.45,body); break;
+    case "stomp": steps("x.x.....x.x.....","kick",1,body); steps("....x.......x...","clap",1,body); break;
+    case "stomp2": steps("x.x.....x.x.....","kick",1,body); steps("....x.......x...","clap",1,body); steps("....x.......x...","snare",.7,body); steps("x...x...x...x...","hat",.5,body); break;
+    case "build": { const st = index === 0 ? 4 : index === 1 ? 2 : 1;
+      for (let i = 0; i < 16; i += st) out.push({beat: bar + i * .25, v: "snare", vel: .35 + .6 * (index * 16 + i) / (count * 16)});
+      steps("x...x...x...x...","kick",.9); break; }
+  }
+  if (!fill) return;
+  for (let i = 0; i < 8; i++) { const c = fill[i]; if (!c || c === ".") continue;
+    out.push({beat: bar + 2 + i * .25, v: c === "s" ? "snare" : c === "h" ? "htom" : c === "l" ? "ltom" : "kick", vel: .7 + i * .04}); }
+}
+
+// ============================================================ audio
+let ctx, master, leadBus, noiseBuf;
+function audio(){
+  if (ctx) { if (ctx.state === "suspended") ctx.resume(); return ctx; }
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.connect(ctx.destination);
+  master = ctx.createGain(); master.gain.value = .8; master.connect(comp);
+  leadBus = ctx.createGain(); leadBus.gain.value = 1; leadBus.connect(master);
+  noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+  const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  return ctx;
+}
+const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+const curves = {};
+function driveCurve(k){
+  const key = Math.round(k * 20); if (curves[key]) return curves[key];
+  const amt = 1 + key * 2.2, n = 1024, c = new Float32Array(n), norm = Math.tanh(amt);
+  for (let i = 0; i < n; i++) { const x = i / (n - 1) * 2 - 1; c[i] = Math.tanh(amt * x) / norm; }
+  return curves[key] = c;
+}
+function playChord(chord, t, dur, inst, drive, vel = 1, dest){
+  dest = dest || leadBus;
+  const notes = chord.notes, n = notes.length;
+  if (inst === "piano") {
+    notes.forEach((m, k) => {
+      const at = t + k * .004, g = ctx.createGain(), o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g2 = ctx.createGain();
+      o1.type = "triangle"; o2.type = "sine"; o1.frequency.value = hz(m + 12); o2.frequency.value = hz(m + 24); g2.gain.value = .25;
+      const peak = .32 * vel / Math.sqrt(n), end = at + Math.max(dur, .12);
+      g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(peak, at + .006);
+      g.gain.setTargetAtTime(peak * .25, at + .01, .45); g.gain.setTargetAtTime(0, end, .12);
+      o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(dest);
+      o1.start(at); o2.start(at); o1.stop(end + .8); o2.stop(end + .8);
+    });
+    return;
+  }
+  if (inst === "synth") {
+    const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.Q.value = 6;
+    f.frequency.setValueAtTime(4200, t); f.frequency.setTargetAtTime(900, t + .01, .18);
+    const g = ctx.createGain(), peak = .26 * vel / Math.sqrt(n), end = t + Math.max(dur, .1);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + .01); g.gain.setTargetAtTime(peak * .6, t + .02, .2); g.gain.setTargetAtTime(0, end, .08);
+    f.connect(g); g.connect(dest);
+    notes.forEach(m => [-8, 8].forEach(det => { const o = ctx.createOscillator(); o.type = "sawtooth"; o.frequency.value = hz(m + 12); o.detune.value = det; o.connect(f); o.start(t); o.stop(end + .5); }));
+    return;
+  }
+  // guitar: strummed detuned saws -> amp drive -> cab filter
+  const shaper = ctx.createWaveShaper(); shaper.curve = driveCurve(drive); shaper.oversample = "2x";
+  const pre = ctx.createGain(); pre.gain.value = .5 + drive * 2.5;
+  const cab = ctx.createBiquadFilter(); cab.type = "lowpass"; cab.frequency.value = 2600 + (1 - drive) * 2400; cab.Q.value = .8;
+  const mid = ctx.createBiquadFilter(); mid.type = "peaking"; mid.frequency.value = 900; mid.gain.value = 3;
+  const out = ctx.createGain(), end = t + Math.max(dur, .1);
+  const level = (.2 + .1 * (1 - drive)) * vel;
+  out.gain.setValueAtTime(level, t); out.gain.setTargetAtTime(0, end, .06);
+  pre.connect(shaper); shaper.connect(cab); cab.connect(mid); mid.connect(out); out.connect(dest);
+  notes.forEach((m, k) => {
+    const at = t + k * .011, g = ctx.createGain();
+    const sus = drive > .35 ? .7 : .25;
+    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(1 / Math.sqrt(n), at + .004);
+    g.gain.setTargetAtTime(sus / Math.sqrt(n), at + .01, drive > .35 ? .5 : .25);
+    g.connect(pre);
+    [-6, 6].forEach(det => { const o = ctx.createOscillator(); o.type = "sawtooth"; o.frequency.value = hz(m); o.detune.value = det; o.connect(g); o.start(at); o.stop(end + .4); });
+  });
+}
+function playBass(midi, t, dur, vel){
+  const o = ctx.createOscillator(), o2 = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+  o.type = "sawtooth"; o2.type = "triangle"; o.frequency.value = hz(midi); o2.frequency.value = hz(midi);
+  f.type = "lowpass"; f.frequency.setValueAtTime(900, t); f.frequency.setTargetAtTime(380, t, .08);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.55 * vel, t + .006); g.gain.setTargetAtTime(.35 * vel, t + .01, .15); g.gain.setTargetAtTime(0, t + dur, .03);
+  o.connect(f); o2.connect(f); f.connect(g); g.connect(master); o.start(t); o2.start(t); o.stop(t + dur + .3); o2.stop(t + dur + .3);
+}
+function noise(t, dur, type, freq, q, vel, decay){
+  const src = ctx.createBufferSource(); src.buffer = noiseBuf;
+  const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q || .7;
+  const g = ctx.createGain(); g.gain.setValueAtTime(vel, t); g.gain.exponentialRampToValueAtTime(.001, t + decay);
+  src.connect(f); f.connect(g); g.connect(master); src.start(t); src.stop(t + Math.min(dur, .99));
+}
+function tone(t, f0, f1, vel, decay, type = "sine"){
+  const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type;
+  o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + decay * .5);
+  g.gain.setValueAtTime(vel, t); g.gain.exponentialRampToValueAtTime(.001, t + decay);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + decay + .05);
+}
+function playDrum(v, t, vel){
+  switch (v) {
+    case "kick": tone(t, 150, 42, .95 * vel, .32); break;
+    case "snare": noise(t, .25, "highpass", 1300, .7, .55 * vel, .17); tone(t, 210, 160, .3 * vel, .09, "triangle"); break;
+    case "clap": [0, .011, .022].forEach((d, i) => noise(t + d, .2, "bandpass", 1500, .9, (i === 2 ? .7 : .45) * vel, i === 2 ? .16 : .02)); break;
+    case "hat": noise(t, .08, "highpass", 7500, .7, .22 * vel, .045); break;
+    case "ohat": noise(t, .35, "highpass", 7000, .7, .2 * vel, .28); break;
+    case "crash": noise(t, .99, "highpass", 4200, .5, .32 * vel, 1.3); break;
+    case "ltom": tone(t, 120, 75, .7 * vel, .3); break;
+    case "htom": tone(t, 190, 125, .65 * vel, .25); break;
+  }
+}
+
+// ============================================================ transport (listen)
+const player = {on:false, start:0, events:[], idx:0, timer:0, raf:0, spb:.5, loop:null, total:0};
+function listen(fromSection){
+  if (player.on) return stopListen();
+  audio();
+  const c = compile(song);
+  if (!c.lead.length && !c.drums.length) return toast("Add some notes first");
+  const spb = 60 / song.bpm;
+  let from = 0, to = c.beats;
+  if (fromSection != null) { from = c.sections[fromSection].beat; to = fromSection + 1 < c.sections.length ? c.sections[fromSection + 1].beat : c.beats; }
+  const ev = [];
+  c.lead.forEach(n => ev.push({beat: n.beat, k: "lead", n}));
+  c.bass.forEach(n => ev.push({beat: n.beat, k: "bass", n}));
+  c.drums.forEach(n => ev.push({beat: n.beat, k: "drum", n}));
+  ev.sort((a, b) => a.beat - b.beat);
+  Object.assign(player, {on: true, spb, events: ev.filter(e => e.beat >= from - 1e-4 && e.beat < to - 1e-4), idx: 0, from, to,
+    loop: $("loopSec").checked && fromSection != null ? fromSection : null, start: ctx.currentTime + .08 - from * spb});
+  player.timer = setInterval(pump, 25); pump();
+  player.raf = requestAnimationFrame(drawHead);
+  $("bPlay").innerHTML = "&#9632; Stop";
+}
+function pump(){
+  const now = ctx.currentTime, ahead = now + .15, sp = player.spb;
+  while (player.idx < player.events.length) {
+    const e = player.events[player.idx], t = player.start + e.beat * sp;
+    if (t > ahead) break;
+    if (t >= now - .02) {
+      if (e.k === "lead") playChord(song.chords[e.n.chord], t, e.n.beats * sp, song.instrument, song.drive);
+      else if (e.k === "bass") playBass(e.n.midi, t, e.n.beats * sp, e.n.vel);
+      else playDrum(e.n.v, t, e.n.vel);
+    }
+    player.idx++;
+  }
+  const end = player.start + player.to * sp;
+  if (player.idx >= player.events.length && now > end - .15) {
+    if (player.loop != null) { player.start = end - player.from * sp; player.idx = 0; }
+    else if (now > end + .4) stopListen();
+  }
+}
+function stopListen(){
+  clearInterval(player.timer); cancelAnimationFrame(player.raf); player.on = false;
+  document.querySelectorAll(".cell.ph").forEach(e => e.classList.remove("ph"));
+  document.querySelectorAll(".sec.playing").forEach(e => e.classList.remove("playing"));
+  $("bPlay").innerHTML = "&#9654; Listen";
+}
+let lastHead = "";
+function drawHead(){
+  if (!player.on) return;
+  const beat = (ctx.currentTime - player.start) / player.spb;
+  const step = Math.floor(beat * 2);
+  let acc = 0, key = "";
+  for (let si = 0; si < song.sections.length; si++) {
+    const n = song.sections[si].bars.length * 8;
+    if (step < acc + n) { key = si + ":" + (step - acc); break; }
+    acc += n;
+  }
+  if (key !== lastHead) {
+    document.querySelectorAll(".cell.ph").forEach(e => e.classList.remove("ph"));
+    document.querySelectorAll(".sec.playing").forEach(e => e.classList.remove("playing"));
+    if (key) {
+      const [si, g] = key.split(":");
+      document.querySelectorAll(`.cell[data-s="${si}"][data-g="${g}"]`).forEach(e => e.classList.add("ph"));
+      const sec = document.querySelector(`.sec[data-s="${si}"]`); if (sec) sec.classList.add("playing");
+    }
+    lastHead = key;
+  }
+  player.raf = requestAnimationFrame(drawHead);
+}
+
+// ============================================================ rendering
+function renderAll(){ renderSong(); renderPads(); renderSecs(); }
+function renderSong(){
+  $("fTitle").value = song.title; $("fBpm").value = song.bpm; $("fDrive").value = song.drive; $("fSeed").value = song.seed ?? "";
+  $("driveVal").textContent = Math.round(song.drive * 100) + "%";
+  $("driveField").style.visibility = song.instrument === "guitar" ? "visible" : "hidden";
+  document.querySelectorAll("#fInst button").forEach(b => b.classList.toggle("sel", b.dataset.v === song.instrument));
+}
+function renderPads(){
+  $("pads").innerHTML = song.chords.map((c, i) => {
+    const pc = pcFromA(c.root);
+    return `<div class="pad" style="--c:${LANE_COLORS[i]}"><div class="ln">LANE ${i + 1}</div>
+      <div class="nm" data-aud="${i}" title="Listen">${c.name}</div>
+      <div class="ctl"><select data-pr="${i}">${NOTE.map((n, k) => `<option value="${k}"${k === pc ? " selected" : ""}>${n}</option>`).join("")}</select>
+      <select data-pt="${i}">${Object.keys(TYPES).map(t => `<option value="${t}"${t === c.type ? " selected" : ""}>${t === "seven" ? "7th" : t}</option>`).join("")}</select></div></div>`;
+  }).join("");
+}
+function scanSong(){
+  // per section, per global step: {t:'att'|'swp'|'hold'|'', lane}
+  const out = []; let openLane = -1;
+  for (const sec of song.sections) {
+    const cells = [];
+    for (const bar of sec.bars) for (let i = 0; i < 8; i++) {
+      const c = bar[i];
+      if (c === "-") { cells.push(openLane >= 0 ? {t: "hold", lane: openLane} : {t: ""}); continue; }
+      if (c === ".") { openLane = -1; cells.push({t: ""}); continue; }
+      const sw = c >= "a" && c <= "d", lane = sw ? c.charCodeAt(0) - 97 : c.charCodeAt(0) - 48;
+      openLane = lane; cells.push({t: sw ? "swp" : "att", lane});
+    }
+    out.push(cells);
+  }
+  return out;
+}
+function renderSecs(){
+  const scan = scanSong(), comp = compile(song);
+  const badBars = new Set(comp.errors.map(e => e.si + ":" + e.b));
+  const opt = (list, v) => list.map(([k, l]) => `<option value="${k}"${k === (v || "") ? " selected" : ""}>${l}</option>`).join("");
+  $("secs").innerHTML = song.sections.map((sec, si) => {
+    const knownBass = BASSES.some(b => b[0] === sec.bass), knownFill = FILLS.some(f => f[0] === (sec.fill || ""));
+    const labels = `<div class="lanelabels">${song.chords.map((c, l) => `<div style="--c:${LANE_COLORS[l]}">${c.name}</div>`).join("")}</div>`;
+    const bars = sec.bars.map((bar, b) => {
+      let cells = "";
+      for (let l = 0; l < LANES; l++) for (let i = 0; i < 8; i++) {
+        const g = b * 8 + i, sc = scan[si][g];
+        let cls = "cell" + (i % 2 === 0 ? " beat" : "");
+        if (sc.lane === l) cls += sc.t === "att" ? " att" : sc.t === "swp" ? " swp" : sc.t === "hold" ? " hold" : "";
+        cells += `<div class="${cls}" data-s="${si}" data-g="${g}" data-l="${l}" style="--c:${LANE_COLORS[l]};grid-row:${l + 1};grid-column:${i + 1}"></div>`;
+      }
+      return `<div class="bar"><div class="bn"><span>${b + 1}</span><span><button data-dup="${si}:${b}" title="Copy this bar after itself">&#10697;</button><button data-del="${si}:${b}" title="Delete bar">&#10005;</button></span></div><div class="grid${badBars.has(si + ":" + b) ? " bad" : ""}">${cells}</div></div>`;
+    }).join("");
+    return `<div class="sec" data-s="${si}">
+      <div class="sechead">
+        <button class="small" data-listen="${si}" title="Listen from here">&#9654;</button>
+        <input class="name" type="text" data-name="${si}" value="${esc(sec.name)}">
+        <label class="hint">Drums <select data-groove="${si}">${opt(GROOVES, sec.groove)}</select></label>
+        <label class="hint">Bass <select data-bass="${si}">${opt(knownBass ? BASSES : [[sec.bass, sec.bass], ...BASSES], sec.bass)}</select></label>
+        <label class="hint">Fill <select data-fill="${si}">${opt(knownFill ? FILLS : [[sec.fill, sec.fill], ...FILLS], sec.fill || "")}</select></label>
+        <label class="hint" title="In the game, the first note of each bar forms a glide chain"><input type="checkbox" data-glide="${si}"${sec.glide ? " checked" : ""}> glide</label>
+        <span class="sp">
+          <button class="small" data-reroll="${si}" title="Write new notes for this section from the seed">&#127922;</button>
+          <button class="small" data-up="${si}" title="Move up">&#8593;</button><button class="small" data-down="${si}" title="Move down">&#8595;</button>
+          <button class="small" data-copy="${si}" title="Duplicate section">Copy</button><button class="small" data-rm="${si}" title="Delete section">&#10005;</button>
+        </span>
+      </div>
+      <div class="bars">${labels}${bars}<button class="addbar" data-addbar="${si}" title="Add bar">+</button></div></div>`;
+  }).join("");
+  const secs = comp.beats * 60 / song.bpm;
+  $("status").innerHTML = `${comp.lead.length} notes &middot; ${comp.beats / 4} bars &middot; ${Math.floor(secs / 60)}:${String(Math.round(secs % 60)).padStart(2, "0")}` +
+    (comp.errors.length ? ` &middot; <span class="err">${esc(comp.errors[0].msg)}${comp.errors.length > 1 ? ` (+${comp.errors.length - 1} more)` : ""}</span>` : "");
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// ============================================================ grid editing
+function getChar(si, g){ return song.sections[si].bars[g >> 3][g & 7]; }
+function setChar(si, g, c){ const bars = song.sections[si].bars, b = g >> 3, i = g & 7; bars[b] = bars[b].slice(0, i) + c + bars[b].slice(i + 1); }
+function stepsIn(si){ return song.sections[si].bars.length * 8; }
+function laneSoundingBefore(si, g){
+  // lane of the note that would be sounding/last attacked just before step g (across sections)
+  let lane = -1;
+  for (let s = 0; s <= si; s++) {
+    const n = s === si ? g : stepsIn(s);
+    for (let k = 0; k < n; k++) { const c = getChar(s, k); if (c === "." || c === "-") continue; lane = c >= "a" ? c.charCodeAt(0) - 97 : c.charCodeAt(0) - 48; }
+  }
+  return lane;
+}
+let drag = null;
+function cellFrom(el){ return el && el.classList && el.classList.contains("cell") ? {si: +el.dataset.s, g: +el.dataset.g, l: +el.dataset.l} : null; }
+function onDown(e){
+  const c = cellFrom(e.target); if (!c) return;
+  e.preventDefault();
+  const scan = scanSong()[c.si][c.g];
+  snapshot();
+  if (tool === "erase") { eraseAt(c.si, c.g, c.l, scan); drag = {erase: true, si: c.si}; commit(); return; }
+  if (tool === "swipe") {
+    const from = laneSoundingBefore(c.si, c.g), d = Math.abs(from - c.l);
+    if (from < 0 || d < 1 || d > 2) { history.pop(); return toast("A swipe slides from the note before it, one or two lanes over"); }
+    setChar(c.si, c.g, String.fromCharCode(97 + c.l)); drag = {si: c.si, from: c.g, moved: false, existing: false};
+    audition(c.l); commit(); return;
+  }
+  if ((scan.t === "att" || scan.t === "swp") && scan.lane === c.l) { drag = {si: c.si, from: c.g, moved: false, existing: true}; return; }
+  setChar(c.si, c.g, String(c.l)); drag = {si: c.si, from: c.g, moved: false, existing: false};
+  audition(c.l); commit();
+}
+function onMove(e){
+  if (!drag) return;
+  const c = cellFrom(document.elementFromPoint(e.clientX, e.clientY)); if (!c || c.si !== drag.si) return;
+  if (drag.erase) { const sc = scanSong()[c.si][c.g]; if (sc.t) { eraseAt(c.si, c.g, c.l, sc); commit(); } return; }
+  if (c.g === drag.last) return; drag.last = c.g;
+  const n = stepsIn(c.si);
+  let k = drag.from + 1;
+  for (; k <= c.g && k < n; k++) setChar(c.si, k, "-");
+  for (; k < n && getChar(c.si, k) === "-"; k++) setChar(c.si, k, ".");
+  if (c.g !== drag.from) drag.moved = true;
+  commit();
+}
+function onUp(){
+  if (drag && drag.existing && !drag.moved) { eraseAt(drag.si, drag.from, -1, {t: "att"}); commit(); }
+  if (drag && !drag.moved && drag.existing === false && history.length && history[history.length - 1] === JSON.stringify(song)) history.pop();
+  drag = null;
+}
+function eraseAt(si, g, lane, scan){
+  if (scan.t === "hold") { for (let k = g; k < stepsIn(si) && getChar(si, k) === "-"; k++) setChar(si, k, "."); return; }
+  if (scan.t === "att" || scan.t === "swp") { setChar(si, g, "."); for (let k = g + 1; k < stepsIn(si) && getChar(si, k) === "-"; k++) setChar(si, k, "."); }
+}
+let commitRaf = 0;
+function commit(){ cancelAnimationFrame(commitRaf); commitRaf = requestAnimationFrame(() => { renderSecs(); persist(); }); }
+function audition(lane){ audio(); playChord(song.chords[lane], ctx.currentTime + .01, .35, song.instrument, song.drive, .8); }
+
+// ============================================================ generator (seeded)
+function rng(seed){ let a = seed >>> 0 || 1; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const pick = (r, a) => a[Math.floor(r() * a.length)];
+const STYLES = {
+  rock:  {bpm:[118,148], drive:[.5,.65], v:"rock", c:["punk","drive"], bv:"r.r.r.r.", bc:"rrrrrrrr", intro:"hits", bd:"half"},
+  punk:  {bpm:[160,180], drive:[.6,.7], v:"rock", c:["punk"], bv:"rrrrrrrr", bc:"rrrrrrrr", intro:"hits", bd:"half"},
+  dance: {bpm:[116,128], drive:[.2,.35], v:"dance", c:["drive","dance"], bv:".r.r.r.r", bc:"rrrrrrrr", intro:"dance", bd:"half"},
+  stomp: {bpm:[96,110], drive:[.45,.55], v:"stomp2", c:["rock"], bv:"rr..rr..", bc:"rrrrrrrr", intro:"stomp", bd:"stomp"},
+  ballad:{bpm:[72,90], drive:[.05,.15], v:"half", c:["rock"], bv:"r---r---", bc:"r.r.r.r.", intro:"half", bd:"half"},
+};
+const RHY = {
+  intro:["X-------"],
+  verse:["X--.X.X.","X..X..X.","X.X.X.X.","X-..X.X.","X--.XX..","X.X..X.X"],
+  ballad:["X---X---","X--.X-..","X-----X.","X-.X----"],
+  build:["X.X.X.X."],
+  chorus:["X.XX.X.X","X-..X.X.","X--.X.XX","XX.XX.X.","X.X.XX.X"],
+  stomp:["XX..XX..","X.X.X-..","XX..X.X."],
+  long:["X-------"],
+};
+function kindOf(name){
+  const n = name.toUpperCase();
+  if (/INTRO/.test(n)) return "intro"; if (/OUTRO/.test(n)) return "outro"; if (/BREAK|BRIDGE/.test(n)) return "break";
+  if (/BUILD|PRE|STAIR|TRILL/.test(n)) return "build"; if (/CHORUS|DROP|HOOK/.test(n)) return "chorus"; return "verse";
+}
+function writeBars(kind, count, prog, r, opts){
+  const bars = [];
+  const style = opts.style || "rock";
+  const bank = kind === "chorus" ? (style === "ballad" ? RHY.ballad : style === "stomp" ? RHY.stomp.concat(RHY.chorus) : RHY.chorus)
+             : kind === "verse" ? (style === "ballad" ? RHY.ballad : style === "stomp" ? RHY.stomp : RHY.verse)
+             : kind === "build" ? RHY.build : RHY.long;
+  const a = pick(r, bank), b = pick(r, bank);
+  for (let i = 0; i < count; i++) {
+    const lane = prog[i % prog.length], next = prog[(i + 1) % prog.length];
+    let pat = kind === "outro" ? (i === count - 1 ? "------.." : "X-------")
+            : kind === "build" && i === count - 1 ? "X.X.XXXX"
+            : (kind === "intro" || kind === "break") && i === count - 1 ? "X-----.."
+            : (i % 4 === 3 && count > 2 ? b : a);
+    let bar = pat.replace(/X/g, String(lane));
+    // anticipation: push the next chord onto the last hit of the bar
+    if ((kind === "chorus" || kind === "verse") && i < count - 1 && r() < .25) { const p = bar.lastIndexOf(String(lane)); if (p > 3) bar = bar.slice(0, p) + next + bar.slice(p + 1); }
+    if (opts.swipes && (kind === "chorus" || kind === "verse" || kind === "build") && r() < .45) bar = swipeBar(lane, r);
+    bars.push(bar);
+  }
+  return bars;
+}
+function swipeBar(lane, r){
+  // staircase: hold, slide one lane at a time
+  const dir = lane >= 2 ? -1 : lane <= 1 ? 1 : (r() < .5 ? -1 : 1);
+  let s = String(lane) + "-", cur = lane, steps = 1 + Math.floor(r() * 3);
+  for (let k = 0; k < steps; k++) { const n = cur + dir; if (n < 0 || n > 3) break; s += String.fromCharCode(97 + n) + "-"; cur = n; }
+  return s.padEnd(6, "-").padEnd(8, ".").slice(0, 8);
+}
+const PROG_ORDERS = [[0,1,2,3],[0,2,3,1],[0,3,1,2],[0,1,3,2],[3,1,0,2],[0,2,1,3]];
+const WORDS_A = ["Neon","Iron","Velvet","Crimson","Thunder","Golden","Midnight","Electric","Wild","Silver","Burning","Royal","Stone","Static"];
+const WORDS_B = ["Crown","Highway","Riot","Anthem","Heart","Kingdom","Throne","Echo","Fever","Parade","Lightning","Rebels","Signal","Skyline"];
+function generate(seed, styleKey, len, swipes, setTempo){
+  const r = rng(seed), st = STYLES[styleKey], prog = pick(r, PROG_ORDERS);
+  const plan = len === "short"
+    ? [["INTRO",2],["VERSE",4],["CHORUS",4],["OUTRO",2]]
+    : [["INTRO",4],["VERSE",8],["PRE-CHORUS",4],["CHORUS",8],["BREAKDOWN",4],["FINAL CHORUS",8],["OUTRO",2]];
+  const chorusGroove = pick(r, st.c);
+  let chorusBars = null;
+  const opts = {style: styleKey, swipes};
+  song.sections = plan.map(([name, n]) => {
+    const k = kindOf(name);
+    let bars;
+    if (name === "FINAL CHORUS" && chorusBars) { bars = chorusBars.slice(); bars[bars.length - 1] = String(prog[(n - 1) % 4]).padEnd(8, "-"); }
+    else bars = writeBars(k, n, prog, r, opts);
+    if (name === "CHORUS") chorusBars = bars;
+    const groove = k === "intro" ? st.intro : k === "verse" ? st.v : k === "build" ? "build" : k === "chorus" ? chorusGroove : k === "break" ? st.bd : "hits";
+    const bass = k === "chorus" ? st.bc : k === "build" ? "rrrrrrrr" : k === "outro" || k === "intro" ? "r-------" : k === "break" ? "r-------" : st.bv;
+    const fill = k === "build" || k === "outro" ? null : k === "chorus" || k === "intro" ? "ssssssss" : "s.s.hhll";
+    return {name, groove, bass, fill, glide: k === "intro" || k === "break", bars};
+  });
+  if (setTempo) { song.bpm = Math.round(st.bpm[0] + r() * (st.bpm[1] - st.bpm[0])); song.drive = +(st.drive[0] + r() * (st.drive[1] - st.drive[0])).toFixed(2); }
+  if (styleKey === "ballad" && setTempo) song.instrument = "piano";
+  song.seed = seed; song.style = styleKey;
+  song.title = pick(r, WORDS_A) + " " + pick(r, WORDS_B);
+  delete song.basedOn;
+}
+
+// ============================================================ play-test mode
+const game = {on:false};
+function tryIt(){
+  const c = compile(song);
+  if (c.errors.length) return toast("Fix the red bar first: " + c.errors[0].msg);
+  if (!c.lead.length) return toast("Add some notes first");
+  stopListen(); audio();
+  const spb = 60 / song.bpm, lead = 1.6;
+  Object.assign(game, {on: true, c, spb, start: ctx.currentTime + lead, notes: c.lead.map(n => ({...n, t: n.beat * spb, d: n.beats * spb, hit: 0})),
+    ev: [...c.bass.map(n => ({beat: n.beat, k: "bass", n})), ...c.drums.map(n => ({beat: n.beat, k: "drum", n}))].sort((a, b) => a.beat - b.beat),
+    ei: 0, score: 0, combo: 0, best: 0, perfect: 0, good: 0, miss: 0, flashes: [], end: c.beats * spb, pressed: [0,0,0,0]});
+  $("hTitle").textContent = song.title; $("results").classList.remove("show"); $("stage").classList.add("show");
+  resize(); game.timer = setInterval(gamePump, 25); game.raf = requestAnimationFrame(gameDraw); updHud();
+}
+function gamePump(){
+  const now = ctx.currentTime, ahead = now + .15;
+  while (game.ei < game.ev.length) { const e = game.ev[game.ei], t = game.start + e.beat * game.spb; if (t > ahead) break;
+    if (e.k === "bass") playBass(e.n.midi, t, e.n.beats * game.spb, e.n.vel * .9); else playDrum(e.n.v, t, e.n.vel * .9); game.ei++; }
+  const songT = now - game.start;
+  for (const n of game.notes) if (!n.hit && songT > n.t + .16) { n.hit = -1; game.miss++; game.combo = 0; updHud(); }
+  if (songT > game.end + 1.2 && !$("results").classList.contains("show")) finishGame();
+}
+function press(lane){
+  if (!game.on) return;
+  const songT = ctx.currentTime - game.start; game.pressed[lane] = performance.now();
+  let best = null, bd = 1;
+  for (const n of game.notes) { if (n.hit || n.lane !== lane) continue; const d = Math.abs(n.t - songT); if (d < bd) { bd = d; best = n; } if (n.t - songT > .3) break; }
+  if (!best || bd > .15) return;
+  const perfect = bd <= .055;
+  best.hit = 1; game.combo++; game.best = Math.max(game.best, game.combo);
+  perfect ? game.perfect++ : game.good++;
+  game.score += (perfect ? 100 : 60) * Math.min(4, 1 + Math.floor(game.combo / 10));
+  playChord(song.chords[best.chord], ctx.currentTime, Math.max(best.d, .2), song.instrument, song.drive);
+  game.flashes.push({lane, text: perfect ? "PERFECT" : "GOOD", at: performance.now()});
+  updHud();
+}
+function updHud(){ $("hScore").textContent = game.score.toLocaleString(); $("hCombo").textContent = `combo ${game.combo}` + (game.combo >= 10 ? ` · x${Math.min(4, 1 + Math.floor(game.combo / 10))}` : ""); }
+function finishGame(){
+  const total = game.notes.length, acc = Math.round(100 * (game.perfect + game.good * .6) / total);
+  $("rScore").textContent = game.score.toLocaleString();
+  $("rLine").textContent = `${game.perfect} perfect · ${game.good} good · ${game.miss} missed · best combo ${game.best} · ${acc}% accuracy`;
+  $("results").classList.add("show");
+}
+function quitGame(){ game.on = false; clearInterval(game.timer); cancelAnimationFrame(game.raf); $("stage").classList.remove("show"); if (ctx) { master.gain.setTargetAtTime(0, ctx.currentTime, .05); setTimeout(() => master.gain.setTargetAtTime(.8, ctx.currentTime, .05), 250); } }
+const cv = $("cv"), g2 = cv.getContext("2d");
+function resize(){ const dpr = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; g2.setTransform(dpr, 0, 0, dpr, 0, 0); }
+addEventListener("resize", () => game.on && resize());
+function laneGeom(){ const W = innerWidth, H = innerHeight, w = Math.min(W * .9, 520), x0 = (W - w) / 2; return {W, H, w, x0, lw: w / 4, hitY: H - Math.max(110, H * .16), speed: H * .62}; }
+function gameDraw(){
+  if (!game.on) return;
+  const G = laneGeom(), songT = ctx.currentTime - game.start, now = performance.now();
+  g2.fillStyle = "#07060a"; g2.fillRect(0, 0, G.W, G.H);
+  for (let l = 0; l < 4; l++) {
+    const x = G.x0 + l * G.lw;
+    g2.fillStyle = l % 2 ? "#110e17" : "#0e0b13"; g2.fillRect(x, 0, G.lw, G.H);
+    const glow = Math.max(0, 1 - (now - game.pressed[l]) / 180);
+    if (glow > 0) { g2.fillStyle = LANE_HEX[l] + Math.round(glow * 40).toString(16).padStart(2, "0"); g2.fillRect(x, 0, G.lw, G.H); }
+  }
+  // beat lines
+  g2.strokeStyle = "#221b2d"; g2.lineWidth = 1;
+  const firstBeat = Math.floor(songT / game.spb);
+  for (let b = firstBeat; b < firstBeat + 16; b++) { const y = G.hitY - (b * game.spb - songT) * G.speed; if (y < 0) break; if (y > G.H) continue;
+    g2.globalAlpha = b % 4 === 0 ? 1 : .45; g2.beginPath(); g2.moveTo(G.x0, y); g2.lineTo(G.x0 + G.w, y); g2.stroke(); }
+  g2.globalAlpha = 1;
+  // notes
+  for (const n of game.notes) {
+    const y = G.hitY - (n.t - songT) * G.speed; if (y < -40) break;
+    const yEnd = G.hitY - (n.t + n.d - songT) * G.speed;
+    if (yEnd > G.H + 40) continue;
+    const cx = G.x0 + (n.lane + .5) * G.lw, col = LANE_HEX[n.lane];
+    if (n.d > .3) { g2.fillStyle = col + (n.hit === 1 ? "cc" : "55"); g2.fillRect(cx - G.lw * .12, yEnd, G.lw * .24, y - yEnd); }
+    if (n.hit === 1) continue;
+    g2.globalAlpha = n.hit === -1 ? .25 : 1;
+    g2.fillStyle = col; g2.beginPath();
+    if (n.swipe) { g2.moveTo(cx, y - 16); g2.lineTo(cx + G.lw * .38, y); g2.lineTo(cx, y + 16); g2.lineTo(cx - G.lw * .38, y); }
+    else g2.roundRect(cx - G.lw * .38, y - 11, G.lw * .76, 22, 9);
+    g2.fill(); g2.globalAlpha = 1;
+  }
+  // hit line + keys
+  for (let l = 0; l < 4; l++) {
+    const cx = G.x0 + (l + .5) * G.lw, on = now - game.pressed[l] < 120;
+    g2.strokeStyle = LANE_HEX[l]; g2.lineWidth = on ? 5 : 3; g2.beginPath(); g2.roundRect(cx - G.lw * .4, G.hitY - 14, G.lw * .8, 28, 11); g2.stroke();
+    g2.fillStyle = "#a99fbc"; g2.font = "700 12px system-ui"; g2.textAlign = "center";
+    g2.fillText(song.chords[l].name + "  ·  " + "DFJK"[l], cx, G.hitY + 38);
+  }
+  // judgements
+  game.flashes = game.flashes.filter(f => now - f.at < 450);
+  for (const f of game.flashes) { const a = 1 - (now - f.at) / 450; g2.globalAlpha = a; g2.fillStyle = f.text === "PERFECT" ? "#ffd23f" : "#f3eefa";
+    g2.font = "900 16px system-ui"; g2.fillText(f.text, G.x0 + (f.lane + .5) * G.lw, G.hitY - 30 - (1 - a) * 24); }
+  g2.globalAlpha = 1;
+  if (songT < 0) { g2.fillStyle = "#f3eefa"; g2.font = "900 46px system-ui"; g2.textAlign = "center"; g2.fillText(String(Math.ceil(-songT / .5) || "GO"), G.W / 2, G.H * .4); }
+  // progress
+  g2.fillStyle = "#2c2539"; g2.fillRect(G.x0, G.H - 6, G.w, 4); g2.fillStyle = "#ff5c8a"; g2.fillRect(G.x0, G.H - 6, G.w * Math.max(0, Math.min(1, songT / game.end)), 4);
+  game.raf = requestAnimationFrame(gameDraw);
+}
+cv.addEventListener("pointerdown", e => { const G = laneGeom(); const l = Math.floor((e.clientX - G.x0) / G.lw); if (l >= 0 && l < 4) press(l); });
+
+// ============================================================ share / export / library
+function b64e(s){ return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+function b64d(s){ s = s.replace(/-/g, "+").replace(/_/g, "/"); return decodeURIComponent(escape(atob(s))); }
+function compact(s){ return {t: s.title, b: s.bpm, i: s.instrument, d: s.drive, sd: s.seed, c: s.chords.map(c => [c.name, c.root, c.notes]), s: s.sections.map(x => [x.name, x.groove, x.bass, x.fill || "", x.glide ? 1 : 0, x.bars.join(" ")])}; }
+function expand(o){ return {v:1, title:o.t, bpm:o.b, instrument:o.i, drive:o.d, seed:o.sd, chords:o.c.map(([name, root, notes]) => ({name, root, notes, type: typeOfName(name)})),
+  sections:o.s.map(([name, groove, bass, fill, glide, bars]) => ({name, groove, bass, fill: fill || null, glide: !!glide, bars: bars.split(" ")}))}; }
+function slug(s){ return (s || "song").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "song"; }
+function pascal(s){ return (s || "Song").replace(/[^A-Za-z0-9]+/g, " ").trim().split(" ").map(w => w[0].toUpperCase() + w.slice(1)).join("") || "Song"; }
+function csExport(){
+  const f = n => { const v = +n.toFixed(2); return (v === 0 ? "0" : String(v).replace(/^0\./, ".").replace(/^-0\./, "-.")) + "f"; };
+  const helper = c => c.type === "power" ? "P" : c.type === "minor" ? "M" : "C";
+  const q = s => '"' + String(s).replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"';
+  const lines = [];
+  lines.push(`private static SongDefinition ${pascal(song.title)}()`, "{");
+  lines.push(`    // Made in the Throne Rock Composer${song.seed != null ? " · seed " + song.seed : ""}${song.basedOn ? " · remix of " + song.basedOn : ""}. Instrument: ${song.instrument}.`);
+  lines.push(`    var t = new Tune(new[] { ${song.chords.map(c => `${helper(c)}(${q(c.name)},${c.root},${c.notes.join(",")})`).join(", ")} });`);
+  for (const s of song.sections) {
+    lines.push(`    t.Section(${q(s.name)}, ${q(s.groove)}, ${q(s.bass)}, ${s.fill ? q(s.fill) : "null"}, ${s.glide},`);
+    for (let i = 0; i < s.bars.length; i += 4) lines.push("        " + s.bars.slice(i, i + 4).map(q).join(", ") + (i + 4 >= s.bars.length ? ");" : ","));
+  }
+  lines.push(`    return t.Finish(${q(slug(song.title))}, ${q(song.title)}, ${song.bpm}, ${f(song.drive)}, ${q("Composer · " + song.instrument)});`, "}");
+  return lines.join("\n");
+}
+let exTab = "cs";
+function openExport(){
+  const c = compile(song);
+  if (c.errors.length) toast("Heads up: " + c.errors[0].msg);
+  $("exHint").textContent = exTab === "cs"
+    ? "Paste this into OriginalSongs.cs in the Throne Rock package and add it to Create(). It plays exactly like this page, with the game's own sound."
+    : "The song file. Keep it, send it to the team, or open it again later with the Songs button.";
+  $("exText").value = exTab === "cs" ? csExport() : JSON.stringify(song, null, 1);
+  document.querySelectorAll("#exTab button").forEach(b => b.classList.toggle("sel", b.dataset.v === exTab));
+  if (!$("dExport").open) $("dExport").showModal();
+}
+function renderLib(){
+  $("libSeeds").innerHTML = SEEDS.map((sd, i) => `<button data-seed="${i}"><b>${sd.title}</b><small>${sd.label} · ${sd.bpm} BPM</small></button>`).join("");
+  const mine = mySongs();
+  $("libMine").innerHTML = mine.length ? mine.map((m, i) => `<button data-mine="${i}"><b>${esc(m.title)}</b><small>${m.bpm} BPM · ${m.chords.map(c => c.name).join(" ")}</small><small data-rmmine="${i}" style="color:#ff7b88">remove</small></button>`).join("")
+    : `<div class="hint">Nothing saved yet. Press Save in the top bar.</div>`;
+}
+function loadSong(s, msg){ stopListen(); snapshot(); song = s; renderAll(); persist(); if (msg) toast(msg); }
+let toastT;
+function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600); }
+
+// ============================================================ wiring
+function wire(){
+  // key helper
+  $("kRoot").innerHTML = NOTE.map((n, i) => `<option value="${i}">${n}</option>`).join("");
+  const fillProgs = () => { $("kProg").innerHTML = PROGS[$("kMode").value].map((p, i) => `<option value="${i}">${p[0]}</option>`).join(""); };
+  $("kMode").onchange = fillProgs; fillProgs();
+  $("kApply").onclick = () => {
+    const p = PROGS[$("kMode").value][+$("kProg").value], key = +$("kRoot").value, power = $("kPower").value === "power";
+    snapshot(); song.chords = p[1].map((iv, i) => makeChord((key + iv) % 12, power ? "power" : p[2][i])); renderAll(); persist();
+    toast("Chords: " + song.chords.map(c => c.name).join(" · "));
+  };
+  $("pads").addEventListener("change", e => {
+    const t = e.target, i = +(t.dataset.pr ?? t.dataset.pt); const c = song.chords[i];
+    snapshot();
+    const pc = t.dataset.pr != null ? +t.value : pcFromA(c.root), type = t.dataset.pt != null ? t.value : c.type;
+    song.chords[i] = makeChord(pc, type); renderAll(); persist(); audition(i);
+  });
+  $("pads").addEventListener("click", e => { if (e.target.dataset.aud != null) audition(+e.target.dataset.aud); });
+  // song fields
+  $("fTitle").oninput = e => { song.title = e.target.value; persist(); };
+  $("fBpm").onchange = e => { snapshot(); song.bpm = Math.max(60, Math.min(220, +e.target.value || 120)); renderAll(); persist(); };
+  $("fDrive").oninput = e => { song.drive = +e.target.value; $("driveVal").textContent = Math.round(song.drive * 100) + "%"; persist(); };
+  $("fSeed").onchange = e => { song.seed = +e.target.value; persist(); };
+  $("fInst").onclick = e => { const v = e.target.dataset.v; if (!v) return; snapshot(); song.instrument = v; renderSong(); persist(); audition(0);
+    if (v === "synth") toast("Synth is a composer preview for now. In the game it plays as guitar."); };
+  $("tool").onclick = e => { const v = e.target.closest("button")?.dataset.v; if (!v) return; tool = v; document.querySelectorAll("#tool button").forEach(b => b.classList.toggle("sel", b.dataset.v === v)); };
+  // grid
+  $("secs").addEventListener("pointerdown", onDown);
+  addEventListener("pointermove", onMove); addEventListener("pointerup", onUp); addEventListener("pointercancel", onUp);
+  $("secs").addEventListener("click", e => {
+    const d = e.target.closest("button")?.dataset; if (!d) return;
+    const one = k => d[k] != null ? +d[k] : null;
+    if (one("listen") != null) { if (player.on) stopListen(); listen(one("listen")); return; }
+    snapshot();
+    if (one("addbar") != null) song.sections[one("addbar")].bars.push("........");
+    else if (d.dup) { const [s, b] = d.dup.split(":").map(Number); song.sections[s].bars.splice(b + 1, 0, song.sections[s].bars[b]); }
+    else if (d.del) { const [s, b] = d.del.split(":").map(Number); if (song.sections[s].bars.length > 1) song.sections[s].bars.splice(b, 1); else { history.pop(); return toast("A section needs at least one bar"); } }
+    else if (one("up") != null) { const s = one("up"); if (s > 0) [song.sections[s - 1], song.sections[s]] = [song.sections[s], song.sections[s - 1]]; }
+    else if (one("down") != null) { const s = one("down"); if (s < song.sections.length - 1) [song.sections[s + 1], song.sections[s]] = [song.sections[s], song.sections[s + 1]]; }
+    else if (one("copy") != null) { const s = one("copy"); song.sections.splice(s + 1, 0, clone(song.sections[s])); }
+    else if (one("rm") != null) { if (song.sections.length > 1) song.sections.splice(one("rm"), 1); else { history.pop(); return toast("Keep at least one section"); } }
+    else if (one("reroll") != null) {
+      const s = one("reroll"), sec = song.sections[s];
+      song.seed = (song.seed || 1); const r = rng(song.seed * 31 + s * 7 + Date.now() % 997);
+      sec.bars = writeBars(kindOf(sec.name), sec.bars.length, pick(r, PROG_ORDERS), r, {style: song.style || "rock", swipes: /SWIPE|STAIR|TRILL/i.test(sec.name) || sec.bars.join("").match(/[a-d]/) != null});
+      toast("New notes for " + sec.name);
+    } else { history.pop(); return; }
+    renderSecs(); persist();
+  });
+  $("secs").addEventListener("change", e => {
+    const d = e.target.dataset; snapshot();
+    if (d.name != null) song.sections[+d.name].name = e.target.value.toUpperCase();
+    else if (d.groove != null) song.sections[+d.groove].groove = e.target.value;
+    else if (d.bass != null) song.sections[+d.bass].bass = e.target.value;
+    else if (d.fill != null) song.sections[+d.fill].fill = e.target.value || null;
+    else if (d.glide != null) song.sections[+d.glide].glide = e.target.checked;
+    else { history.pop(); return; }
+    renderSecs(); persist();
+  });
+  $("bAddSec").onclick = () => {
+    snapshot(); const name = $("newSecKind").value, k = kindOf(name);
+    const st = STYLES[song.style || "rock"];
+    song.sections.push({name, groove: k === "chorus" ? st.c[0] : k === "build" ? "build" : k === "intro" ? st.intro : k === "break" ? st.bd : k === "outro" ? "hits" : st.v,
+      bass: k === "chorus" ? st.bc : k === "outro" || k === "break" ? "r-------" : st.bv, fill: k === "outro" || k === "build" ? null : "s.s.hhll", glide: false,
+      bars: k === "outro" ? ["0-------", "------.."] : Array(4).fill("........")});
+    renderSecs(); persist(); toast(name + " added. Paint notes or press the dice.");
+  };
+  // top bar
+  $("bPlay").onclick = () => listen(null);
+  $("bTry").onclick = tryIt;
+  $("bUndo").onclick = undo;
+  $("bSave").onclick = () => {
+    const mine = mySongs(), i = mine.findIndex(m => m.title === song.title);
+    if (i >= 0) mine[i] = clone(song); else mine.unshift(clone(song));
+    localStorage.setItem("trc.songs", JSON.stringify(mine.slice(0, 60))); toast(`Saved "${song.title}" on this device`);
+  };
+  $("bShare").onclick = async () => {
+    const url = location.origin + location.pathname + "#s=" + b64e(JSON.stringify(compact(song)));
+    window.history.replaceState(null, "", url);
+    try { await navigator.clipboard.writeText(url); toast("Link copied. Anyone who opens it gets this song."); }
+    catch (e) { prompt("Copy this link:", url); }
+  };
+  $("bExport").onclick = openExport;
+  $("exTab").onclick = e => { const v = e.target.dataset.v; if (v) { exTab = v; openExport(); } };
+  $("exCopy").onclick = async () => { try { await navigator.clipboard.writeText($("exText").value); toast("Copied"); } catch (e) { $("exText").select(); document.execCommand("copy"); toast("Copied"); } };
+  $("exDl").onclick = () => {
+    const blob = new Blob([$("exText").value], {type: "text/plain"}), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = slug(song.title) + (exTab === "cs" ? ".cs.txt" : ".throne-song.json"); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  $("bLib").onclick = () => { renderLib(); $("dLib").showModal(); };
+  $("dLib").addEventListener("click", e => {
+    const b = e.target.closest("[data-rmmine],[data-mine],[data-seed]"); if (!b) return;
+    if (e.target.dataset.rmmine != null) { const m = mySongs(); m.splice(+e.target.dataset.rmmine, 1); localStorage.setItem("trc.songs", JSON.stringify(m)); renderLib(); return; }
+    if (b.dataset.seed != null) { const sd = SEEDS[+b.dataset.seed]; loadSong(fromSeed(sd), `Opened ${sd.title}. Change anything, it's your remix.`); }
+    else if (b.dataset.mine != null) loadSong(clone(mySongs()[+b.dataset.mine]), "Opened");
+    $("dLib").close();
+  });
+  $("bBlank").onclick = () => { loadSong(blankSong(), "New song. Pick chords, then paint notes."); $("dLib").close(); };
+  $("bGen").onclick = () => { $("gSeed").value = Math.floor(Math.random() * 99999) + 1; $("gStyle").value = song.style || "rock"; $("dGen").showModal(); };
+  $("gDice").onclick = () => { $("gSeed").value = Math.floor(Math.random() * 99999) + 1; };
+  $("gGo").onclick = () => {
+    const seed = Math.max(1, +$("gSeed").value || 1);
+    stopListen(); snapshot();
+    generate(seed, $("gStyle").value, $("gLen").value, $("gSwipe").checked, $("gTempo").checked);
+    renderAll(); persist(); $("dGen").close(); toast(`"${song.title}" from seed ${seed}. Press Listen.`);
+  };
+  $("hQuit").onclick = quitGame; $("rBack").onclick = quitGame; $("rAgain").onclick = () => { quitGame(); tryIt(); };
+  addEventListener("keydown", e => {
+    if (game.on) { const i = "dfjk".indexOf(e.key.toLowerCase()), j = "1234".indexOf(e.key); if (e.repeat) return;
+      if (i >= 0) press(i); else if (j >= 0) press(j); else if (e.key === "Escape") quitGame(); return; }
+    if (e.target.matches("input,select,textarea")) return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); undo(); }
+    else if (e.key === " ") { e.preventDefault(); listen(null); }
+  });
+}
+
+function boot(){
+  wire();
+  const m = location.hash.match(/#s=([\w-]+)/);
+  if (m) { try { song = expand(JSON.parse(b64d(m[1]))); toast(`Opened "${song.title}" from a shared link`); } catch (e) { song = null; toast("That song link is broken"); } }
+  if (!song) { try { song = JSON.parse(localStorage.getItem("trc.current") || "null"); } catch (e) { song = null; } }
+  if (!song || !song.sections) song = fromSeed(SEEDS[0]);
+  renderAll();
+}
+boot();
+</script>
+</body>
+</html>
