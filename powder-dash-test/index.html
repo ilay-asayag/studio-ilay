@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Powder Dash TEST (Guy PRs #3-#5) · Game Studio Hub</title>
+<meta name="theme-color" content="#0e1d29">
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #0e1d29; color: #fff;
+    font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { display: flex; justify-content: center; align-items: center; }
+  #game { width: min(100vw, 56.25dvh); height: 100dvh; position: relative; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  #status { position: absolute; inset: 34% 8% auto; text-align: center; padding: 22px 20px; background: #142c3e;
+    border-radius: 18px; pointer-events: none; }
+  #status b { display: block; font-size: 22px; margin-bottom: 12px; }
+  .bar { height: 8px; border-radius: 99px; background: #0b1822; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: #8fd6ea; transition: width .2s; }
+  small { display: block; margin-top: 12px; color: #b4cbdc; }
+  .back { position: fixed; top: 10px; left: 10px; z-index: 2; color: #b4cbdc; text-decoration: none; font-size: 13px;
+    background: rgba(14, 29, 41, .7); padding: 6px 10px; border-radius: 99px; }
+</style>
+</head>
+<body>
+<a class="back" href="../">&larr; Game Studio Hub</a>
+<div id="game">
+  <canvas id="unity-canvas" tabindex="0"></canvas>
+  <div id="status"><b>Powder Dash</b><div class="bar"><i id="fill"></i></div><small id="msg">Loading about 130 MB, best on Wi-Fi.</small></div>
+</div>
+<script>
+// GitHub Pages limits files to 100 MB and cannot send Content-Encoding headers, so the build is stored gzipped
+// (the data file split into pieces). These virtual URLs are put back together and unzipped in the browser
+// (DecompressionStream) before Unity reads them.
+(function () {
+  var V = "202612061148";
+  var files = {
+    "Build/WebNative-202612061148.data": { parts: ["Build/WebNative.data.gz.part-a", "Build/WebNative.data.gz.part-b", "Build/WebNative.data.gz.part-c"],
+      type: "application/octet-stream", size: 135443033 },
+    "Build/WebNative-202612061148.wasm": { parts: ["Build/WebNative.wasm.gz"], type: "application/wasm", size: 64456498 }
+  };
+  var realFetch = window.fetch.bind(window);
+  function joined(parts) {
+    var i = 0, reader = null;
+    return new ReadableStream({
+      pull: function (ctl) {
+        if (!reader) {
+          if (i >= parts.length) { ctl.close(); return; }
+          return realFetch(parts[i++]).then(function (r) {
+            if (!r.ok) throw new Error("Could not load " + parts[i - 1] + " (" + r.status + ")");
+            reader = r.body.getReader();
+            return this.pull(ctl);
+          }.bind(this));
+        }
+        return reader.read().then(function (res) {
+          if (res.done) { reader = null; return this.pull(ctl); }
+          ctl.enqueue(res.value);
+        }.bind(this));
+      }
+    });
+  }
+  window.fetch = function (input, init) {
+    var url = typeof input === "string" ? input : input.url;
+    var key = Object.keys(files).filter(function (k) { return url.indexOf(k) >= 0; })[0];
+    if (!key) return realFetch(input, init);
+    var f = files[key];
+    var headers = { "Content-Type": f.type, "Content-Length": String(f.size) };
+    if (init && init.method === "HEAD") return Promise.resolve(new Response(null, { status: 200, headers: headers }));
+    var body = joined(f.parts).pipeThrough(new DecompressionStream("gzip"));
+    return Promise.resolve(new Response(body, { status: 200, headers: headers }));
+  };
+  window.__pdVersion = V;
+})();
+</script>
+<script src="Build/WebNative.loader.js"></script>
+<script>
+  var canvas = document.getElementById("unity-canvas"), statusBox = document.getElementById("status");
+  if (!("DecompressionStream" in window)) {
+    document.getElementById("msg").textContent = "This browser is too old to run the game. Update it and try again.";
+  } else {
+    createUnityInstance(canvas, {
+      dataUrl: "Build/WebNative-202612061148.data",
+      frameworkUrl: "Build/WebNative.framework.js",
+      codeUrl: "Build/WebNative-202612061148.wasm",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "PlayPerfect",
+      productName: "Powder Dash",
+      productVersion: "202612061148",
+      cacheControl: function (url) { return url.indexOf(".data") >= 0 ? "immutable" : "no-store"; },
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+    }, function (p) {
+      document.getElementById("fill").style.width = Math.round(p * 100) + "%";
+    }).then(function (instance) {
+      window.unityInstance = instance;
+      statusBox.remove();
+      var back = document.querySelector(".back"); if (back) back.remove();
+      canvas.focus();
+    }).catch(function (e) {
+      document.getElementById("msg").textContent = "Could not start the game: " + e;
+      console.error(e);
+    });
+  }
+</script>
+</body>
+</html>
