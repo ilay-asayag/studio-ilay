@@ -27,7 +27,12 @@
     display: flex; flex-direction: column; transition: transform .18s ease, border-color .18s ease; }
   .card:hover { transform: translateY(-3px); border-color: #423a55; }
   .shot { position: relative; aspect-ratio: 5 / 7; overflow: hidden; background: #000; display: block; }
-  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform .35s ease; }
+  .shot { cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .12s ease, filter .12s ease; }
+  .shot:hover img { transform: scale(1.04); }
+  .shot:active { transform: scale(.96); filter: brightness(1.15); }
+  .set { align-self: flex-start; color: var(--dim); font-size: 14px; font-weight: 600; text-decoration: none; margin-top: 4px; }
+  .set:hover { color: var(--text); }
   .badge { position: absolute; bottom: 10px; left: 10px; font-size: 12px; font-weight: 700; letter-spacing: .02em;
     background: rgba(13, 11, 20, .78); border: 1px solid rgba(255,255,255,.14); padding: 4px 9px; border-radius: 999px; }
   .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
@@ -40,7 +45,7 @@
   .btn:hover { background: #fff; }
   .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); flex: 0 0 auto; }
   .btn.ghost:hover { border-color: #5a5070; }
-  @media (max-width: 600px) { .body { padding: 10px 12px 12px; gap: 6px; } h2 { font-size: 17px; } .body p { display: none; } .kind { font-size: 11px; } .actions { flex-direction: column; gap: 6px; margin-top: 2px; } .btn { padding: 9px 8px; font-size: 14px; } .btn.ghost { flex: 1; } .badge { bottom: 8px; left: 8px; font-size: 11px; } }
+  @media (max-width: 600px) { .body { padding: 10px 12px 12px; gap: 6px; } h2 { font-size: 17px; } .body p { display: none; } .kind { font-size: 11px; } .actions { flex-direction: column; gap: 6px; margin-top: 2px; } .btn { padding: 9px 8px; font-size: 14px; } .set { font-size: 13px; margin-top: 0; } .badge { bottom: 8px; left: 8px; font-size: 11px; } }
   footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; padding: 22px 0 40px; }
 </style>
 </head>
@@ -48,7 +53,7 @@
 <div class="wrap">
   <header>
     <div class="mark"><div class="logo">G</div><h1>Game Studio Hub</h1></div>
-    <p class="tag">Small one-thumb games built for the Throne app. Every one plays in your browser, best on a phone.</p>
+    <p class="tag">Small one-thumb games built for the Throne app. Tap a poster to play, best on a phone.</p>
     <p class="tag" style="font-size:16px">Play Perfect team: <a href="https://claude.ai/artifact/GmNWp2tFnx1vXH1kw65rDA" style="color:var(--accent);font-weight:700">rate and review the games here</a>, and see the <a href="https://claude.ai/artifact/GmNWp2tFnx1vXH1kw65rDA#leaderboards" style="color:var(--accent);font-weight:700">leaderboards</a>. When a run ends, tap "Post to leaderboard" to save your score.</p>
   </header>
 
@@ -63,10 +68,7 @@
         <div class="kind">Shooter</div>
         <h2>Nebula Rush</h2>
         <p>Drag to fly, your guns fire on their own. Power up through six gun levels, add missiles, lightning or drones, and take down three bosses.</p>
-        <div class="actions">
-          <a class="btn" href="nebula-rush/">Play</a>
-          <a class="btn ghost" href="nebula-rush/settings.html">Settings</a>
-        </div>
+        <a class="set" href="nebula-rush/settings.html">&#9881; Settings</a>
       </div>
     </article>
 
@@ -79,7 +81,6 @@
         <div class="kind">Arcade glider</div>
         <h2>Sky Dunes</h2>
         <p>Hold to dive down the dunes, let go to fly off the crests. Chase the sun from island to island before night falls.</p>
-        <div class="actions"><a class="btn" href="sky-dunes/">Play</a></div>
       </div>
     </article>
 
@@ -92,7 +93,6 @@
         <div class="kind">Colour puzzle</div>
         <h2>Pixel Picnic</h2>
         <p>Send colour-matched ant colonies to eat a pixel-art picnic, tile by tile. Plan the order, keep the five spots free, chain clean streaks.</p>
-        <div class="actions"><a class="btn" href="pixel-picnic/">Play</a></div>
       </div>
     </article>
 
@@ -105,10 +105,7 @@
         <div class="kind">Arcade</div>
         <h2>Sky Swish</h2>
         <p>Flap a winged basketball over the city and drop it through every hoop. Clean swishes in a row set it on fire.</p>
-        <div class="actions">
-          <a class="btn" href="sky-swish/">Play</a>
-          <a class="btn ghost" href="sky-swish/#settings">Settings</a>
-        </div>
+        <a class="set" href="sky-swish/#settings">&#9881; Settings</a>
       </div>
     </article>
 
@@ -121,7 +118,6 @@
         <div class="kind">Arcade</div>
         <h2>Knife Storm</h2>
         <p>Throw knives into a spinning wheel that brakes and whips back. Hit another knife and the wheel breaks. Beat the boss.</p>
-        <div class="actions"><a class="btn" href="spin-strike/">Play</a></div>
       </div>
     </article>
 
@@ -134,7 +130,6 @@
         <div class="kind">Rhythm runner</div>
         <h2>Neon Dash</h2>
         <p>Tap to jump your neon cube over spikes, in time with the music. Levels, a practice mode and its own leaderboard. Play in landscape.</p>
-        <div class="actions"><a class="btn" href="https://henasayag.github.io/NEON-DASH/">Play</a></div>
       </div>
     </article>
 
@@ -146,7 +141,6 @@
         <div class="kind">Rhythm</div>
         <h2>Throne Rock</h2>
         <p>Every tap plays the chord. Hit the tiles on the beat, hold the long ones and slide between lanes.</p>
-        <div class="actions"><a class="btn" href="https://ilay-asayag.github.io/throne-rock-play/">Play</a></div>
       </div>
     </article>
     <article class="card">
@@ -158,7 +152,6 @@
         <div class="kind">Endless runner</div>
         <h2>Powder Dash</h2>
         <p>Snowboard down the mountain: swipe between lanes, duck the gates and jump for style in the air.</p>
-        <div class="actions"><a class="btn" href="powder-dash/">Play</a></div>
       </div>
     </article>
   </main>
