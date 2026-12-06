@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leaderboards · Game Studio Hub</title>
+<meta name="theme-color" content="#0d0b14">
+<style>
+  :root { --bg: #0d0b14; --panel: #17141f; --line: #2a2536; --text: #f4f1fa; --dim: #a59fb3; --accent: #ffb547; --red: #e5372a; --me: rgba(255,181,71,.14); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 48px; }
+  header { padding: 28px 0 10px; }
+  .back { color: var(--dim); text-decoration: none; font-size: 14px; }
+  h1 { margin: 10px 0 4px; font-size: clamp(30px, 6vw, 46px); letter-spacing: -.02em; line-height: 1.05; }
+  .sub { color: var(--dim); margin: 0; }
+  .me { margin-top: 12px; font-size: 14px; color: var(--dim); }
+  .me b { color: var(--text); }
+  .me button { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; font-weight: 700; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 14px 0 6px; position: sticky; top: 0; background: var(--bg); z-index: 2; scrollbar-width: none; }
+  .chips a { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; text-decoration: none; font-size: 14px; font-weight: 700;
+    padding: 5px 12px 5px 5px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); }
+  .chips img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; object-position: center 20%; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 540px), 1fr)); gap: 14px; margin-top: 10px; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px; scroll-margin-top: 64px; }
+  .gh { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .gh img { width: 46px; height: 64px; border-radius: 10px; object-fit: cover; }
+  .gh h2 { margin: 0; font-size: 20px; flex: 1; }
+  .gh .n { color: var(--dim); font-size: 13px; font-weight: 400; display: block; }
+  .play { text-decoration: none; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 999px; background: var(--text); color: var(--bg); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 560px) { .cols { grid-template-columns: 1fr; } }
+  h3 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+  .note { color: var(--dim); font-size: 12.5px; margin: -2px 0 6px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; gap: 10px; align-items: baseline; padding: 6px 8px; border-radius: 9px; font-size: 15px; }
+  li:nth-child(odd) { background: rgba(255,255,255,.025); }
+  li.you { background: var(--me); }
+  li .r { width: 1.6em; color: var(--dim); font-variant-numeric: tabular-nums; text-align: right; flex: 0 0 auto; }
+  li:nth-child(1) .r { color: #ffd34d; } li:nth-child(2) .r { color: #d6dbe4; } li:nth-child(3) .r { color: #e3a46b; }
+  li .p { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  li .s { font-weight: 800; font-variant-numeric: tabular-nums; }
+  li .w { color: var(--dim); font-size: 12px; width: 4.2em; text-align: right; flex: 0 0 auto; }
+  .empty { color: var(--dim); font-size: 14px; padding: 6px 8px; }
+  .status { color: var(--dim); font-size: 13px; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="../">&larr; Game Studio Hub</a>
+    <h1>Leaderboards</h1>
+    <p class="sub">Every finished run saves automatically. Updates live.</p>
+    <div class="me" id="me"></div>
+  </header>
+  <nav class="chips" id="chips"></nav>
+  <main class="grid" id="boards"></main>
+  <p class="status" id="status">Loading scores&hellip;</p>
+</div>
+<script src="../lb.js" data-prompt="off"></script>
+<script>
+(function () {
+  var DB = "https://studio-ilay-scores-default-rtdb.firebaseio.com";
+  var GAMES = [
+    { id: "nebula-rush", name: "Nebula Rush", url: "../nebula-rush/" },
+    { id: "sky-dunes", name: "Sky Dunes", url: "../sky-dunes/" },
+    { id: "pixel-picnic", name: "Pixel Picnic", url: "../pixel-picnic/" },
+    { id: "sky-swish", name: "Sky Swish", url: "../sky-swish/" },
+    { id: "spin-strike", name: "Knife Storm", url: "../spin-strike/" },
+    { id: "throne-rock", name: "Throne Rock", url: "https://ilay-asayag.github.io/throne-rock-play/" },
+    { id: "powder-dash", name: "Powder Dash", url: "../powder-dash/" }
+  ];
+  var players = {}, scores = {}, me = (window.StudioLeaderboard && StudioLeaderboard.player()) || {};
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function nf(n) { return Math.round(n).toLocaleString(); }
+  function name(row) { return (players[row.p] && players[row.p].name) || row.n || "Player"; }
+  function ago(t) {
+    var s = (Date.now() - t) / 1000;
+    if (s < 60) return "now"; if (s < 3600) return Math.floor(s / 60) + "m ago"; if (s < 86400) return Math.floor(s / 3600) + "h ago";
+    return Math.floor(s / 86400) + "d ago";
+  }
+  function boards(id) {
+    var rows = scores[id] || [];
+    var top = rows.slice().sort(function (a, b) { return b.s - a.s || a.t - b.t; }).slice(0, 10);
+    var by = {};
+    rows.forEach(function (r) { (by[r.p] = by[r.p] || []).push(r.s); });
+    var avg = Object.keys(by).filter(function (p) { return by[p].length >= 3; }).map(function (p) {
+      var best = by[p].sort(function (a, b) { return b - a; }).slice(0, 10);
+      return { p: p, s: best.reduce(function (a, b) { return a + b; }, 0) / best.length, k: best.length, n: (rows.filter(function (r) { return r.p === p; })[0] || {}).n };
+    }).sort(function (a, b) { return b.s - a.s; }).slice(0, 10);
+    return { top: top, avg: avg, runs: rows.length, people: Object.keys(by).length };
+  }
+  function list(rows, kind) {
+    if (!rows.length) return '<div class="empty">' + (kind === "avg" ? "Needs 3 runs from a player." : "No scores yet. Be the first!") + "</div>";
+    return "<ol>" + rows.map(function (r, i) {
+      return '<li class="' + (r.p === me.pid ? "you" : "") + '"><span class="r">' + (i + 1) + '</span><span class="p">' + esc(name(r)) + (r.p === me.pid ? " (you)" : "") +
+        '</span><span class="s">' + nf(r.s) + "</span>" + (kind === "avg" ? '<span class="w">' + r.k + " runs</span>" : '<span class="w">' + ago(r.t) + "</span>") + "</li>";
+    }).join("") + "</ol>";
+  }
+  function render() {
+    me = (window.StudioLeaderboard && StudioLeaderboard.player()) || {};
+    document.getElementById("me").innerHTML = me.name ? "Playing as <b>" + esc(me.name) + '</b> &middot; <button id="cn">Change name</button>' :
+      'No player name yet: one is asked the first time you play. <button id="cn">Pick it now</button>';
+    document.getElementById("cn").onclick = function () { StudioLeaderboard.changeName(); var t = setInterval(function () { if (!document.querySelector("form input[name=n]")) { clearInterval(t); render(); } }, 400); };
+    document.getElementById("boards").innerHTML = GAMES.map(function (g) {
+      var b = boards(g.id);
+      return '<section id="' + g.id + '"><div class="gh"><img src="../img/' + g.id + '.jpg" alt=""><h2>' + esc(g.name) +
+        '<span class="n">' + b.runs + (b.runs === 1 ? " run" : " runs") + " &middot; " + b.people + (b.people === 1 ? " player" : " players") + "</span></h2>" + '<a class="play" href="' + g.url + '">Play</a></div>' +
+        '<div class="cols"><div><h3>Top 10 scores</h3>' + list(b.top, "top") + '</div><div><h3>Best average</h3><p class="note">Each player\'s best 10 runs, averaged.</p>' + list(b.avg, "avg") + "</div></div></section>";
+    }).join("");
+  }
+  document.getElementById("chips").innerHTML = GAMES.map(function (g) { return '<a href="#' + g.id + '"><img src="../img/' + g.id + '.jpg" alt="">' + esc(g.name) + "</a>"; }).join("");
+  function get(path) { return fetch(DB + path).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  var first = true;
+  function refresh() {
+    Promise.all([get("/players.json")].concat(GAMES.map(function (g) { return get("/scores/" + g.id + '.json?orderBy="s"&limitToLast=2000'); }))).then(function (res) {
+      players = res[0] || {};
+      GAMES.forEach(function (g, i) { var o = res[i + 1] || {}; scores[g.id] = Object.keys(o).map(function (k) { return o[k]; }); });
+      render();
+      document.getElementById("status").textContent = "Updated " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + ". Refreshes every 20 seconds.";
+      if (first && location.hash) { first = false; var el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+      first = false;
+    }).catch(function () { document.getElementById("status").textContent = "Couldn't reach the scores. Retrying..."; });
+  }
+  refresh();
+  setInterval(function () { if (!document.hidden && !document.querySelector("form input[name=n]")) refresh(); }, 20000);
+})();
+</script>
+</body>
+</html>
