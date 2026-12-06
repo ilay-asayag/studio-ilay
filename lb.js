@@ -10,7 +10,8 @@
   var DB = "https://studio-ilay-scores-default-rtdb.firebaseio.com";
   var BOARD = "https://ilay-asayag.github.io/studio-ilay/leaderboards/";
   var NAMES = { "nebula-rush": "Nebula Rush", "sky-dunes": "Sky Dunes", "pixel-picnic": "Pixel Picnic", "sky-swish": "Sky Swish",
-    "spin-strike": "Knife Storm", "throne-rock": "Throne Rock", "powder-dash": "Powder Dash" };
+    "spin-strike": "Knife Storm", "throne-rock": "Throne Rock", "powder-dash": "Powder Dash",
+    "shatter-score": "Shatter Score", "neon-derby": "Neon Derby", "whack-attack": "Whack Attack", "pop-n-drop": "Pop n Drop" };
   var KEY = "studio.player", QKEY = "studio.queue";
   var me = document.currentScript, GAME = me && me.dataset.game;
   var FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif";

@@ -69,8 +69,17 @@
     { id: "sky-swish", name: "Sky Swish", url: "../sky-swish/" },
     { id: "spin-strike", name: "Knife Storm", url: "../spin-strike/" },
     { id: "throne-rock", name: "Throne Rock", url: "https://ilay-asayag.github.io/throne-rock-play/" },
-    { id: "powder-dash", name: "Powder Dash", url: "../powder-dash/" }
+    { id: "powder-dash", name: "Powder Dash", url: "../powder-dash/" },
+    { id: "neon-dash", name: "Neon Dash", by: "Hen", url: "https://henasayag.github.io/NEON-DASH/", hen: true },
+    { id: "shatter-score", name: "Shatter Score", by: "Ofir", url: "https://ofir119.github.io/aio-games-hub/shatter-score/index.html", ofir: true },
+    { id: "neon-derby", name: "Neon Derby", by: "Ofir", url: "https://ofir119.github.io/aio-games-hub/neon-derby/index.html", ofir: true },
+    { id: "whack-attack", name: "Whack Attack", by: "Ofir", url: "https://ofir119.github.io/aio-games-hub/whack-attack/index.html", ofir: true },
+    { id: "pop-n-drop", name: "Pop n Drop", by: "Ofir", url: "https://ofir119.github.io/aio-games-hub/pop-n-drop/index.html", ofir: true }
   ];
+  // Hen's Neon Dash keeps its own shared leaderboard (Cloud Firestore, public read): best % of each level per player.
+  var HEN = "https://firestore.googleapis.com/v1/projects/neon-dash-41850/databases/(default)/documents/levels/";
+  var HEN_LEVELS = [["level-01", "First Light"], ["level-02", "Static Bloom"], ["level-03", "Overdrive"], ["level-04", "Impossible"]];
+  var hen = {};
   var players = {}, scores = {}, me = (window.StudioLeaderboard && StudioLeaderboard.player()) || {};
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function nf(n) { return Math.round(n).toLocaleString(); }
@@ -104,7 +113,20 @@
       'No player name yet: one is asked the first time you play. <button id="cn">Pick it now</button>';
     document.getElementById("cn").onclick = function () { StudioLeaderboard.changeName(); var t = setInterval(function () { if (!document.querySelector("form input[name=n]")) { clearInterval(t); render(); } }, 400); };
     document.getElementById("boards").innerHTML = GAMES.map(function (g) {
+      var head = '<section id="' + g.id + '"><div class="gh"><img src="../img/' + g.id + '.jpg" alt=""><h2>' + esc(g.name) + "<span class=\"n\">";
+      if (g.hen) {
+        return head + 'By Hen &middot; best % of each level</span></h2><a class="play" href="' + g.url + '">Play</a></div><div class="cols">' +
+          HEN_LEVELS.map(function (l) {
+            var rows = hen[l[0]] || [];
+            return "<div><h3>" + esc(l[1]) + "</h3>" + (rows.length ? "<ol>" + rows.slice(0, 10).map(function (r, i) {
+              return '<li><span class="r">' + (i + 1) + '</span><span class="p">' + esc(r.name) + '</span><span class="s">' + Math.round(r.pct * 100) + '%</span><span class="w">' + (r.attempts ? r.attempts + " tries" : "") + "</span></li>";
+            }).join("") + "</ol>" : '<div class="empty">No runs yet.</div>') + "</div>";
+          }).join("") + "</div></section>";
+      }
       var b = boards(g.id);
+      if (g.ofir && !b.runs) {
+        return head + "By Ofir</span></h2>" + '<a class="play" href="' + g.url + '">Play</a></div><div class="empty">Scores appear here once ' + esc(g.name) + " sends them. Coming soon.</div></section>";
+      }
       return '<section id="' + g.id + '"><div class="gh"><img src="../img/' + g.id + '.jpg" alt=""><h2>' + esc(g.name) +
         '<span class="n">' + b.runs + (b.runs === 1 ? " run" : " runs") + " &middot; " + b.people + (b.people === 1 ? " player" : " players") + "</span></h2>" + '<a class="play" href="' + g.url + '">Play</a></div>' +
         '<div class="cols"><div><h3>Top 10 scores</h3>' + list(b.top, "top") + '</div><div><h3>Best average</h3><p class="note">Each player\'s best 10 runs, averaged.</p>' + list(b.avg, "avg") + "</div></div></section>";
@@ -117,6 +139,16 @@
     Promise.all([get("/players.json")].concat(GAMES.map(function (g) { return get("/scores/" + g.id + '.json?orderBy="s"&limitToLast=2000'); }))).then(function (res) {
       players = res[0] || {};
       GAMES.forEach(function (g, i) { var o = res[i + 1] || {}; scores[g.id] = Object.keys(o).map(function (k) { return o[k]; }); });
+      return Promise.all(HEN_LEVELS.map(function (l) {
+        return fetch(HEN + l[0] + "/scores?pageSize=300").then(function (r) { return r.json(); }).then(function (o) {
+          var num = function (f) { return f ? +(f.doubleValue != null ? f.doubleValue : f.integerValue || 0) : 0; };
+          hen[l[0]] = ((o && o.documents) || []).map(function (d) {
+            var f = d.fields || {};
+            return { name: (f.name || {}).stringValue || "Player", pct: num(f.pct), attempts: num(f.attempts) };
+          }).sort(function (a, b) { return b.pct - a.pct || a.attempts - b.attempts; });
+        }).catch(function () { });
+      }));
+    }).then(function () {
       render();
       document.getElementById("status").textContent = "Updated " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + ". Refreshes every 20 seconds.";
       if (first && location.hash) { first = false; var el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
