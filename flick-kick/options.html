@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flick Kick Feedback Options</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:ital,wght@1,700;1,800&family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1116;--card:#171b22;--text:#e8ecf2;--muted:#9aa3b2;--line:#2a313c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,sans-serif;padding:24px 16px 48px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:900px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.controls button{background:#232a35;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font:600 13px Inter;cursor:pointer}
+.controls button:hover{background:#2d3644}
+.grid{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
+.opt{width:300px}
+.opt h2{font-size:16px;margin:0 0 2px}
+.opt p{color:var(--muted);margin:0 0 10px;font-size:13px;min-height:58px}
+.phone{position:relative;width:300px;height:620px;border-radius:30px;overflow:hidden;border:6px solid #000;box-shadow:0 10px 30px #0008;
+ background:linear-gradient(#3d6f9e 0,#5e94c6 8%,#25303c 8%,#2b3542 24%,#3c4652 24%,#3c4652 25%,#5a6370 25%,#4a525e 44%,#1d2b3a 44%,#203243 50%,#3f7b2c 50%,#4c8a33 63%,#3f7b2c 63%,#4c8a33 76%,#3f7b2c 76%,#4c8a33 100%)}
+.crowd{position:absolute;left:0;right:0;top:25%;height:19%;opacity:.55;background:repeating-linear-gradient(90deg,#c44 0 3px,#35c 3px 6px,#eb5 6px 9px,#ddd 9px 12px,#555 12px 15px),repeating-linear-gradient(0deg,transparent 0 4px,#0006 4px 5px);background-blend-mode:multiply}
+.boards{position:absolute;left:0;right:0;top:44%;height:3.2%;background:linear-gradient(90deg,#c22 0 25%,#2564c8 25% 50%,#c22 50% 75%,#2564c8 75%)}
+.hud{position:absolute;top:0;left:0;right:0;height:52px;background:#0007;color:#fff;font:700 11px Inter;padding:6px 14px;display:flex;justify-content:space-between}
+.hud b{display:block;font-size:22px;line-height:1.1}
+.goal{position:absolute;left:38px;width:224px;top:216px;height:76px;border:4px solid #f4f4f4;border-bottom:none;
+ background:repeating-linear-gradient(90deg,#fff3 0 1px,transparent 1px 7px),repeating-linear-gradient(0deg,#fff3 0 1px,transparent 1px 7px)}
+.ring{position:absolute;border-radius:50%;width:34px;height:34px;transform:translate(-50%,-50%);
+ background:radial-gradient(circle,#d52121 0 28%,#fff 28% 38%,#d52121 38% 62%,#fff 62% 86%,#1d2a45 86%)}
+.ring.small{width:24px;height:24px}
+.ball{position:absolute;width:22px;height:22px;border-radius:50%;left:150px;top:470px;transform:translate(-50%,-50%);
+ background:radial-gradient(circle at 35% 35%,#fff 0 30%,#ddd 60%,#999);box-shadow:inset -3px -3px 0 #2224}
+.ball::after{content:"";position:absolute;inset:6px;background:#222;clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%)}
+.spot{position:absolute;left:131px;top:478px;width:38px;height:9px;border-radius:50%;background:#ffffffcc}
+.fx{position:absolute;inset:0;pointer-events:none}
+.label{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#fff9;font:600 11px Inter}
+
+/* ---------- A: Stadium Gold ---------- */
+.A .pts{font:42px 'Bebas Neue';color:#ffd54a;-webkit-text-stroke:1.5px #4a2b00;text-shadow:0 2px 0 #4a2b00}
+.A .big{font:64px/0.9 'Bebas Neue';letter-spacing:1px;background:linear-gradient(#fff6c4,#ffd23f 45%,#c98a06 55%,#ffe27a);-webkit-background-clip:text;color:transparent;-webkit-text-stroke:2px #3b2200;filter:drop-shadow(0 3px 0 #3b2200) drop-shadow(0 0 14px #ffcf4a88)}
+.A .sub2{font:22px 'Bebas Neue';color:#fff;letter-spacing:2px;text-shadow:0 2px 0 #0008}
+.A .medal{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#ffe58a 0 18%,#b8860b 18% 24%,#ffe58a 24% 46%,#b8860b 46% 52%,#ffe58a 52% 74%,#7a5200 74% 80%,transparent 80%);
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.9}
+.A .rays{position:absolute;left:50%;top:50%;width:200px;height:200px;transform:translate(-50%,-50%);background:repeating-conic-gradient(#ffd54a55 0 8deg,transparent 8deg 22deg);border-radius:50%;
+ -webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:spin 4s linear infinite}
+.A .miss{font:54px 'Bebas Neue';color:#ff6a4d;-webkit-text-stroke:1.5px #3a0d00;letter-spacing:2px}
+.A .spent{background:radial-gradient(circle,#ffd23f 0 28%,#fff6c4 28% 38%,#ffd23f 38% 62%,#fff6c4 62% 86%,#7a5200 86%)!important;box-shadow:0 0 14px #ffd23f}
+
+/* ---------- B: Broadcast ---------- */
+.B .pts{font:800 italic 26px 'Barlow Condensed';color:#0b1220;background:#3df5c8;padding:0 8px;transform:skewX(-12deg);box-shadow:3px 3px 0 #0b1220}
+.B .big{font:800 italic 50px/1 'Barlow Condensed';color:#fff;letter-spacing:1px;background:linear-gradient(90deg,#1046d8,#1a7bff);padding:6px 22px 4px;transform:skewX(-12deg);box-shadow:6px 6px 0 #3df5c8}
+.B .sub2{font:800 italic 22px 'Barlow Condensed';color:#0b1220;background:#3df5c8;padding:1px 14px;transform:skewX(-12deg);margin-top:6px;display:inline-block}
+.B .miss{font:800 italic 40px 'Barlow Condensed';color:#fff;background:#e5304d;padding:4px 20px;transform:skewX(-12deg);box-shadow:5px 5px 0 #0b1220}
+.B .spent{background:radial-gradient(circle,#3df5c8 0 28%,#0b1220 28% 38%,#3df5c8 38% 62%,#0b1220 62% 86%,#3df5c8 86%)!important;box-shadow:0 0 12px #3df5c8}
+
+/* ---------- C: Comic Sticker ---------- */
+.C .pts{font:36px Bangers;color:#ffe14d;letter-spacing:1px;-webkit-text-stroke:2px #1a1a1a;paint-order:stroke fill;text-shadow:3px 3px 0 #1a1a1a}
+.C .burst{position:absolute;left:50%;top:50%;width:210px;height:150px;transform:translate(-50%,-50%) rotate(-6deg);background:#ffe14d;
+ clip-path:polygon(50% 0,58% 22%,80% 6%,74% 30%,100% 26%,82% 46%,100% 62%,76% 64%,84% 92%,60% 74%,50% 100%,40% 74%,16% 92%,24% 64%,0 62%,18% 46%,0 26%,26% 30%,20% 6%,42% 22%);
+ filter:drop-shadow(4px 4px 0 #1a1a1a)}
+.C .burst::after{content:"";position:absolute;inset:0;background:radial-gradient(#e8392f 1.2px,transparent 1.6px) 0 0/7px 7px;opacity:.35}
+.C .big{font:52px/1 Bangers;color:#fff;letter-spacing:2px;-webkit-text-stroke:3px #1a1a1a;paint-order:stroke fill;text-shadow:4px 4px 0 #e8392f;transform:rotate(-6deg)}
+.C .sub2{font:24px Bangers;color:#1a1a1a;letter-spacing:1px;transform:rotate(-6deg)}
+.C .miss{font:46px Bangers;color:#fff;letter-spacing:2px;-webkit-text-stroke:3px #1a1a1a;paint-order:stroke fill;text-shadow:4px 4px 0 #3a7bd5;transform:rotate(4deg)}
+.C .spent{background:radial-gradient(circle,#ffe14d 0 28%,#1a1a1a 28% 38%,#ffe14d 38% 62%,#1a1a1a 62% 86%,#ffe14d 86%)!important}
+
+/* shared animation pieces */
+.float{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.center{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);text-align:center;width:300px;height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.notes{max-width:960px;margin:28px auto 0;border-top:1px solid var(--line);padding-top:18px}
+.notes h3{font-size:15px;margin:16px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#1c222b}
+@media (max-width:700px){.grid{gap:28px}}
+</style>
+</head>
+<body>
+<h1>Hit feedback - 3 directions</h1>
+<p class="sub">Same moments in every phone, played in sync: ring hit with "+points" at the ring, bullseye, 3 in a row, miss. Pure CSS mock, no Higgsfield credits used. Pick a direction (or mix), then I generate the real elements on Higgsfield with your approval per generation.</p>
+<div class="controls">
+  <button data-m="hit">Ring hit</button>
+  <button data-m="bull">Bullseye</button>
+  <button data-m="streak">3 in a row</button>
+  <button data-m="miss">Miss</button>
+  <button data-m="loop">Play all (loop)</button>
+</div>
+
+<div class="grid">
+  <div class="opt"><h2>A - Stadium Gold</h2><p>Premium, AIO "Throne" gold. Condensed gold lettering, spinning light rays, medal behind the word. Closest to the reference's energy, own look.</p><div class="phone A"></div></div>
+  <div class="opt"><h2>B - Broadcast</h2><p>Live-TV sports graphics. Slanted panels slide in fast, electric blue + mint, clean and modern. Least cartoon, very readable.</p><div class="phone B"></div></div>
+  <div class="opt"><h2>C - Comic Sticker</h2><p>Loud and playful. Jagged starburst stickers, thick outlines, halftone dots, wobble pop. Most "fun", most casual.</p><div class="phone C"></div></div>
+</div>
+
+<div class="notes">
+  <h3>What the reference does on a hit (measured at 24 fps)</h3>
+  <table>
+    <tr><th>Moment</th><th>Reference behaviour</th><th>Our plan (all directions)</th></tr>
+    <tr><td>Ring hit</td><td>Splash at the impact point, the points number pops out of the ring, rises a little and stays small next to it; the ring turns gold and stays gold until the next kick.</td><td>Impact flash + 8 sparks, "+20" pops at the ring (0.15 s scale-in), drifts up 18 px and fades by 0.9 s; ring switches to the "spent" style.</td></tr>
+    <tr><td>Bullseye</td><td>Same as ring hit, plus a big stamp above the goal: round medal badge with rays + "BULLSEYE!" word. Scale-in ~0.2 s, hold ~1 s, blur-fade out.</td><td>"+60" at the ring plus centre stamp: in 0.18 s with overshoot, hold 0.9 s, out 0.25 s. Never covers the goal.</td></tr>
+    <tr><td>Streak</td><td>"3 IN A ROW!" starburst with the bonus number.</td><td>Same slot as bullseye; bonus "+40" on a second line. Replaces a bullseye stamp if both fire.</td></tr>
+    <tr><td>Miss</td><td>Short stamp ("TRY AGAIN" / "BAD LUCK") on a crossed X.</td><td>Short, quieter stamp ("MISS", "WOODWORK!" when it hits the frame). 0.6 s, no sound sting.</td></tr>
+    <tr><td>Score / HUD</td><td>Score counter jumps.</td><td>Score rolls up over 0.3 s; small "+N" also under the score.</td></tr>
+  </table>
+  <h3>Copy options (pick per moment)</h3>
+  <table>
+    <tr><th>Moment</th><th>Options</th></tr>
+    <tr><td>Bullseye</td><td>BULLSEYE! / DEAD CENTRE! / PERFECT!</td></tr>
+    <tr><td>Streak</td><td>3 IN A ROW! / ON FIRE! / HAT-TRICK!</td></tr>
+    <tr><td>Miss</td><td>MISS / SO CLOSE / OFF TARGET</td></tr>
+    <tr><td>Woodwork</td><td>WOODWORK! / POST! / OFF THE BAR!</td></tr>
+  </table>
+  <h3>What Higgsfield would make after you pick</h3>
+  <table>
+    <tr><th>Element</th><th>Notes</th></tr>
+    <tr><td>Bullseye badge / streak burst / miss stamp</td><td>3 sprites, transparent, styled to the chosen direction. Words stay live text (as in Solitaire), so copy is easy to change.</td></tr>
+    <tr><td>Target ring (normal + spent)</td><td>2 sprites, flat and clean (Kate's rule for small sprites).</td></tr>
+    <tr><td>Hit splash + sparks</td><td>1 sprite sheet or 3 single FX sprites (glow, star, spark).</td></tr>
+    <tr><td>One in-game styleframe</td><td>Full 9:16 frame of the chosen direction to lock colours before the sprites.</td></tr>
+  </table>
+</div>
+
+<script>
+const DIRS = {
+  A:{hit:'+20',bull:['BULLSEYE!',''],streak:['3 IN A ROW!','+40'],miss:'MISS',spark:'#ffd54a'},
+  B:{hit:'+20',bull:['BULLSEYE','+60'],streak:['3 IN A ROW','+40 BONUS'],miss:'MISS',spark:'#3df5c8'},
+  C:{hit:'+20',bull:['BULLSEYE!','+60'],streak:['ON FIRE!','3 IN A ROW +40'],miss:'SO CLOSE!',spark:'#ffe14d'}
+};
+const RINGS = [{x:78,y:248,s:''},{x:150,y:236,s:''},{x:222,y:262,s:'small'}];
+
+function build(phone){
+  phone.innerHTML = `<div class="crowd"></div><div class="boards"></div>
+   <div class="hud"><div>SCORE<b class="score">0</b></div><div style="text-align:right">TIME<b>0:42.10</b></div></div>
+   <div class="goal"></div>${RINGS.map((r,i)=>`<div class="ring ${r.s}" data-i="${i}" style="left:${r.x}px;top:${r.y}px"></div>`).join('')}
+   <div class="spot"></div><div class="ball"></div><div class="fx"></div><div class="label"></div>`;
+}
+document.querySelectorAll('.phone').forEach(build);
+
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function anim(el, frames, opts){ return el.animate(frames, Object.assign({fill:'forwards'}, opts)).finished; }
+
+async function shoot(phone, tx, ty, ms=380){
+  const b = phone.querySelector('.ball');
+  b.getAnimations().forEach(a=>a.cancel());
+  await anim(b,[{left:'150px',top:'470px',width:'22px',height:'22px'},{left:tx+'px',top:ty+'px',width:'9px',height:'9px'}],{duration:ms,easing:'cubic-bezier(.2,.7,.4,1)'});
+}
+function resetBall(phone){ const b=phone.querySelector('.ball'); b.getAnimations().forEach(a=>a.cancel()); }
+
+function sparks(phone, x, y, color){
+  const fx = phone.querySelector('.fx');
+  for(let i=0;i<8;i++){
+    const s=document.createElement('div'); s.className='spark'; s.style.left=x+'px'; s.style.top=y+'px'; s.style.background=color; fx.appendChild(s);
+    const a=i/8*Math.PI*2, d=26+Math.random()*12;
+    s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d}px)) scale(.3)`,opacity:0}],{duration:420,easing:'ease-out',fill:'forwards'}).finished.then(()=>s.remove());
+  }
+  const f=document.createElement('div'); f.className='spark'; Object.assign(f.style,{left:x+'px',top:y+'px',width:'44px',height:'44px',background:`radial-gradient(circle,#fff,${color}88 40%,transparent 70%)`}); fx.appendChild(f);
+  f.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:'translate(-50%,-50%) scale(1.4)',opacity:0}],{duration:300,fill:'forwards'}).finished.then(()=>f.remove());
+}
+
+function floatPts(phone, x, y, text){
+  const fx = phone.querySelector('.fx');
+  const d=document.createElement('div'); d.className='float pts'; d.textContent=text; d.style.left=(x+4)+'px'; d.style.top=(y-26)+'px'; fx.appendChild(d);
+  d.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:0},{transform:'translate(-50%,-50%) scale(1.15)',opacity:1,offset:.17},{transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.3},{transform:'translate(-50%,-90%) scale(1)',opacity:1,offset:.75},{transform:'translate(-50%,-110%) scale(.95)',opacity:0}],{duration:900,fill:'forwards'}).finished.then(()=>d.remove());
+}
+
+async function stamp(phone, dir, html, hold=900){
+  const fx = phone.querySelector('.fx');
+  const c=document.createElement('div'); c.className='center'; c.innerHTML=html; fx.appendChild(c);
+  await anim(c,[{transform:'translate(-50%,-50%) scale(.2)',opacity:0},{transform:'translate(-50%,-50%) scale(1.12)',opacity:1,offset:.7},{transform:'translate(-50%,-50%) scale(1)',opacity:1}],{duration:dir==='B'?160:200,easing:'ease-out'});
+  await wait(hold);
+  await anim(c,[{opacity:1,filter:'blur(0)'},{opacity:0,filter:'blur(6px)',transform:dir==='B'?'translate(-120%,-50%)':'translate(-50%,-50%) scale(1.15)'}],{duration:250});
+  c.remove();
+}
+
+function bumpScore(phone, add){
+  const s=phone.querySelector('.score'); const from=+s.textContent, to=from+add, t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/300); s.textContent=Math.round(from+(to-from)*k); if(k<1) requestAnimationFrame(step)}; requestAnimationFrame(step);
+}
+
+async function moment(phone, m){
+  const dir = [...phone.classList].find(c=>DIRS[c]); const D = DIRS[dir];
+  phone.querySelectorAll('.ring').forEach(r=>r.classList.remove('spent'));
+  resetBall(phone);
+  if(m==='miss'){
+    await shoot(phone, 268, 196);
+    stamp(phone, dir, `<div class="miss">${D.miss}</div>`, 500);
+    await wait(900); resetBall(phone); return;
+  }
+  const r = m==='hit' ? RINGS[0] : m==='bull' ? RINGS[1] : RINGS[2];
+  await shoot(phone, r.x, r.y);
+  const ring = phone.querySelectorAll('.ring')[RINGS.indexOf(r)];
+  ring.classList.add('spent');
+  ring.animate([{transform:'translate(-50%,-50%) scale(1)'},{transform:'translate(-50%,-50%) scale(1.35)'},{transform:'translate(-50%,-50%) scale(1.1)'}],{duration:260,fill:'forwards'});
+  sparks(phone, r.x, r.y, D.spark);
+  const pts = m==='hit' ? 20 : m==='bull' ? 60 : 70;
+  floatPts(phone, r.x, r.y, '+'+pts);
+  bumpScore(phone, pts);
+  if(m==='bull'){
+    const extra = dir==='A' ? `<div class="rays"></div><div class="medal"></div>` : dir==='C' ? `<div class="burst"></div>` : '';
+    await stamp(phone, dir, `${extra}<div class="big" style="position:relative">${D.bull[0]}</div>${D.bull[1]?`<div class="sub2" style="position:relative">${D.bull[1]}</div>`:''}`);
+  } else if(m==='streak'){
+    const extra = dir==='A' ? `<div class="rays"></div>` : dir==='C' ? `<div class="burst"></div>` : '';
+    await stamp(phone, dir, `${extra}<div class="big" style="position:relative;font-size:${dir==='B'?40:48}px">${D.streak[0]}</div><div class="sub2" style="position:relative">${D.streak[1]}</div>`);
+  } else await wait(900);
+  resetBall(phone);
+}
+
+let looping = false;
+async function playAll(m){ await Promise.all([...document.querySelectorAll('.phone')].map(p=>moment(p,m))); }
+async function loop(){ looping = true; while(looping){ for(const m of ['hit','bull','streak','miss']){ if(!looping) return; await playAll(m); await wait(350);} } }
+document.querySelectorAll('.controls button').forEach(b=>b.onclick=()=>{ const m=b.dataset.m; if(m==='loop'){ if(!looping) loop(); } else { looping=false; playAll(m); } });
+loop();
+</script>
+</body>
+</html>

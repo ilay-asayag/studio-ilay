@@ -11,6 +11,8 @@ A landing page (by Studio Ilay) for four small games, all playable in the browse
   combo scoring, solid made hoops, starting balls, the glider, see-through hoops and the bot. It opens
   https://ilay-asayag.github.io/floppy-dunk/ with the matching URL switches and remembers the choices.
 - **Knife Storm** (`spin-strike/`): the Unity WebGL build.
+- **Flick Kick** (`flick-kick/`): the Unity WebGL build (gzip, decompressed in the browser). `flick-kick/?mode=bin`
+  opens the In the bin mode (flick into a bin, read the wind). Source: `Play-Perfect/platform-games-flick-kick`.
 
 Compiled builds and static pages only; no source code.
 
