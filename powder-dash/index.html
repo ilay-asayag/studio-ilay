@@ -32,11 +32,11 @@
 // (the data file split into pieces). These virtual URLs are put back together and unzipped in the browser
 // (DecompressionStream) before Unity reads them.
 (function () {
-  var V = "20261012";
+  var V = "202612061223";
   var files = {
-    "Build/WebNative-20261012.data": { parts: ["Build/WebNative.data.gz.part-a", "Build/WebNative.data.gz.part-b", "Build/WebNative.data.gz.part-c"],
-      type: "application/octet-stream", size: 135441739 },
-    "Build/WebNative-20261012.wasm": { parts: ["Build/WebNative.wasm.gz"], type: "application/wasm", size: 64455168 }
+    "Build/WebNative-202612061223.data": { parts: ["Build/WebNative.data.gz.part-a", "Build/WebNative.data.gz.part-b", "Build/WebNative.data.gz.part-c"],
+      type: "application/octet-stream", size: 135443121 },
+    "Build/WebNative-202612061223.wasm": { parts: ["Build/WebNative.wasm.gz"], type: "application/wasm", size: 64456596 }
   };
   var realFetch = window.fetch.bind(window);
   function joined(parts) {
@@ -78,13 +78,13 @@
     document.getElementById("msg").textContent = "This browser is too old to run the game. Update it and try again.";
   } else {
     createUnityInstance(canvas, {
-      dataUrl: "Build/WebNative-20261012.data",
+      dataUrl: "Build/WebNative-202612061223.data",
       frameworkUrl: "Build/WebNative.framework.js",
-      codeUrl: "Build/WebNative-20261012.wasm",
+      codeUrl: "Build/WebNative-202612061223.wasm",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "PlayPerfect",
       productName: "Powder Dash",
-      productVersion: "20261012",
+      productVersion: "202612061223",
       cacheControl: function (url) { return url.indexOf(".data") >= 0 ? "immutable" : "no-store"; },
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
     }, function (p) {

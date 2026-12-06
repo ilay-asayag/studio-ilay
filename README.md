@@ -6,7 +6,6 @@ A landing page (by Studio Ilay) for four small games, all playable in the browse
 
 - **Powder Dash** (`powder-dash/`): the Unity WebGL build. The data file is stored gzipped in pieces (GitHub's
   100 MB file limit); the page joins and unzips them in the browser before Unity reads them.
-- **Powder Dash TEST** (`powder-dash-test/`, not in the lobby): a test build of Guy's open PRs #3-#5 (chase camera, 0.75 s jump, quicker lane change). No leaderboard button, so test-rule scores stay off the board.
 - **Throne Rock**: links to https://ilay-asayag.github.io/throne-rock-play/.
 - **Sky Swish** (Floppy Dunk, `sky-swish/`): a settings page with switches for hearts, boosters, tricky hoops,
   combo scoring, solid made hoops, starting balls, the glider, see-through hoops and the bot. It opens
