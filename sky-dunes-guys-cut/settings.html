@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sky Dunes · Guy's Cut · Settings</title>
+<link rel="icon" href="TemplateData/favicon.png">
+<style>
+  :root { color-scheme: dark; --ink: #fff7ec; --muted: #e8c8b8; --accent: #ffb04a; --hot: #ff4fb8; --card: rgba(40,20,58,.78); --line: #6a3f7c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink);
+    background: radial-gradient(130% 70% at 50% 110%, #ffb36b 0%, #e2675a 25%, #6b3a73 58%, #241838 100%) fixed; }
+  main { max-width: 580px; margin: 0 auto; padding: 24px 18px 44px; }
+  img.logo { width: 100%; max-width: 340px; display: block; margin: 0 auto; filter: drop-shadow(0 8px 18px rgba(0,0,0,.35)); }
+  .cut { text-align: center; margin: 2px 0 8px; font-weight: 900; letter-spacing: .26em; color: #fff; font-size: 16px; text-shadow: 0 2px 0 #b8329a, 0 0 16px rgba(255,90,200,.7); }
+  .lead { text-align: center; color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+  .presets { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0 4px; }
+  .presets button { padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+  .presets button:hover { border-color: var(--accent); }
+  h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 26px 0 10px; }
+  .note { border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: 14px 14px 12px; margin-bottom: 12px; backdrop-filter: blur(6px); transition: opacity .15s; }
+  .note.off { opacity: .5; }
+  .head { display: flex; align-items: center; gap: 12px; }
+  .num { width: 26px; height: 26px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 13px; font-weight: 800; background: var(--hot); color: #fff; }
+  .head h3 { margin: 0; font-size: 16px; flex: 1; }
+  .when { font-size: 11px; color: var(--muted); letter-spacing: .06em; white-space: nowrap; }
+  .note p { margin: 8px 0 0; color: var(--muted); font-size: 13.5px; }
+  .note q { display: block; margin-top: 8px; padding-left: 10px; border-left: 3px solid var(--hot); color: #ffe0f2; font-size: 13px; quotes: none; }
+  .sw { position: relative; width: 50px; height: 30px; flex: none; }
+  .sw input { opacity: 0; width: 0; height: 0; position: absolute; }
+  .sw span { position: absolute; inset: 0; border-radius: 99px; background: #4a2f63; transition: .15s; cursor: pointer; }
+  .sw span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: .15s; }
+  .sw input:checked + span { background: linear-gradient(90deg, #ff7a1f, #ff4fb8); }
+  .sw input:checked + span::after { left: 23px; }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .row.two { grid-template-columns: repeat(2, 1fr); }
+  .row label { display: block; cursor: pointer; }
+  .row input { position: absolute; opacity: 0; pointer-events: none; }
+  .opt { border: 1px solid var(--line); background: rgba(20,10,32,.6); border-radius: 12px; padding: 10px 8px; text-align: center; transition: .15s; height: 100%; }
+  .opt b { display: block; font-size: 15px; }
+  .opt small { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+  .row input:checked + .opt { border-color: var(--accent); background: rgba(120,50,90,.75); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .sub { font-size: 12px; color: var(--muted); margin: 10px 0 -4px; letter-spacing: .04em; }
+  .play { display: block; width: 100%; margin-top: 28px; padding: 16px; border: 0; border-radius: 14px; font-size: 18px; font-weight: 800; color: #fff;
+    background: linear-gradient(90deg, #ff7a1f, #ff4fb8); cursor: pointer; text-align: center; text-decoration: none; box-shadow: 0 10px 30px rgba(255,80,140,.3); }
+  .foot { color: var(--muted); font-size: 13px; text-align: center; margin-top: 14px; }
+  .foot a { color: #ffe2a8; }
+  code { font-size: 11.5px; color: #ffe2a8; word-break: break-all; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="TemplateData/logo.png" alt="Sky Dunes">
+  <div class="cut">GUY&rsquo;S CUT</div>
+  <p class="lead">Guy&rsquo;s play-test notes, in the order he recorded them. Each one is a switch: try them all together, one at a time, or none.</p>
+  <div class="presets">
+    <button type="button" id="all">All of Guy&rsquo;s notes</button>
+    <button type="button" id="none">Original rules</button>
+  </div>
+
+  <form id="f">
+    <h2>Guy&rsquo;s notes</h2>
+
+    <div class="note" data-for="speed">
+      <div class="head"><span class="num">1</span><h3>Much higher top speed</h3><span class="when">22:48:30</span></div>
+      <q>Raise the max speed. Even when you play perfectly it tops out too slow. The fun is flying insanely fast.</q>
+      <div class="row">
+        <label><input type="radio" name="speed" value="0"><div class="opt"><b>Original</b><small>top 56</small></div></label>
+        <label><input type="radio" name="speed" value="1" checked><div class="opt"><b>Fast</b><small>top 80, fire 100</small></div></label>
+        <label><input type="radio" name="speed" value="2"><div class="opt"><b>Insane</b><small>top 100, fire 125</small></div></label>
+      </div>
+      <p>Less sand drag too. At high speed the camera pulls back further and warp lines streak past.</p>
+    </div>
+
+    <div class="note" data-for="dive">
+      <div class="head"><span class="num">2</span><h3>A much stronger dive</h3><span class="when">22:48:56</span></div>
+      <q>Holding should pull you down much harder, a sharper descent. Harder, but a lot more skill.</q>
+      <div class="row">
+        <label><input type="radio" name="dive" value="0"><div class="opt"><b>Original</b><small>gentle</small></div></label>
+        <label><input type="radio" name="dive" value="1" checked><div class="opt"><b>Strong</b><small>held gravity x1.8</small></div></label>
+        <label><input type="radio" name="dive" value="2"><div class="opt"><b>Sharp</b><small>held gravity x2.5</small></div></label>
+      </div>
+    </div>
+
+    <div class="note" data-for="cloud">
+      <div class="head"><span class="num">3</span><h3>Cloud time, not a cloud touch</h3><span class="when">22:49:18</span><label class="sw"><input type="checkbox" name="cloud" checked><span></span></label></div>
+      <q>Make it cloud time: the longer you stay up there, the more points. 1000, 2000, 3000.</q>
+      <div class="sub">Points per level</div>
+      <div class="row">
+        <label><input type="radio" name="cloudpts" value="500"><div class="opt"><b>500</b><small>500, 1000, 1500&hellip;</small></div></label>
+        <label><input type="radio" name="cloudpts" value="1000" checked><div class="opt"><b>1000</b><small>1000, 2000, 3000&hellip;</small></div></label>
+        <label><input type="radio" name="cloudpts" value="2000"><div class="opt"><b>2000</b><small>2000, 4000, 6000&hellip;</small></div></label>
+      </div>
+      <p>Reaching the clouds pays the first level. Every second you stay up there pays the next one. A ring at the top right fills toward the next payout; land and you get a CLOUD TIME total.</p>
+    </div>
+
+    <div class="note" data-for="boost">
+      <div class="head"><span class="num">4</span><h3>Mario Kart boosts</h3><span class="when">22:50:01</span><label class="sw"><input type="checkbox" name="boost" checked><span></span></label></div>
+      <q>Much stronger boosters, like a Mario Kart boost: a big kick of speed. A recovery point for a player who got stuck.</q>
+      <div class="sub">Speed kick</div>
+      <div class="row">
+        <label><input type="radio" name="kick" value="15"><div class="opt"><b>+15</b><small>a nudge</small></div></label>
+        <label><input type="radio" name="kick" value="25" checked><div class="opt"><b>+25</b><small>a real kick</small></div></label>
+        <label><input type="radio" name="kick" value="40"><div class="opt"><b>+40</b><small>rocket</small></div></label>
+      </div>
+      <p>Every boost lane kicks you to at least speed 50, even from a standstill, and lifts the top speed for two seconds. Boost lanes also show up more often.</p>
+    </div>
+
+    <div class="note" data-for="landscape">
+      <div class="head"><span class="num">5</span><h3>Landscape only</h3><span class="when">22:51:02</span><label class="sw"><input type="checkbox" name="landscape" checked><span></span></label></div>
+      <q>The game has to be horizontal. In portrait the player can&rsquo;t take in enough of what&rsquo;s coming.</q>
+      <p>Held upright, a phone asks you to turn it (and offers full screen). The bird sits on the left so you see the dunes ahead.</p>
+    </div>
+
+    <h2>Day length</h2>
+    <div class="row">
+      <label><input type="radio" name="daylight" value="45"><div class="opt"><b>Short</b><small>45 s</small></div></label>
+      <label><input type="radio" name="daylight" value="" checked><div class="opt"><b>Normal</b></div></label>
+      <label><input type="radio" name="daylight" value="120"><div class="opt"><b>Long</b><small>120 s</small></div></label>
+    </div>
+    <h2>Who plays</h2>
+    <div class="row two">
+      <label><input type="radio" name="bot" value="0" checked><div class="opt"><b>Me</b></div></label>
+      <label><input type="radio" name="bot" value="1"><div class="opt"><b>Watch the bot</b></div></label>
+    </div>
+    <a class="play" id="go" href="./">Play Guy&rsquo;s Cut</a>
+  </form>
+  <p class="foot">Link for this setup: <code id="link"></code></p>
+  <p class="foot"><a href="../sky-dunes/">Original Sky Dunes</a> &middot; <a href="../">Back to the hub</a></p>
+</main>
+<script>
+  const f = document.getElementById('f'), go = document.getElementById('go'), link = document.getElementById('link');
+  function url() {
+    const d = new FormData(f), q = new URLSearchParams();
+    q.set('cut', 'guy');
+    q.set('speed', d.get('speed'));
+    q.set('dive', d.get('dive'));
+    q.set('cloud', d.get('cloud') ? '1' : '0');
+    q.set('cloudpts', d.get('cloudpts'));
+    q.set('boost', d.get('boost') ? '1' : '0');
+    q.set('kick', d.get('kick'));
+    q.set('landscape', d.get('landscape') ? '1' : '0');
+    if (d.get('daylight')) q.set('daylight', d.get('daylight'));
+    if (d.get('bot') === '1') q.set('bot', '1');
+    return './?' + q.toString();
+  }
+  function paint() {
+    const d = new FormData(f);
+    const on = { speed: d.get('speed') !== '0', dive: d.get('dive') !== '0', cloud: !!d.get('cloud'), boost: !!d.get('boost'), landscape: !!d.get('landscape') };
+    document.querySelectorAll('.note').forEach(n => n.classList.toggle('off', !on[n.dataset.for]));
+    go.href = url();
+    link.textContent = new URL(go.href, location.href).href;
+  }
+  function preset(all) {
+    for (const n of ['cloud', 'boost', 'landscape']) f.elements[n].checked = all;
+    f.querySelector(`[name=speed][value="${all ? 1 : 0}"]`).checked = true;
+    f.querySelector(`[name=dive][value="${all ? 1 : 0}"]`).checked = true;
+    f.querySelector('[name=cloudpts][value="1000"]').checked = true;
+    f.querySelector('[name=kick][value="25"]').checked = true;
+    paint();
+  }
+  document.getElementById('all').onclick = () => preset(true);
+  document.getElementById('none').onclick = () => preset(false);
+  f.addEventListener('change', paint);
+  paint();
+</script>
+</body>
+</html>

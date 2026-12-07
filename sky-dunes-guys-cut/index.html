@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <script>
+        // iOS: game audio follows the ringer switch, like the native app.
+        if (navigator.audioSession) { try { navigator.audioSession.type = 'ambient'; } catch (e) {} }
+    </script>
+    <title>Sky Dunes · Guy's Cut</title>
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="description" content="Sky Dunes, Guy's Cut: much faster, a sharp dive, cloud time that pays more the longer you stay up, Mario Kart boosts, and landscape only.">
+    <meta property="og:title" content="Sky Dunes · Guy's Cut">
+    <meta property="og:description" content="Faster, sharper, higher. Hold to dive, let go to fly, stay in the clouds for 1000, 2000, 3000.">
+    <meta property="og:image" content="TemplateData/share.jpg">
+    <meta name="theme-color" content="#2b1d3f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="screen-orientation" content="landscape">
+    <link rel="icon" href="TemplateData/favicon.png">
+    <link rel="apple-touch-icon" href="TemplateData/apple-touch-icon.png">
+    <style>
+        :root { --ink: #fff7ec; --muted: #f3d9c4; --accent: #ff7a1f; --cyan: #5ff2ff; }
+        html, body { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden;
+            background: radial-gradient(120% 80% at 50% 110%, #ffb36b 0%, #e2675a 28%, #6b3a73 62%, #241838 100%);
+            font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); }
+        #stage { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+        /* Guy's Cut is a landscape game: a wide phone frame on desktops. */
+        #frame { position: relative; width: min(94vw, 1500px, calc(90vh * 844 / 390)); aspect-ratio: 844 / 390; background: #1b1428; overflow: hidden;
+            border-radius: 30px; box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 10px #120c1c; }
+        #unity-canvas { width: 100%; height: 100%; display: block; background: #1b1428; outline: none; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+        #loader { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 22px; background: linear-gradient(180deg, #4a2f63 0%, #c9605a 65%, #ffb46a 100%); transition: opacity .4s; }
+        #loader img { height: 34%; max-width: 70%; object-fit: contain; filter: drop-shadow(0 8px 18px rgba(0,0,0,.35)); animation: bob 1.6s ease-in-out infinite; }
+        #loader .cut { font-weight: 900; letter-spacing: .3em; font-size: clamp(13px, 2.2vw, 22px); color: #fff; text-shadow: 0 2px 0 #b8329a, 0 0 18px rgba(255,90,200,.7); transform: rotate(-3deg); margin-top: -10px; }
+        #bar { width: 42%; height: 12px; border-radius: 99px; background: rgba(0,0,0,.25); overflow: hidden; }
+        #fill { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #ffd46b, var(--accent), #ff4fb8); transition: width .2s; }
+        #status { font-size: 14px; color: var(--muted); letter-spacing: .04em; }
+        #info { max-width: min(94vw, 1100px); text-align: center; font-size: 14px; color: var(--muted); line-height: 1.5; }
+        #info b { color: var(--ink); }
+        #info a { color: #ffe2a8; }
+        #info kbd { background: rgba(255,255,255,.14); border-radius: 6px; padding: 1px 7px; font-family: inherit; }
+        /* Phones and tablets: the game fills the screen. */
+        @media (pointer: coarse), (max-height: 600px) {
+            #frame { width: 100vw; height: 100vh; height: 100dvh; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+            #info { display: none; }
+        }
+        /* Turn your phone: shown in portrait while landscape-only is on. */
+        #turn { position: fixed; inset: 0; z-index: 10; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 26px; text-align: center; padding: 30px;
+            background: radial-gradient(120% 70% at 50% 100%, #ff9a5a 0%, #c2507a 35%, #4a2a6e 70%, #1e1430 100%); }
+        body.portrait-lock #turn { display: flex; }
+        #turn .phone { width: 92px; height: 160px; border-radius: 18px; border: 6px solid #fff; position: relative; box-shadow: 0 10px 40px rgba(0,0,0,.35);
+            animation: turn 2.4s cubic-bezier(.6,-0.3,.3,1.3) infinite; }
+        #turn .phone::before { content: ""; position: absolute; left: 50%; top: 7px; width: 22px; height: 4px; margin-left: -11px; border-radius: 4px; background: #fff; opacity: .8; }
+        #turn .phone::after { content: ""; position: absolute; inset: 22px 10px; border-radius: 6px;
+            background: linear-gradient(180deg, #6b3a73, #e2675a 55%, #ffb36b); }
+        #turn h2 { margin: 0; font-size: 26px; font-weight: 900; letter-spacing: .02em; }
+        #turn p { margin: 0; color: var(--muted); max-width: 300px; line-height: 1.45; }
+        #turn button { margin-top: 6px; padding: 13px 26px; font: inherit; font-weight: 800; font-size: 16px; border: 0; border-radius: 99px; color: #fff;
+            background: linear-gradient(90deg, #ff7a1f, #ff4fb8); box-shadow: 0 8px 24px rgba(255,80,140,.35); }
+        #turn small { color: var(--muted); opacity: .8; }
+        #turn small a { color: #ffe2a8; }
+        @keyframes turn { 0%, 15% { transform: rotate(0) } 45%, 75% { transform: rotate(-90deg) } 100% { transform: rotate(0) } }
+        @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+    </style>
+</head>
+<body>
+<div id="stage">
+    <div id="frame">
+        <canvas id="unity-canvas" tabindex="-1"></canvas>
+        <div id="loader">
+            <img src="TemplateData/logo.png" alt="Sky Dunes">
+            <div class="cut">GUY&rsquo;S CUT</div>
+            <div id="bar"><div id="fill"></div></div>
+            <div id="status">Loading…</div>
+        </div>
+    </div>
+    <div id="info">
+        <b>Guy&rsquo;s Cut</b> &ndash; Sky Dunes with Guy&rsquo;s notes switched on (<a href="settings.html">turn each one on or off</a>).
+        <b>Hold</b> (finger, mouse or <kbd>Space</kbd>) to dive hard, <b>let go</b> to fly. It goes much faster now.
+        Stay up in the <b>clouds</b>: every second there pays more, 1000, 2000, 3000&hellip; The glowing <b>boost lanes</b> kick you forward like a Mario Kart boost.
+        <br><a href="?cut=guy&amp;bot=1">watch the bot</a> &middot; <a href="../sky-dunes/">original Sky Dunes</a> &middot; <a href="../">back to the hub</a>
+    </div>
+</div>
+<div id="turn" role="dialog" aria-label="Turn your phone">
+    <div class="phone"></div>
+    <h2>Turn your phone</h2>
+    <p>Guy&rsquo;s Cut is played sideways, so you can see the dunes coming.</p>
+    <button type="button" id="full">Play full screen</button>
+    <small><a href="settings.html">settings</a> &middot; <a href="#" id="anyway">play upright anyway</a></small>
+</div>
+<script>
+    // Guy's Cut is on unless the link already says otherwise (the settings page always sends every switch).
+    if (!/[?&]cut=/.test(location.search)) {
+        var q0 = location.search ? "&" + location.search.slice(1) : "";
+        history.replaceState(null, "", location.pathname + "?cut=guy" + q0 + location.hash);
+    }
+    // Landscape only (Guy, 22:51) unless ?landscape=0.
+    (function () {
+        var lock = new URLSearchParams(location.search).get("landscape") !== "0", skip = false;
+        var mq = window.matchMedia("(orientation: portrait) and (pointer: coarse)");
+        function check() { document.body.classList.toggle("portrait-lock", lock && !skip && mq.matches); }
+        if (mq.addEventListener) mq.addEventListener("change", check); else mq.addListener(check);
+        window.addEventListener("resize", check);
+        check();
+        document.getElementById("full").onclick = function () {
+            var el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
+            var p = req ? req.call(el) : null;
+            Promise.resolve(p).then(function () {
+                if (screen.orientation && screen.orientation.lock) return screen.orientation.lock("landscape");
+            }).catch(function () {}).then(check);
+        };
+        document.getElementById("anyway").onclick = function (e) { e.preventDefault(); skip = true; check(); };
+    })();
+</script>
+<script src="TemplateData/pp-fps.js"></script>
+<script src="Build/StandaloneWeb.loader.js"></script>
+<script>
+    var canvas = document.querySelector("#unity-canvas");
+    var config = {
+        dataUrl: "Build/StandaloneWeb.data.unityweb",
+        frameworkUrl: "Build/StandaloneWeb.framework.js.unityweb",
+        codeUrl: "Build/StandaloneWeb.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "DefaultCompany",
+        productName: "Sky Dunes",
+        productVersion: "1.0",
+        webglContextAttributes: { preserveDrawingBuffer: false, powerPreference: 2, premultipliedAlpha: true },
+    };
+    var fill = document.getElementById("fill"), status = document.getElementById("status"), loader = document.getElementById("loader");
+    createUnityInstance(canvas, config, function (p) {
+        fill.style.width = Math.round(p * 100) + "%";
+    }).then(function (instance) {
+        window.unityInstance = instance;
+        var q = new URLSearchParams(location.search), opts = [];
+        ["daylight", "seed", "hard", "wings", "cut", "speed", "dive", "cloud", "cloudpts", "boost", "kick"].forEach(function (k) { if (q.has(k)) opts.push(k + "=" + q.get(k)); });
+        if (opts.length) instance.SendMessage("GameDriver", "WebOptions", opts.join(";"));
+        var bot = q.get("bot"); if (bot === "1" || bot === "2") instance.SendMessage("GameDriver", "WebBot", bot);
+        loader.style.opacity = 0;
+        setTimeout(function () { loader.style.display = "none"; }, 450);
+        canvas.focus();
+    }).catch(function (message) {
+        status.textContent = "Could not start: " + message;
+    });
+    // Space / Up / W / S / Down hold, like a finger on the screen.
+    var KEYS = { Space: 1, ArrowUp: 1, ArrowDown: 1, KeyW: 1, KeyS: 1 }, keysDown = {};
+    function anyDown() { for (var k in keysDown) if (keysDown[k]) return true; return false; }
+    document.addEventListener("keydown", function (e) {
+        if (!KEYS[e.code]) return;
+        e.preventDefault();
+        if (e.repeat) return;
+        keysDown[e.code] = true;
+        if (window.unityInstance) window.unityInstance.SendMessage("GameDriver", "WebKeyDown");
+    });
+    document.addEventListener("keyup", function (e) {
+        if (!KEYS[e.code]) return;
+        e.preventDefault();
+        keysDown[e.code] = false;
+        if (!anyDown() && window.unityInstance) window.unityInstance.SendMessage("GameDriver", "WebKeyUp");
+    });
+    window.addEventListener("blur", function () {
+        keysDown = {};
+        if (window.unityInstance) window.unityInstance.SendMessage("GameDriver", "WebKeyUp");
+    });
+    // Long-press on a phone must not open the text-selection / callout menu.
+    canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+</script>
+</body>
+</html>
