@@ -58,7 +58,7 @@
 <main>
   <img class="logo" src="TemplateData/logo.png" alt="Nebula Rush">
   <div class="cut">GUY&rsquo;S CUT</div>
-  <p class="lead">Guy&rsquo;s play-test notes, in the order he recorded them, plus iteration 2. Each one is a switch: try them together, one at a time, or none.</p>
+  <p class="lead">Guy&rsquo;s play-test notes, in the order he recorded them, plus iterations 2 and 3. Each one is a switch: try them together, one at a time, or none.</p>
   <div class="presets">
     <button type="button" id="all">All of Guy&rsquo;s notes</button>
     <button type="button" id="none">Original rules</button>
@@ -154,16 +154,33 @@
       </div>
     </div>
 
+    <h2>Iteration 3 &middot; Ilay</h2>
+
+    <div class="note" data-for="quickfire">
+      <div class="head"><h3>Enemies shoot on sight</h3><label class="sw"><input type="checkbox" name="quickfire" checked><span></span></label></div>
+      <p>No warm-up: an enemy fires within about a second of showing up (it used to wait 1.5 s or more), and the quiet start of a run is shorter. Each hit costs a little less health (8 / 14 / 20) because many more shots come at you.</p>
+    </div>
+
+    <div class="note" data-for="keepshots">
+      <div class="head"><h3>Boss shots stay</h3><label class="sw"><input type="checkbox" name="keepshots" checked><span></span></label></div>
+      <p>When the boss gets angry (changes phase), the shots it already fired keep flying instead of vanishing mid-air.</p>
+    </div>
+
+    <div class="note" data-for="scarce">
+      <div class="head"><h3>Fewer boosters</h3><label class="sw"><input type="checkbox" name="scarce" checked><span></span></label></div>
+      <p>Gun upgrades and hearts drop as before, but shields, bombs, modules and x2 are much rarer (about 25 boosts a run instead of 55), and you get at most one shield per stage.</p>
+    </div>
+
     <div class="note">
       <div class="head"><h3>Cleaner HUD</h3></div>
-      <p>Always on. Score, clock and boosters live in a slim top bar. Active boosters show a ring timer. Messages pop up in one small strip near the top instead of across the middle. The results screen is a scoreboard.</p>
+      <p>Always on. Score, clock and boosters sit at the top with no dark strip over the game. A big health bar, a gold gun-level badge, ribbon banners for boss and stage moments. Active boosters show a ring timer. Messages pop up in one small strip near the top instead of across the middle. The results screen is a scoreboard.</p>
     </div>
 
     <h2>Difficulty</h2>
     <div class="row">
-      <label><input type="radio" name="diff" value="casual"><div class="opt"><b>Casual</b><small>10 per hit, auto-bomb</small></div></label>
-      <label><input type="radio" name="diff" value="normal" checked><div class="opt"><b>Normal</b><small>20 per hit</small></div></label>
-      <label><input type="radio" name="diff" value="veteran"><div class="opt"><b>Veteran</b><small>25 per hit, fast shots</small></div></label>
+      <label><input type="radio" name="diff" value="casual"><div class="opt"><b>Casual</b><small>8&ndash;10 per hit, auto-bomb</small></div></label>
+      <label><input type="radio" name="diff" value="normal" checked><div class="opt"><b>Normal</b><small>14&ndash;20 per hit</small></div></label>
+      <label><input type="radio" name="diff" value="veteran"><div class="opt"><b>Veteran</b><small>20&ndash;25 per hit, fast shots</small></div></label>
     </div>
     <h2>Stages (one boss each)</h2>
     <div class="row">
@@ -199,6 +216,7 @@
     q.set('eglow', d.get('eglow') ? '1' : '0');
     q.set('curve', d.get('curve'));
     q.set('time', d.get('time'));
+    for (const n of ['quickfire', 'keepshots', 'scarce']) q.set(n, d.get(n) ? '1' : '0');
     if (d.get('bot') === '1') { q.set('bot', '1'); q.set('go', '1'); }
     return './?' + q.toString();
   }
@@ -206,13 +224,14 @@
     const d = new FormData(f);
     const on = { shots: d.get('bcolor') !== 'orig' || d.get('bsize') !== '1000' || d.get('space') !== 'orig',
       laser: !!d.get('laser'), waves: !!d.get('waves'), health: !!d.get('health'), keeppower: !!d.get('keeppower'), modsec: d.get('modsec') !== '0',
-      enemies: d.get('esize') !== '1000' || !!d.get('eglow'), deck: d.get('curve') === 'exp', clock: d.get('time') !== '0' };
+      enemies: d.get('esize') !== '1000' || !!d.get('eglow'), deck: d.get('curve') === 'exp', clock: d.get('time') !== '0',
+      quickfire: !!d.get('quickfire'), keepshots: !!d.get('keepshots'), scarce: !!d.get('scarce') };
     document.querySelectorAll('.note[data-for]').forEach(n => n.classList.toggle('off', !on[n.dataset.for]));
     go.href = url();
     link.textContent = new URL(go.href, location.href).href;
   }
   function preset(all) {
-    for (const n of ['waves', 'health', 'keeppower', 'laser', 'eglow']) f.elements[n].checked = all;
+    for (const n of ['waves', 'health', 'keeppower', 'laser', 'eglow', 'quickfire', 'keepshots', 'scarce']) f.elements[n].checked = all;
     f.querySelector(`[name=esize][value="${all ? '1300' : '1000'}"]`).checked = true;
     f.querySelector(`[name=curve][value="${all ? 'exp' : 'wave'}"]`).checked = true;
     f.querySelector(`[name=time][value="${all ? '300' : '0'}"]`).checked = true;
