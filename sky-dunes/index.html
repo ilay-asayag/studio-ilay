@@ -73,7 +73,7 @@
     </div>
     <div id="info">
         <b>Hold</b> (finger, mouse or <kbd>Space</kbd>) to dive down the dunes, <b>let go</b> to fly off the next crest. Land along a downhill for a smooth landing and a speed boost;
-        slam into the <b>wrong side</b> of a dune and you lose points and half your speed. Sharp <b>peaks</b> throw you into the air.
+        land on the <b>wrong side</b> of a dune and you lose speed and up to half of what that flight earned &ndash; the higher the fall, the more. Sharp <b>peaks</b> throw you into the air.
         Climb above the <b>clouds</b> for a bonus on every metre, and reach the <b>moon</b>: every second up there pays more. Ride the glowing <b>boost lanes</b>, string perfect slides to catch <b>fire</b>, and beat the sunset.
         <br><a href="?bot=1">watch the bot</a> &middot; <a href="../sky-dunes-guys-cut/settings.html">the lab (switch each rule)</a> &middot; <a href="?cut=classic">the old rules</a> &middot; <a href="../">back to the hub</a>
     </div>
@@ -124,7 +124,7 @@
     }).then(function (instance) {
         window.unityInstance = instance;
         var q = new URLSearchParams(location.search), opts = [];
-        ["daylight", "seed", "hard", "wings", "cut", "speed", "dive", "cloud", "cloudpts", "boost", "kick", "city", "ceiling", "sky", "wrong", "wrongpts", "wrongkeep", "peaks", "cloudy", "moony"].forEach(function (k) { if (q.has(k)) opts.push(k + "=" + q.get(k)); });
+        ["daylight", "seed", "hard", "wings", "cut", "speed", "dive", "cloud", "cloudpts", "boost", "kick", "city", "ceiling", "sky", "wrong", "wrongpts", "wrongkeep", "peaks", "bad", "cloudy", "moony"].forEach(function (k) { if (q.has(k)) opts.push(k + "=" + q.get(k)); });
         if (opts.length) instance.SendMessage("GameDriver", "WebOptions", opts.join(";"));
         var bot = q.get("bot"); if (bot === "1" || bot === "2") instance.SendMessage("GameDriver", "WebBot", bot);
         loader.style.opacity = 0;

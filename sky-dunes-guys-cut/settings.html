@@ -123,7 +123,7 @@
     <div class="note" data-for="sky">
       <div class="head"><span class="num">7</span><h3>Cloud bonus and moon time</h3><label class="sw"><input type="checkbox" name="sky" checked><span></span></label></div>
       <q>Clouds twice as high, the moon higher too. A cloud bonus for climbing, and moon time. Keep TO THE MOON.</q>
-      <p>Round 3 brought the sky back down: clouds at 66 m, the moon at 100 m (half of round 2&rsquo;s 132 / 200 m). Touching the clouds pays 1000 (CLOUD BONUS!) and every metre above them pays 100 more. Reaching the moon pays 3000 (TO THE MOON!), then every second up there pays the next level: 4000, 6000, 8000&hellip; The panel at the top right adds it all up.</p>
+      <p>Clouds at 66 m, the moon at 120 m (round 4 lifted it 20%). Touching the clouds pays 200 (CLOUD BONUS!) and every metre above them pays 20 more. Reaching the moon pays 600 (TO THE MOON!), then every second up there pays the next level: 800, 1200, 1600&hellip; The panel at the top right adds it all up.</p>
     </div>
 
     <div class="note" data-for="fever">
@@ -137,9 +137,9 @@
       <q>A harder penalty for landing on the wrong side of a dune: a big minus, and much more lost speed and acceleration.</q>
       <div class="sub">Points lost</div>
       <div class="row">
-        <label><input type="radio" name="wrongpts" value="1000"><div class="opt"><b>&minus;1000</b></div></label>
-        <label><input type="radio" name="wrongpts" value="2000" checked><div class="opt"><b>&minus;2000</b></div></label>
-        <label><input type="radio" name="wrongpts" value="4000"><div class="opt"><b>&minus;4000</b></div></label>
+        <label><input type="radio" name="wrongpts" value="1000"><div class="opt"><b>&minus;200</b></div></label>
+        <label><input type="radio" name="wrongpts" value="2000" checked><div class="opt"><b>&minus;400</b></div></label>
+        <label><input type="radio" name="wrongpts" value="4000"><div class="opt"><b>&minus;800</b></div></label>
       </div>
       <div class="sub">Speed kept</div>
       <div class="row">
@@ -176,6 +176,20 @@
       <p>The camera zooms out less (at most 170 m of sky), and the bird grows as it zooms out, so it stays easy to see near the moon.</p>
     </div>
 
+    <h2>Ilay&rsquo;s notes &middot; round 4</h2>
+
+    <div class="note" data-for="points">
+      <div class="head"><span class="num">12</span><h3>Every score divided by 5, the moon 20% higher</h3></div>
+      <q>Raise the moon by 20%. Divide all the points by 5.</q>
+      <p>Every point value is a fifth of what it was (distance now pays a point every 5 m), and the moon is at 120 m. (With note 13 on, the slam&rsquo;s flat &minus;200/&minus;400/&minus;800 above is replaced by the share of the flight.)</p>
+    </div>
+
+    <div class="note" data-for="bad">
+      <div class="head"><span class="num">13</span><h3>Bad landings cost a share of the flight</h3><label class="sw"><input type="checkbox" name="bad" checked><span></span></label></div>
+      <q>A bigger penalty for bad landings, by how high I got and where I hit the face (middle, top, bottom): up to half of what the flight earned, and at least 30% slower.</q>
+      <p>Any landing on the face of the next dune: you lose up to <b>half of what that flight earned</b> (height, air time, cloud bonus, moon time). It is the full half after a fall of 60 m or more right into the middle of the face; less from lower down, and only 40% of it at the foot or the very top of the face. The bird keeps 70% of its speed after a light touch and 50% after the worst. Needs note 9 on.</p>
+    </div>
+
   </form>
   <p class="foot">Link for this setup: <code id="link"></code></p>
   <p class="foot"><a href="../sky-dunes/">Sky Dunes</a> &middot; <a href="../sky-dunes/?cut=classic">the old rules</a> &middot; <a href="../">Back to the hub</a></p>
@@ -198,6 +212,7 @@
     q.set('wrongpts', d.get('wrongpts'));
     q.set('wrongkeep', d.get('wrongkeep'));
     q.set('peaks', d.get('peaks') ? '1' : '0');
+    q.set('bad', d.get('bad') ? '1' : '0');
     if (d.get('daylight')) q.set('daylight', d.get('daylight'));
     if (d.get('bot') === '1') q.set('bot', '1');
     return './?' + q.toString();
@@ -205,13 +220,13 @@
   function paint() {
     const d = new FormData(f);
     const on = { speed: d.get('speed') !== '0', dive: d.get('dive') !== '0', cloud: !!d.get('cloud') && !d.get('sky'), boost: !!d.get('boost'), landscape: !!d.get('landscape'),
-      ceiling: !!d.get('ceiling'), sky: !!d.get('sky'), fever: true, wrong: !!d.get('wrong'), peaks: !!d.get('peaks'), bird: true };
+      ceiling: !!d.get('ceiling'), sky: !!d.get('sky'), fever: true, wrong: !!d.get('wrong'), peaks: !!d.get('peaks'), bird: true, points: true, bad: !!d.get('bad') && !!d.get('wrong') };
     document.querySelectorAll('.note').forEach(n => n.classList.toggle('off', !on[n.dataset.for]));
     go.href = url();
     link.textContent = new URL(go.href, location.href).href;
   }
   function preset(all) {
-    for (const n of ['cloud', 'boost', 'landscape', 'ceiling', 'sky', 'wrong', 'peaks']) f.elements[n].checked = all;
+    for (const n of ['cloud', 'boost', 'landscape', 'ceiling', 'sky', 'wrong', 'peaks', 'bad']) f.elements[n].checked = all;
     f.querySelector('[name=wrongpts][value="2000"]').checked = true;
     f.querySelector('[name=wrongkeep][value="50"]').checked = true;
     f.querySelector(`[name=speed][value="${all ? 1 : 0}"]`).checked = true;
