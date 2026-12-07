@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nebula Rush · Guy's Cut · Settings</title>
+<link rel="icon" href="TemplateData/favicon.png">
+<style>
+  :root { color-scheme: dark; --ink: #eef6ff; --muted: #9fb3d9; --accent: #3fd0ff; --hot: #ff3b3b; --card: #0b1433; --line: #22325f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink);
+    background: radial-gradient(110% 70% at 50% 0%, #163070 0%, #081236 55%, #030614 100%); }
+  main { max-width: 560px; margin: 0 auto; padding: 24px 18px 44px; }
+  img.logo { width: 100%; max-width: 380px; display: block; margin: 0 auto; }
+  .cut { text-align: center; margin: 4px 0 6px; font-weight: 800; letter-spacing: .22em; color: var(--hot); font-size: 15px; }
+  .lead { text-align: center; color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+  .presets { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0 4px; }
+  .presets button { padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+  .presets button:hover { border-color: var(--accent); }
+  h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 26px 0 10px; }
+  .note { border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: 14px 14px 12px; margin-bottom: 12px; }
+  .note.off { opacity: .55; }
+  .head { display: flex; align-items: center; gap: 12px; }
+  .head h3 { margin: 0; font-size: 16px; flex: 1; }
+  .when { font-size: 11px; color: var(--muted); letter-spacing: .06em; white-space: nowrap; }
+  .note p { margin: 8px 0 0; color: var(--muted); font-size: 13.5px; }
+  .note q { display: block; margin-top: 8px; padding-left: 10px; border-left: 3px solid var(--hot); color: #ffd6d6; font-size: 13px; quotes: none; }
+  /* switch */
+  .sw { position: relative; width: 50px; height: 30px; flex: none; }
+  .sw input { opacity: 0; width: 0; height: 0; position: absolute; }
+  .sw span { position: absolute; inset: 0; border-radius: 99px; background: #2a3563; transition: .15s; cursor: pointer; }
+  .sw span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: .15s; }
+  .sw input:checked + span { background: var(--accent); }
+  .sw input:checked + span::after { left: 23px; }
+  /* chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chips label { cursor: pointer; }
+  .chips input { position: absolute; opacity: 0; pointer-events: none; }
+  .chips b { display: inline-block; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); font-size: 13px; font-weight: 600; background: #0e1a42; }
+  .chips input:checked + b { border-color: var(--accent); background: #13306a; box-shadow: 0 0 0 1px var(--accent) inset; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .row.two { grid-template-columns: repeat(2, 1fr); }
+  .row label { display: block; cursor: pointer; }
+  .row input { position: absolute; opacity: 0; pointer-events: none; }
+  .opt { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 11px 8px; text-align: center; transition: .15s; height: 100%; }
+  .opt b { display: block; font-size: 15px; }
+  .opt small { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+  .row input:checked + .opt { border-color: var(--accent); background: #13306a; box-shadow: 0 0 0 1px var(--accent) inset; }
+  .play { display: block; width: 100%; margin-top: 28px; padding: 16px; border: 0; border-radius: 14px; font-size: 18px; font-weight: 700; color: #fff;
+    background: linear-gradient(90deg, #ff3b3b, #ff7a2a); cursor: pointer; text-align: center; text-decoration: none; box-shadow: 0 10px 30px rgba(255,60,60,.25); }
+  .foot { color: var(--muted); font-size: 13px; text-align: center; margin-top: 14px; }
+  .foot a { color: var(--accent); }
+  code { font-size: 11.5px; color: #9fd8ff; word-break: break-all; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="TemplateData/logo.png" alt="Nebula Rush">
+  <div class="cut">GUY&rsquo;S CUT</div>
+  <p class="lead">Guy&rsquo;s play-test notes, in the order he recorded them. Each one is a switch: try them together, one at a time, or none.</p>
+  <div class="presets">
+    <button type="button" id="all">All of Guy&rsquo;s notes</button>
+    <button type="button" id="none">Original rules</button>
+  </div>
+
+  <form id="f">
+    <h2>Guy&rsquo;s notes</h2>
+
+    <div class="note" data-for="shots">
+      <div class="head"><h3>Enemy shots stand out</h3><span class="when">20:04</span></div>
+      <q>Blue space, and enemy bullets in one bright colour &ndash; red or orange-yellow &ndash; maybe bigger.</q>
+      <div class="chips" aria-label="Bullet colour">
+        <label><input type="radio" name="bcolor" value="red" checked><b><span class="dot" style="background:#ff2933"></span>Red</b></label>
+        <label><input type="radio" name="bcolor" value="amber"><b><span class="dot" style="background:#ff9e14"></span>Amber</b></label>
+        <label><input type="radio" name="bcolor" value="orig"><b>Original colours</b></label>
+      </div>
+      <div class="chips" aria-label="Bullet size">
+        <label><input type="radio" name="bsize" value="1000"><b>Size 100%</b></label>
+        <label><input type="radio" name="bsize" value="1300" checked><b>130%</b></label>
+        <label><input type="radio" name="bsize" value="1600"><b>160%</b></label>
+      </div>
+      <div class="chips" aria-label="Space">
+        <label><input type="radio" name="space" value="blue" checked><b>Blue space</b></label>
+        <label><input type="radio" name="space" value="orig"><b>Original space</b></label>
+      </div>
+      <p>Bigger shots also hit a little wider: the size is a real rule, not just a look.</p>
+    </div>
+
+    <div class="note" data-for="laser">
+      <div class="head"><h3>Laser warning</h3><span class="when">20:04 &middot; 22:33</span><label class="sw"><input type="checkbox" name="laser" checked><span></span></label></div>
+      <q>The instant boss laser needs a much clearer warning, red on screen: get out now. On bosses 2 and 3, a red area exactly the size of the hitbox.</q>
+      <p>The laser locks where it aims and paints a red strip with hazard stripes that fills as it charges (1.3 s). If your ship&rsquo;s glowing core is in the red, it beeps and flashes MOVE. The beam is drawn exactly as wide as it hits.</p>
+    </div>
+
+    <div class="note" data-for="waves">
+      <div class="head"><h3>Waves</h3><span class="when">20:04 &middot; 20:10 &middot; 22:37</span><label class="sw"><input type="checkbox" name="waves" checked><span></span></label></div>
+      <q>Cap the enemies on screen with phases, like 4-4-4: the next wave only comes when the last one is killed or reaches the middle of the screen.</q>
+      <p>A weaker player no longer faces more enemies and more bullets at once. The stage bar shows WAVE n/m.</p>
+    </div>
+
+    <div class="note" data-for="health">
+      <div class="head"><h3>Health bar</h3><span class="when">20:11 &middot; 22:37</span><label class="sw"><input type="checkbox" name="health" checked><span></span></label></div>
+      <q>A health bar that goes down, and a power-up that fills it back. X damage per projectile.</q>
+      <p>100 health. A shot costs 10 / 20 / 25 (Casual / Normal / Veteran), a laser the same, a crash a bit more. Hearts give back 15 and every boss drops one.</p>
+    </div>
+
+    <div class="note" data-for="keeppower">
+      <div class="head"><h3>Hits never cost power</h3><span class="when">20:11</span><label class="sw"><input type="checkbox" name="keeppower" checked><span></span></label></div>
+      <q>If the player is hit, he doesn&rsquo;t lose his power. He only gets stronger over the run, just more slowly.</q>
+      <p>Gun upgrades drop a bit less often (14 instead of 22), so the climb is slower but never goes backwards.</p>
+    </div>
+
+    <div class="note" data-for="modsec">
+      <div class="head"><h3>Power-ups wear off</h3><span class="when">20:11</span></div>
+      <q>The powers can be more temporary.</q>
+      <div class="chips" aria-label="Module time">
+        <label><input type="radio" name="modsec" value="0"><b>Never</b></label>
+        <label><input type="radio" name="modsec" value="15"><b>15 s</b></label>
+        <label><input type="radio" name="modsec" value="25" checked><b>25 s</b></label>
+        <label><input type="radio" name="modsec" value="40"><b>40 s</b></label>
+      </div>
+      <p>Missiles, lightning and drones. A ring around the icon (bottom left) runs down and blinks in the last 5 seconds.</p>
+    </div>
+
+    <h2>Difficulty</h2>
+    <div class="row">
+      <label><input type="radio" name="diff" value="casual"><div class="opt"><b>Casual</b><small>10 per hit, auto-bomb</small></div></label>
+      <label><input type="radio" name="diff" value="normal" checked><div class="opt"><b>Normal</b><small>20 per hit</small></div></label>
+      <label><input type="radio" name="diff" value="veteran"><div class="opt"><b>Veteran</b><small>25 per hit, fast shots</small></div></label>
+    </div>
+    <h2>Stages (one boss each)</h2>
+    <div class="row">
+      <label><input type="radio" name="stages" value="1"><div class="opt"><b>1</b><small>about 1.5 min</small></div></label>
+      <label><input type="radio" name="stages" value="3" checked><div class="opt"><b>3</b><small>about 4 min</small></div></label>
+      <label><input type="radio" name="stages" value="6"><div class="opt"><b>6</b><small>marathon</small></div></label>
+    </div>
+    <h2>Who plays</h2>
+    <div class="row two">
+      <label><input type="radio" name="bot" value="0" checked><div class="opt"><b>Me</b></div></label>
+      <label><input type="radio" name="bot" value="1"><div class="opt"><b>Watch the bot</b></div></label>
+    </div>
+    <a class="play" id="go" href="./">Play Guy&rsquo;s Cut</a>
+  </form>
+  <p class="foot">Link for this setup: <code id="link"></code></p>
+  <p class="foot"><a href="../nebula-rush/">Original Nebula Rush</a> &middot; <a href="../">Back to the hub</a></p>
+</main>
+<script>
+  const f = document.getElementById('f'), go = document.getElementById('go'), link = document.getElementById('link');
+  function url() {
+    const d = new FormData(f), q = new URLSearchParams();
+    q.set('cut', 'guy');
+    q.set('diff', d.get('diff')); q.set('stages', d.get('stages'));
+    q.set('waves', d.get('waves') ? '1' : '0');
+    q.set('health', d.get('health') ? '1' : '0');
+    q.set('keeppower', d.get('keeppower') ? '1' : '0');
+    q.set('laser', d.get('laser') ? '1' : '0');
+    q.set('modsec', d.get('modsec'));
+    q.set('bsize', d.get('bsize'));
+    q.set('bcolor', d.get('bcolor'));
+    q.set('space', d.get('space'));
+    if (d.get('bot') === '1') { q.set('bot', '1'); q.set('go', '1'); }
+    return './?' + q.toString();
+  }
+  function paint() {
+    const d = new FormData(f);
+    const on = { shots: d.get('bcolor') !== 'orig' || d.get('bsize') !== '1000' || d.get('space') !== 'orig',
+      laser: !!d.get('laser'), waves: !!d.get('waves'), health: !!d.get('health'), keeppower: !!d.get('keeppower'), modsec: d.get('modsec') !== '0' };
+    document.querySelectorAll('.note').forEach(n => n.classList.toggle('off', !on[n.dataset.for]));
+    go.href = url();
+    link.textContent = new URL(go.href, location.href).href;
+  }
+  function preset(all) {
+    for (const n of ['waves', 'health', 'keeppower', 'laser']) f.elements[n].checked = all;
+    f.querySelector(`[name=bcolor][value=${all ? 'red' : 'orig'}]`).checked = true;
+    f.querySelector(`[name=bsize][value=${all ? '1300' : '1000'}]`).checked = true;
+    f.querySelector(`[name=space][value=${all ? 'blue' : 'orig'}]`).checked = true;
+    f.querySelector(`[name=modsec][value=${all ? '25' : '0'}]`).checked = true;
+    paint();
+  }
+  document.getElementById('all').onclick = () => preset(true);
+  document.getElementById('none').onclick = () => preset(false);
+  f.addEventListener('change', paint);
+  paint();
+</script>
+</body>
+</html>
