@@ -77,7 +77,7 @@
         <b>Guy&rsquo;s Cut</b> &ndash; Sky Dunes with Guy&rsquo;s notes switched on (<a href="settings.html">turn each one on or off</a>).
         <b>Hold</b> (finger, mouse or <kbd>Space</kbd>) to dive hard, <b>let go</b> to fly. It goes much faster now.
         Stay up in the <b>clouds</b>: every second there pays more, 1000, 2000, 3000&hellip; The glowing <b>boost lanes</b> kick you forward like a Mario Kart boost.
-        <br><a href="?cut=guy&amp;bot=1">watch the bot</a> &middot; <a href="../sky-dunes/">original Sky Dunes</a> &middot; <a href="../">back to the hub</a>
+        <br><a href="?cut=guy&amp;bot=1">watch the bot</a> &middot; <a href="../sky-dunes/">Sky Dunes (the shipped rules)</a> &middot; <a href="../">back to the hub</a>
     </div>
 </div>
 <div id="turn" role="dialog" aria-label="Turn your phone">
@@ -131,7 +131,7 @@
     }).then(function (instance) {
         window.unityInstance = instance;
         var q = new URLSearchParams(location.search), opts = [];
-        ["daylight", "seed", "hard", "wings", "cut", "speed", "dive", "cloud", "cloudpts", "boost", "kick", "city", "ceiling", "sky", "wrong", "wrongpts", "wrongkeep", "cloudy", "moony"].forEach(function (k) { if (q.has(k)) opts.push(k + "=" + q.get(k)); });
+        ["daylight", "seed", "hard", "wings", "cut", "speed", "dive", "cloud", "cloudpts", "boost", "kick", "city", "ceiling", "sky", "wrong", "wrongpts", "wrongkeep", "peaks", "cloudy", "moony"].forEach(function (k) { if (q.has(k)) opts.push(k + "=" + q.get(k)); });
         if (opts.length) instance.SendMessage("GameDriver", "WebOptions", opts.join(";"));
         var bot = q.get("bot"); if (bot === "1" || bot === "2") instance.SendMessage("GameDriver", "WebBot", bot);
         loader.style.opacity = 0;

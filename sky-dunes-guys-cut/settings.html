@@ -52,7 +52,7 @@
 <main>
   <img class="logo" src="TemplateData/logo.png" alt="Sky Dunes">
   <div class="cut">GUY&rsquo;S CUT</div>
-  <p class="lead">Guy&rsquo;s play-test notes, in the order he recorded them. Each one is a switch: try them all together, one at a time, or none.</p>
+  <p class="lead">All of these notes are now the regular <a href="../sky-dunes/">Sky Dunes</a>. This lab keeps each one as a switch: try them all together, one at a time, or none.</p>
   <div class="presets">
     <button type="button" id="all">All of Guy&rsquo;s notes</button>
     <button type="button" id="none">Original rules</button>
@@ -117,19 +117,19 @@
     <div class="note" data-for="ceiling">
       <div class="head"><span class="num">6</span><h3>Faster slopes, a lower ceiling</h3><label class="sw"><input type="checkbox" name="ceiling" checked><span></span></label></div>
       <q>It&rsquo;s too easy to fly really high. The slide should be faster on the slope, but I shouldn&rsquo;t be able to fly that high.</q>
-      <p>Downhill pulls 45% harder, so the slides are quicker. Above 60 m the air thins: gravity grows with every metre you climb. The launch that used to reach 248 m now tops out around 178 m. The bird is also drawn smoothly between physics steps, so the slide glides on 60, 90 and 120 Hz screens.</p>
+      <p>Downhill pulls 45% harder, so the slides are quicker (and holding on the way up drags just as much harder, so you have to let go in the valley). Each dune throws you much less: climbing is a little heavier, and above 15 m the air thins with every metre. Small hops barely change; the big launch that reached 232 m now tops out around 100 m. The bird is also drawn smoothly between physics steps, so the slide glides on 60, 90 and 120 Hz screens.</p>
     </div>
 
     <div class="note" data-for="sky">
-      <div class="head"><span class="num">7</span><h3>Clouds twice as high, cloud bonus and moon time</h3><label class="sw"><input type="checkbox" name="sky" checked><span></span></label></div>
+      <div class="head"><span class="num">7</span><h3>Cloud bonus and moon time</h3><label class="sw"><input type="checkbox" name="sky" checked><span></span></label></div>
       <q>Clouds twice as high, the moon higher too. A cloud bonus for climbing, and moon time. Keep TO THE MOON.</q>
-      <p>Clouds at 132 m (were 66), the moon at 200 m (was 115). Touching the clouds pays 1000 (CLOUD BONUS!) and every metre above them pays 100 more. Reaching the moon pays 3000 (TO THE MOON!), then every second up there pays the next level: 4000, 6000, 8000&hellip; The panel at the top right adds it all up.</p>
+      <p>Round 3 brought the sky back down: clouds at 66 m, the moon at 100 m (half of round 2&rsquo;s 132 / 200 m). Touching the clouds pays 1000 (CLOUD BONUS!) and every metre above them pays 100 more. Reaching the moon pays 3000 (TO THE MOON!), then every second up there pays the next level: 4000, 6000, 8000&hellip; The panel at the top right adds it all up.</p>
     </div>
 
     <div class="note" data-for="fever">
       <div class="head"><span class="num">8</span><h3>Fever on the side</h3></div>
       <q>The fever bar is in the middle. Move it to one of the sides.</q>
-      <p>The fever bar now sits on the left, under the city name. The middle is left for the score and the callouts.</p>
+      <p>The fever bar now sits at the top right. The middle is left for the score and the callouts.</p>
     </div>
 
     <div class="note" data-for="wrong">
@@ -147,7 +147,7 @@
         <label><input type="radio" name="wrongkeep" value="50" checked><div class="opt"><b>50%</b><small>half the speed</small></div></label>
         <label><input type="radio" name="wrongkeep" value="30"><div class="opt"><b>30%</b><small>brutal</small></div></label>
       </div>
-      <p>A real landing on an upslope (not a skim over a bump): OUCH!, the points above are lost, the speed drops to the share above, and for 2 seconds the bird picks up only half its downhill acceleration.</p>
+      <p>A real slam into an upslope (coming in at more than about 45&deg; to the sand; a shallow touchdown just slides on): OUCH!, the points above are lost, the speed drops to the share above, and for 2 seconds the bird picks up only half its downhill acceleration.</p>
     </div>
 
     <h2>Day length</h2>
@@ -162,9 +162,23 @@
       <label><input type="radio" name="bot" value="1"><div class="opt"><b>Watch the bot</b></div></label>
     </div>
     <a class="play" id="go" href="./">Play Guy&rsquo;s Cut</a>
+    <h2>Ilay&rsquo;s notes &middot; round 3</h2>
+
+    <div class="note" data-for="peaks">
+      <div class="head"><span class="num">10</span><h3>Sharp-peaked dunes</h3><label class="sw"><input type="checkbox" name="peaks" checked><span></span></label></div>
+      <q>The dunes are all the same kind. Make dunes with a sharp tip too.</q>
+      <p>One crest in five comes to a sharp point, steep right up to the tip, in every city. Let go on the way up and the tip throws you off.</p>
+    </div>
+
+    <div class="note" data-for="bird">
+      <div class="head"><span class="num">11</span><h3>A bird you can see up high</h3></div>
+      <q>Up at the crazy heights the bird gets too small to see.</q>
+      <p>The camera zooms out less (at most 170 m of sky), and the bird grows as it zooms out, so it stays easy to see near the moon.</p>
+    </div>
+
   </form>
   <p class="foot">Link for this setup: <code id="link"></code></p>
-  <p class="foot"><a href="../sky-dunes/">Original Sky Dunes</a> &middot; <a href="../">Back to the hub</a></p>
+  <p class="foot"><a href="../sky-dunes/">Sky Dunes</a> &middot; <a href="../sky-dunes/?cut=classic">the old rules</a> &middot; <a href="../">Back to the hub</a></p>
 </main>
 <script>
   const f = document.getElementById('f'), go = document.getElementById('go'), link = document.getElementById('link');
@@ -183,6 +197,7 @@
     q.set('wrong', d.get('wrong') ? '1' : '0');
     q.set('wrongpts', d.get('wrongpts'));
     q.set('wrongkeep', d.get('wrongkeep'));
+    q.set('peaks', d.get('peaks') ? '1' : '0');
     if (d.get('daylight')) q.set('daylight', d.get('daylight'));
     if (d.get('bot') === '1') q.set('bot', '1');
     return './?' + q.toString();
@@ -190,13 +205,13 @@
   function paint() {
     const d = new FormData(f);
     const on = { speed: d.get('speed') !== '0', dive: d.get('dive') !== '0', cloud: !!d.get('cloud') && !d.get('sky'), boost: !!d.get('boost'), landscape: !!d.get('landscape'),
-      ceiling: !!d.get('ceiling'), sky: !!d.get('sky'), fever: true, wrong: !!d.get('wrong') };
+      ceiling: !!d.get('ceiling'), sky: !!d.get('sky'), fever: true, wrong: !!d.get('wrong'), peaks: !!d.get('peaks'), bird: true };
     document.querySelectorAll('.note').forEach(n => n.classList.toggle('off', !on[n.dataset.for]));
     go.href = url();
     link.textContent = new URL(go.href, location.href).href;
   }
   function preset(all) {
-    for (const n of ['cloud', 'boost', 'landscape', 'ceiling', 'sky', 'wrong']) f.elements[n].checked = all;
+    for (const n of ['cloud', 'boost', 'landscape', 'ceiling', 'sky', 'wrong', 'peaks']) f.elements[n].checked = all;
     f.querySelector('[name=wrongpts][value="2000"]').checked = true;
     f.querySelector('[name=wrongkeep][value="50"]').checked = true;
     f.querySelector(`[name=speed][value="${all ? 1 : 0}"]`).checked = true;
