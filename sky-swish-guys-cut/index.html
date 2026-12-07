@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <script>
+        // iOS: game audio follows the ringer switch, like the native app.
+        if (navigator.audioSession) { try { navigator.audioSession.type = 'ambient'; } catch (e) {} }
+    </script>
+    <title>Sky Swish · Guy's Cut</title>
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="description" content="Sky Swish, Guy's Cut: no nets, soft rims, a ceiling and floor you can see, and pipes and sideways hoops between the hoops.">
+    <meta property="og:title" content="Sky Swish · Guy's Cut">
+    <meta property="og:description" content="Guy's play-test notes, each one a switch: no nets, soft rims, clear edges, pipes and sideways hoops.">
+    <meta property="og:image" content="/floppy-dunk/TemplateData/share.jpg">
+    <meta name="theme-color" content="#2b1d3f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="icon" href="/floppy-dunk/TemplateData/favicon.png">
+    <link rel="apple-touch-icon" href="/floppy-dunk/TemplateData/apple-touch-icon.png">
+    <style>
+        :root { --ink: #fff7ec; --muted: #f3d9c4; --accent: #ff7a1f; }
+        html, body { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden;
+            background: radial-gradient(120% 80% at 50% 110%, #ffb36b 0%, #e2675a 28%, #6b3a73 62%, #241838 100%);
+            font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); }
+        #stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 40px; }
+        #frame { position: relative; height: min(100vh, 100dvh); aspect-ratio: 390 / 844; max-width: 100vw;
+            background: #1b1428; overflow: hidden; }
+        #unity-canvas { width: 100%; height: 100%; display: block; background: #1b1428; outline: none; }
+        #loader { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 28px; background: linear-gradient(180deg, #4a2f63 0%, #c9605a 65%, #ffb46a 100%); transition: opacity .4s; }
+        #loader img.badge { width: 58%; max-width: 290px; margin-top: -40px; transform: rotate(-4deg); animation: stamp .5s cubic-bezier(.2,1.6,.4,1) .4s both; }
+        @keyframes stamp { from { transform: rotate(6deg) scale(2.2); opacity: 0 } to { transform: rotate(-4deg) scale(1); opacity: 1 } }
+        #side img.badge { width: 220px; display: block; margin: -4px 0 10px -6px; transform: rotate(-4deg); }
+        #side a { color: #ffe2a8; }
+        #loader img.logo { width: 72%; max-width: 360px; filter: drop-shadow(0 8px 18px rgba(0,0,0,.35)); animation: bob 1.6s ease-in-out infinite; }
+        #bar { width: 56%; height: 12px; border-radius: 99px; background: rgba(0,0,0,.25); overflow: hidden; }
+        #fill { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #ffd46b, var(--accent)); transition: width .2s; }
+        #status { font-size: 14px; color: var(--muted); letter-spacing: .04em; }
+        #side { max-width: 300px; display: none; }
+        #side h1 { margin: 0 0 6px; font-size: 30px; }
+        #side p { margin: 0 0 14px; line-height: 1.45; color: var(--muted); font-size: 15px; }
+        #side kbd { background: rgba(255,255,255,.14); border-radius: 6px; padding: 1px 7px; font-family: inherit; }
+        #side .small { font-size: 12px; opacity: .75; }
+        @media (min-width: 900px) and (min-height: 560px) {
+            #frame { height: min(92vh, 900px); border-radius: 34px; box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 10px #120c1c; }
+            #side { display: block; }
+        }
+        @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+    </style>
+</head>
+<body>
+<div id="stage">
+    <div id="frame">
+        <canvas id="unity-canvas" tabindex="-1"></canvas>
+        <div id="loader">
+            <img class="logo" src="/floppy-dunk/TemplateData/logo.png" alt="Sky Swish">
+            <img class="badge" src="guys_cut.png" alt="Guy's Cut">
+            <div id="bar"><div id="fill"></div></div>
+            <div id="status">Loading…</div>
+        </div>
+    </div>
+    <div id="side">
+        <img class="badge" src="guys_cut.png" alt="Guy's Cut">
+        <p><b>Sky Swish with Guy&rsquo;s play-test notes switched on.</b> <a href="settings.html">Turn each one on or off</a>.</p>
+        <p><b>Tap</b> (or <kbd>Space</kbd> / click) to hop up and forward. Drop <b>down through</b> every hoop.</p>
+        <p><b>1. No nets.</b> The ball flies straight through every hoop and keeps its speed.</p>
+        <p><b>2. Soft rims.</b> A rim touch costs your clean bonus, not your flight: no more big bounces.</p>
+        <p><b>3. Clear edges.</b> The ceiling and the floor are steel with hazard stripes and a red edge that lights up as you get close. The ceiling holds you down; the floor costs a ball.</p>
+        <p><b>4. Pipes and sideways hoops.</b> Fly through the gap between the pipes (a crash costs a ball), and fly <b>through</b> the green sideways hoops from left to right.</p>
+        <p class="small"><a href="../sky-swish/">Original Sky Swish</a> &middot; <a href="?cut=guy&amp;bot=1&amp;balls=4">watch the bot</a> &middot; <a href="../">back to the hub</a></p>
+    </div>
+</div>
+<script>
+    if (!/[?&]cut=/.test(location.search)) {
+        var gq = location.search ? "&" + location.search.slice(1) : "";
+        history.replaceState(null, "", location.pathname + "?cut=guy" + gq + location.hash);
+    }
+</script>
+<script src="/floppy-dunk/TemplateData/pp-fps.js"></script>
+<script src="/floppy-dunk/Build/StandaloneWeb.loader.js"></script>
+<script>
+    var canvas = document.querySelector("#unity-canvas");
+    var config = {
+        dataUrl: "/floppy-dunk/Build/StandaloneWeb.data.unityweb",
+        frameworkUrl: "/floppy-dunk/Build/StandaloneWeb.framework.js.unityweb",
+        codeUrl: "/floppy-dunk/Build/StandaloneWeb.wasm.unityweb",
+        streamingAssetsUrl: "/floppy-dunk/StreamingAssets",
+        companyName: "DefaultCompany",
+        productName: "Floppy Dunk",
+        productVersion: "1.0",
+        webglContextAttributes: { preserveDrawingBuffer: false, powerPreference: 2, premultipliedAlpha: true },
+    };
+    var fill = document.getElementById("fill"), status = document.getElementById("status"), loader = document.getElementById("loader");
+    createUnityInstance(canvas, config, function (p) {
+        fill.style.width = Math.round(p * 100) + "%";
+    }).then(function (instance) {
+        window.unityInstance = instance;
+        var q = new URLSearchParams(location.search), opts = [];
+        ["lives", "boosters", "variety", "combo", "solid", "balls", "skin", "fade", "nets", "squeeze", "slowmo", "cut", "rim", "netslow", "bonus", "pipes", "pipefreq", "pipegap", "sideways", "sidefreq", "ceiling", "bounds"].forEach(function (k) { if (q.has(k)) opts.push(k + "=" + q.get(k)); });
+        if (opts.length) instance.SendMessage("GameDriver", "WebOptions", opts.join(";"));
+        if (/[?&]bot=1/.test(location.search)) instance.SendMessage("GameDriver", "WebBot", "1");
+        loader.style.opacity = 0;
+        setTimeout(function () { loader.style.display = "none"; }, 450);
+        canvas.focus();
+    }).catch(function (message) {
+        status.textContent = "Could not start: " + message;
+    });
+    // Space / Up / W flap, like a tap.
+    document.addEventListener("keydown", function (e) {
+        if (e.repeat || !(e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW")) return;
+        e.preventDefault();
+        if (window.unityInstance) window.unityInstance.SendMessage("GameDriver", "WebKeyFlap");
+    });
+</script>
+</body>
+</html>
