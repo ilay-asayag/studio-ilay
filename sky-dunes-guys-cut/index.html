@@ -131,7 +131,7 @@
     }).then(function (instance) {
         window.unityInstance = instance;
         var q = new URLSearchParams(location.search), opts = [];
-        ["daylight", "seed", "hard", "wings", "cut", "speed", "dive", "cloud", "cloudpts", "boost", "kick", "city"].forEach(function (k) { if (q.has(k)) opts.push(k + "=" + q.get(k)); });
+        ["daylight", "seed", "hard", "wings", "cut", "speed", "dive", "cloud", "cloudpts", "boost", "kick", "city", "ceiling", "sky", "wrong", "wrongpts", "wrongkeep", "cloudy", "moony"].forEach(function (k) { if (q.has(k)) opts.push(k + "=" + q.get(k)); });
         if (opts.length) instance.SendMessage("GameDriver", "WebOptions", opts.join(";"));
         var bot = q.get("bot"); if (bot === "1" || bot === "2") instance.SendMessage("GameDriver", "WebBot", bot);
         loader.style.opacity = 0;

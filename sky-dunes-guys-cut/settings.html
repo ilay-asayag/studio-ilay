@@ -91,7 +91,7 @@
         <label><input type="radio" name="cloudpts" value="1000" checked><div class="opt"><b>1000</b><small>1000, 2000, 3000&hellip;</small></div></label>
         <label><input type="radio" name="cloudpts" value="2000"><div class="opt"><b>2000</b><small>2000, 4000, 6000&hellip;</small></div></label>
       </div>
-      <p>Reaching the clouds pays the first level. Every second you stay up there pays the next one. A ring at the top right fills toward the next payout; land and you get a CLOUD TIME total.</p>
+      <p>Reaching the clouds pays the first level. Every second you stay up there pays the next one. A ring at the top right fills toward the next payout; land and you get a CLOUD TIME total. <b>Replaced by Ilay&rsquo;s cloud bonus (7) while that is on.</b></p>
     </div>
 
     <div class="note" data-for="boost">
@@ -110,6 +110,44 @@
       <div class="head"><span class="num">5</span><h3>Landscape only</h3><span class="when">22:51:02</span><label class="sw"><input type="checkbox" name="landscape" checked><span></span></label></div>
       <q>The game has to be horizontal. In portrait the player can&rsquo;t take in enough of what&rsquo;s coming.</q>
       <p>Held upright, a phone asks you to turn it (and offers full screen). The bird sits on the left so you see the dunes ahead.</p>
+    </div>
+
+    <h2>Ilay&rsquo;s notes &middot; Dec 7</h2>
+
+    <div class="note" data-for="ceiling">
+      <div class="head"><span class="num">6</span><h3>Faster slopes, a lower ceiling</h3><label class="sw"><input type="checkbox" name="ceiling" checked><span></span></label></div>
+      <q>It&rsquo;s too easy to fly really high. The slide should be faster on the slope, but I shouldn&rsquo;t be able to fly that high.</q>
+      <p>Downhill pulls 45% harder, so the slides are quicker. Above 60 m the air thins: gravity grows with every metre you climb. The launch that used to reach 248 m now tops out around 178 m. The bird is also drawn smoothly between physics steps, so the slide glides on 60, 90 and 120 Hz screens.</p>
+    </div>
+
+    <div class="note" data-for="sky">
+      <div class="head"><span class="num">7</span><h3>Clouds twice as high, cloud bonus and moon time</h3><label class="sw"><input type="checkbox" name="sky" checked><span></span></label></div>
+      <q>Clouds twice as high, the moon higher too. A cloud bonus for climbing, and moon time. Keep TO THE MOON.</q>
+      <p>Clouds at 132 m (were 66), the moon at 200 m (was 115). Touching the clouds pays 1000 (CLOUD BONUS!) and every metre above them pays 100 more. Reaching the moon pays 3000 (TO THE MOON!), then every second up there pays the next level: 4000, 6000, 8000&hellip; The panel at the top right adds it all up.</p>
+    </div>
+
+    <div class="note" data-for="fever">
+      <div class="head"><span class="num">8</span><h3>Fever on the side</h3></div>
+      <q>The fever bar is in the middle. Move it to one of the sides.</q>
+      <p>The fever bar now sits on the left, under the city name. The middle is left for the score and the callouts.</p>
+    </div>
+
+    <div class="note" data-for="wrong">
+      <div class="head"><span class="num">9</span><h3>The wrong side of a dune hurts</h3><label class="sw"><input type="checkbox" name="wrong" checked><span></span></label></div>
+      <q>A harder penalty for landing on the wrong side of a dune: a big minus, and much more lost speed and acceleration.</q>
+      <div class="sub">Points lost</div>
+      <div class="row">
+        <label><input type="radio" name="wrongpts" value="1000"><div class="opt"><b>&minus;1000</b></div></label>
+        <label><input type="radio" name="wrongpts" value="2000" checked><div class="opt"><b>&minus;2000</b></div></label>
+        <label><input type="radio" name="wrongpts" value="4000"><div class="opt"><b>&minus;4000</b></div></label>
+      </div>
+      <div class="sub">Speed kept</div>
+      <div class="row">
+        <label><input type="radio" name="wrongkeep" value="76"><div class="opt"><b>76%</b><small>1.5&times; today&rsquo;s loss</small></div></label>
+        <label><input type="radio" name="wrongkeep" value="50" checked><div class="opt"><b>50%</b><small>half the speed</small></div></label>
+        <label><input type="radio" name="wrongkeep" value="30"><div class="opt"><b>30%</b><small>brutal</small></div></label>
+      </div>
+      <p>A real landing on an upslope (not a skim over a bump): OUCH!, the points above are lost, the speed drops to the share above, and for 2 seconds the bird picks up only half its downhill acceleration.</p>
     </div>
 
     <h2>Day length</h2>
@@ -140,19 +178,27 @@
     q.set('boost', d.get('boost') ? '1' : '0');
     q.set('kick', d.get('kick'));
     q.set('landscape', d.get('landscape') ? '1' : '0');
+    q.set('ceiling', d.get('ceiling') ? '1' : '0');
+    q.set('sky', d.get('sky') ? '1' : '0');
+    q.set('wrong', d.get('wrong') ? '1' : '0');
+    q.set('wrongpts', d.get('wrongpts'));
+    q.set('wrongkeep', d.get('wrongkeep'));
     if (d.get('daylight')) q.set('daylight', d.get('daylight'));
     if (d.get('bot') === '1') q.set('bot', '1');
     return './?' + q.toString();
   }
   function paint() {
     const d = new FormData(f);
-    const on = { speed: d.get('speed') !== '0', dive: d.get('dive') !== '0', cloud: !!d.get('cloud'), boost: !!d.get('boost'), landscape: !!d.get('landscape') };
+    const on = { speed: d.get('speed') !== '0', dive: d.get('dive') !== '0', cloud: !!d.get('cloud') && !d.get('sky'), boost: !!d.get('boost'), landscape: !!d.get('landscape'),
+      ceiling: !!d.get('ceiling'), sky: !!d.get('sky'), fever: true, wrong: !!d.get('wrong') };
     document.querySelectorAll('.note').forEach(n => n.classList.toggle('off', !on[n.dataset.for]));
     go.href = url();
     link.textContent = new URL(go.href, location.href).href;
   }
   function preset(all) {
-    for (const n of ['cloud', 'boost', 'landscape']) f.elements[n].checked = all;
+    for (const n of ['cloud', 'boost', 'landscape', 'ceiling', 'sky', 'wrong']) f.elements[n].checked = all;
+    f.querySelector('[name=wrongpts][value="2000"]').checked = true;
+    f.querySelector('[name=wrongkeep][value="50"]').checked = true;
     f.querySelector(`[name=speed][value="${all ? 1 : 0}"]`).checked = true;
     f.querySelector(`[name=dive][value="${all ? 1 : 0}"]`).checked = true;
     f.querySelector('[name=cloudpts][value="1000"]').checked = true;
