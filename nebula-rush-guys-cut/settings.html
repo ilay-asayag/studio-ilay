@@ -58,7 +58,7 @@
 <main>
   <img class="logo" src="TemplateData/logo.png" alt="Nebula Rush">
   <div class="cut">GUY&rsquo;S CUT</div>
-  <p class="lead">Guy&rsquo;s play-test notes, in the order he recorded them. Each one is a switch: try them together, one at a time, or none.</p>
+  <p class="lead">Guy&rsquo;s play-test notes, in the order he recorded them, plus iteration 2. Each one is a switch: try them together, one at a time, or none.</p>
   <div class="presets">
     <button type="button" id="all">All of Guy&rsquo;s notes</button>
     <button type="button" id="none">Original rules</button>
@@ -123,6 +123,42 @@
       <p>Missiles, lightning and drones. A ring around the icon (bottom left) runs down and blinks in the last 5 seconds.</p>
     </div>
 
+    <h2>Iteration 2 &middot; Ilay</h2>
+
+    <div class="note" data-for="enemies">
+      <div class="head"><h3>Bigger, glowing enemies</h3><label class="sw"><input type="checkbox" name="eglow" checked><span></span></label></div>
+      <p>Enemies are drawn larger with a pulsing outline glow so they stand out from space. The size is a real rule: bigger enemies are also easier to hit.</p>
+      <div class="chips" aria-label="Enemy size">
+        <label><input type="radio" name="esize" value="1000"><b>Size 100%</b></label>
+        <label><input type="radio" name="esize" value="1300" checked><b>130%</b></label>
+        <label><input type="radio" name="esize" value="1600"><b>160%</b></label>
+      </div>
+    </div>
+
+    <div class="note" data-for="deck">
+      <div class="head"><h3>Difficulty climbs fast</h3></div>
+      <p>Exponential: every stage is about 1.8&times; harder than the last. Enemies shoot sooner and faster, come in bigger groups with more health, and more of them are swapped for tougher types on the way to the third boss.</p>
+      <div class="chips" aria-label="Difficulty curve">
+        <label><input type="radio" name="curve" value="exp" checked><b>Exponential</b></label>
+        <label><input type="radio" name="curve" value="wave"><b>Original (wave)</b></label>
+      </div>
+    </div>
+
+    <div class="note" data-for="clock">
+      <div class="head"><h3>Game clock</h3></div>
+      <p>A clock at the top counts down. When it reaches 0 the run ends and your score counts. It turns red in the last 30 seconds and beeps in the last 10.</p>
+      <div class="chips" aria-label="Time limit">
+        <label><input type="radio" name="time" value="0"><b>Off</b></label>
+        <label><input type="radio" name="time" value="180"><b>3 min</b></label>
+        <label><input type="radio" name="time" value="300" checked><b>5 min</b></label>
+      </div>
+    </div>
+
+    <div class="note">
+      <div class="head"><h3>Cleaner HUD</h3></div>
+      <p>Always on. Score, clock and boosters live in a slim top bar. Active boosters show a ring timer. Messages pop up in one small strip near the top instead of across the middle. The results screen is a scoreboard.</p>
+    </div>
+
     <h2>Difficulty</h2>
     <div class="row">
       <label><input type="radio" name="diff" value="casual"><div class="opt"><b>Casual</b><small>10 per hit, auto-bomb</small></div></label>
@@ -132,7 +168,7 @@
     <h2>Stages (one boss each)</h2>
     <div class="row">
       <label><input type="radio" name="stages" value="1"><div class="opt"><b>1</b><small>about 1.5 min</small></div></label>
-      <label><input type="radio" name="stages" value="3" checked><div class="opt"><b>3</b><small>about 4 min</small></div></label>
+      <label><input type="radio" name="stages" value="3" checked><div class="opt"><b>3</b><small>up to 5 min</small></div></label>
       <label><input type="radio" name="stages" value="6"><div class="opt"><b>6</b><small>marathon</small></div></label>
     </div>
     <h2>Who plays</h2>
@@ -159,23 +195,31 @@
     q.set('bsize', d.get('bsize'));
     q.set('bcolor', d.get('bcolor'));
     q.set('space', d.get('space'));
+    q.set('esize', d.get('esize'));
+    q.set('eglow', d.get('eglow') ? '1' : '0');
+    q.set('curve', d.get('curve'));
+    q.set('time', d.get('time'));
     if (d.get('bot') === '1') { q.set('bot', '1'); q.set('go', '1'); }
     return './?' + q.toString();
   }
   function paint() {
     const d = new FormData(f);
     const on = { shots: d.get('bcolor') !== 'orig' || d.get('bsize') !== '1000' || d.get('space') !== 'orig',
-      laser: !!d.get('laser'), waves: !!d.get('waves'), health: !!d.get('health'), keeppower: !!d.get('keeppower'), modsec: d.get('modsec') !== '0' };
-    document.querySelectorAll('.note').forEach(n => n.classList.toggle('off', !on[n.dataset.for]));
+      laser: !!d.get('laser'), waves: !!d.get('waves'), health: !!d.get('health'), keeppower: !!d.get('keeppower'), modsec: d.get('modsec') !== '0',
+      enemies: d.get('esize') !== '1000' || !!d.get('eglow'), deck: d.get('curve') === 'exp', clock: d.get('time') !== '0' };
+    document.querySelectorAll('.note[data-for]').forEach(n => n.classList.toggle('off', !on[n.dataset.for]));
     go.href = url();
     link.textContent = new URL(go.href, location.href).href;
   }
   function preset(all) {
-    for (const n of ['waves', 'health', 'keeppower', 'laser']) f.elements[n].checked = all;
-    f.querySelector(`[name=bcolor][value=${all ? 'red' : 'orig'}]`).checked = true;
-    f.querySelector(`[name=bsize][value=${all ? '1300' : '1000'}]`).checked = true;
-    f.querySelector(`[name=space][value=${all ? 'blue' : 'orig'}]`).checked = true;
-    f.querySelector(`[name=modsec][value=${all ? '25' : '0'}]`).checked = true;
+    for (const n of ['waves', 'health', 'keeppower', 'laser', 'eglow']) f.elements[n].checked = all;
+    f.querySelector(`[name=esize][value="${all ? '1300' : '1000'}"]`).checked = true;
+    f.querySelector(`[name=curve][value="${all ? 'exp' : 'wave'}"]`).checked = true;
+    f.querySelector(`[name=time][value="${all ? '300' : '0'}"]`).checked = true;
+    f.querySelector(`[name=bcolor][value="${all ? 'red' : 'orig'}"]`).checked = true;
+    f.querySelector(`[name=bsize][value="${all ? '1300' : '1000'}"]`).checked = true;
+    f.querySelector(`[name=space][value="${all ? 'blue' : 'orig'}"]`).checked = true;
+    f.querySelector(`[name=modsec][value="${all ? '25' : '0'}"]`).checked = true;
     paint();
   }
   document.getElementById('all').onclick = () => preset(true);
