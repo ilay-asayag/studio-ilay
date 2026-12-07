@@ -16,6 +16,16 @@
   var me = document.currentScript, GAME = me && me.dataset.game;
   var FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif";
 
+  // Unity WebGL grabs every key on the page (a capture listener on window that cancels the key), so nothing can be
+  // typed into a page field. Register first (this runs before the Unity framework finishes loading) and keep keys
+  // aimed at a text field away from Unity.
+  ["keydown", "keyup", "keypress"].forEach(function (t) {
+    window.addEventListener(t, function (e) {
+      var el = e.target;
+      if (el && el.tagName !== "CANVAS" && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) e.stopImmediatePropagation();
+    }, true);
+  });
+
   function load(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
   function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
   function newPid() {
