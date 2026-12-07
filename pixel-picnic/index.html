@@ -42,6 +42,15 @@
             #frame { height: min(92vh, 900px); border-radius: 34px; box-shadow: 0 30px 80px rgba(90,46,24,.35), 0 0 0 10px #5a2e18; }
             #side { display: block; }
         }
+        /* Full screen: the frame fills the whole screen at any shape (the game lays out wide screens itself). */
+        #frame:fullscreen { width: 100vw; height: 100vh; max-width: none; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+        #frame:-webkit-full-screen { width: 100vw; height: 100vh; max-width: none; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+        #fs { display: inline-flex; align-items: center; gap: 8px; margin: 4px 0 14px; padding: 10px 18px; border: 0; border-radius: 99px; cursor: pointer;
+            font: 800 15px ui-rounded, "SF Pro Rounded", system-ui, sans-serif; color: #fff; background: #e8544e; box-shadow: 0 4px 0 #9c2f2a;
+            background-image: linear-gradient(90deg, rgba(255,255,255,.18) 50%, transparent 50%), linear-gradient(rgba(255,255,255,.18) 50%, transparent 50%);
+            background-size: 16px 16px; transition: transform .12s; }
+        #fs:hover { transform: translateY(-2px) rotate(-1deg); }
+        #fs:active { transform: translateY(3px) scale(.96); box-shadow: 0 1px 0 #9c2f2a; }
         @keyframes bob { 0%,100% { transform: translateY(0) rotate(-1deg) } 50% { transform: translateY(-8px) rotate(1deg) } }
     </style>
 </head>
@@ -57,12 +66,14 @@
     </div>
     <div id="side">
         <div class="logo"><span>P</span><span>I</span><span>X</span><span>E</span><span>L</span> <span>P</span><span>I</span><span>C</span><span>N</span><span>I</span><span>C</span></div>
+        <button id="fs" type="button">&#x26F6; Play full screen</button>
         <p><b>Tap a box</b> in the bank to send its ant colony to one of the <b>5 spots</b>. The ants march out and eat cubes of <b>their colour</b>, only the ones they can <b>reach from the outside</b>.</p>
         <p>Every ant <b>carries its cube home</b>: a box leaves its spot when all its ants are back. A colony that <b>can't reach its colour</b> sits and waits, blocking the spot. The bank never runs out, so a wrong order can fill all 5 spots with waiting colonies: then you are <b>out of room</b>.</p>
         <p><b>Cherry bombs</b> in the bank are wired to the numbered mines on the picture: take the box in front of one and its mine blows a crater out of the picnic (no spot needed). Don't want it? <a href="?bombs=0">Play without bombs</a>.</p>
         <p>Every box emptied <b>without waiting</b> grows your <b>clean streak</b> (up to x8). Clearing the whole picnic pays a bonus plus time left.</p>
-        <p>10 pictures: 1 warm-up, 3 easy, 3 medium, 3 hard. Every board is fine pixel art of about 9000 tiles in 30+ shades, eaten by about 150 boxes of ants. Some boxes are decoys whose colour is still buried; random tapping loses, and a careful player can always win.</p>
-        <p class="small">Switches: <a href="?">level picker</a> &middot; <a href="?level=5">level 5</a> &middot; <a href="?level=10">level 10</a> &middot; <a href="?level=8&amp;bot=1">watch a careful player</a> &middot; <a href="?level=8&amp;bot=1&amp;botkind=greedy">watch a greedy player</a> &middot; <a href="?timer=0">no timer</a> &middot; <a href="?slots=4">4 spots</a> &middot; <a href="?speed=40">faster ants</a> &middot; <a href="?endless=0">classic bank</a></p>
+        <p>10 pictures: 1 warm-up, 3 easy, 3 medium, 3 hard. Every board is chunky pixel art of about 4500 tiles in 25+ shades, eaten by about 80 boxes of big, slow ants. Some boxes are decoys whose colour is still buried; random tapping loses, and a careful player can always win.</p>
+        <p>The <b>gear</b> opens your own settings: how many ants a colony sends (1&ndash;60 a second), how fast they walk (5&ndash;240 tiles a second), ant size, the timer (off, or 25&ndash;400&nbsp;% of a fair time for your settings), 3&ndash;8 spots, bombs, the endless bank, sound and buzz. Saved on this device.</p>
+        <p class="small">Switches: <a href="?">level picker</a> &middot; <a href="?level=5">level 5</a> &middot; <a href="?level=10">level 10</a> &middot; <a href="?level=8&amp;bot=1">watch a careful player</a> &middot; <a href="?level=8&amp;bot=1&amp;botkind=greedy">watch a greedy player</a> &middot; <a href="?timer=0">no timer</a> &middot; <a href="?slots=4">4 spots</a> &middot; <a href="?speed=40">more ants</a> &middot; <a href="?walk=80">faster walkers</a> &middot; <a href="?endless=0">classic bank</a></p>
         <p class="small">A Play Perfect prototype. Unity WebGL build of the platform game package.</p>
     </div>
 </div>
@@ -79,6 +90,17 @@
         productVersion: "1.0",
         webglContextAttributes: { preserveDrawingBuffer: false, powerPreference: 2, premultipliedAlpha: true },
     };
+    // Full screen (the in-game button and the page's button both come here): the game frame fills the screen.
+    window.ppToggleFullscreen = function () {
+        var d = document, el = d.getElementById("frame");
+        if (d.fullscreenElement || d.webkitFullscreenElement) { (d.exitFullscreen || d.webkitExitFullscreen).call(d); return; }
+        var req = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (req) { var p = req.call(el); if (p && p.catch) p.catch(function () {}); }
+        try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock("portrait").catch(function () {}); } catch (e) {}
+    };
+    var fsButton = document.getElementById("fs");
+    if (!(document.fullscreenEnabled || document.webkitFullscreenEnabled)) fsButton.style.display = "none";
+    fsButton.addEventListener("click", function () { window.ppToggleFullscreen(); canvas.focus(); });
     var fill = document.getElementById("fill"), status = document.getElementById("ants"), loader = document.getElementById("loader");
     createUnityInstance(canvas, config, function (p) {
         fill.style.width = Math.round(p * 100) + "%";
