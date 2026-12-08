@@ -52,7 +52,7 @@
 <main>
   <img class="logo" src="TemplateData/logo.png" alt="Sky Dunes">
   <div class="cut">GUY&rsquo;S CUT</div>
-  <p class="lead">All of these notes are now the regular <a href="../sky-dunes/">Sky Dunes</a>. This lab keeps each one as a switch: try them all together, one at a time, or none.</p>
+  <p class="lead">All of these notes are now the regular <a href="./">Sky Dunes</a>. This lab keeps each one as a switch: try them all together, one at a time, or none. Lab runs don't go on the leaderboard.</p>
   <div class="presets">
     <button type="button" id="all">All of Guy&rsquo;s notes</button>
     <button type="button" id="none">Original rules</button>
@@ -161,7 +161,7 @@
       <label><input type="radio" name="bot" value="0" checked><div class="opt"><b>Me</b></div></label>
       <label><input type="radio" name="bot" value="1"><div class="opt"><b>Watch the bot</b></div></label>
     </div>
-    <a class="play" id="go" href="./">Play Guy&rsquo;s Cut</a>
+    <a class="play" id="go" href="./">Play with these switches</a>
     <h2>Ilay&rsquo;s notes &middot; round 3</h2>
 
     <div class="note" data-for="peaks">
@@ -192,7 +192,7 @@
 
   </form>
   <p class="foot">Link for this setup: <code id="link"></code></p>
-  <p class="foot"><a href="../sky-dunes/">Sky Dunes</a> &middot; <a href="../sky-dunes/?cut=classic">the old rules</a> &middot; <a href="../">Back to the hub</a></p>
+  <p class="foot"><a href="./">Sky Dunes</a> &middot; <a href="./?cut=classic">the old rules</a> &middot; <a href="../">Back to the hub</a></p>
 </main>
 <script>
   const f = document.getElementById('f'), go = document.getElementById('go'), link = document.getElementById('link');
@@ -215,6 +215,8 @@
     q.set('bad', d.get('bad') ? '1' : '0');
     if (d.get('daylight')) q.set('daylight', d.get('daylight'));
     if (d.get('bot') === '1') q.set('bot', '1');
+    // Lab runs are test runs: they don't go on the leaderboard (the regular page is the real game).
+    q.set('tuning', '1');
     return './?' + q.toString();
   }
   function paint() {
