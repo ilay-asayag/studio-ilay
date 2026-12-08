@@ -122,6 +122,16 @@ textarea{width:100%;min-height:240px;background:#0a080e;color:#e6dcf5;border:1px
 #results.show{display:grid}
 #results .box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;min-width:260px}
 #results .big{font-size:44px;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+body.playonly header.top,body.playonly main{display:none}
+#intro{position:absolute;inset:0;display:none;place-items:center;background:radial-gradient(circle at 50% 30%,#2a1430,#07060a 70%);z-index:2}
+#intro.show{display:grid}
+#intro .box{text-align:center;padding:24px;max-width:92vw}
+#intro .ttl{font-size:clamp(30px,8vw,54px);font-weight:900;line-height:1.05;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+#intro .by{color:var(--muted);font-size:16px;margin:8px 0 4px}
+#intro .meta{color:var(--muted);font-size:13px;margin-bottom:22px}
+#intro .start{font-size:22px;padding:14px 34px;border-radius:16px}
+#intro .how{color:var(--muted);font-size:12.5px;margin-top:16px}
+#intro .best{color:var(--accent2);font-weight:800;margin-top:10px;min-height:20px}
 @media (max-width:980px){ .twocol{grid-template-columns:1fr} }
 @media (max-width:760px){
   .pads{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -154,6 +164,7 @@ textarea{width:100%;min-height:240px;background:#0a080e;color:#e6dcf5;border:1px
     <h2>Song</h2>
     <div class="row">
       <div class="field"><label>Title</label><input type="text" id="fTitle" style="width:200px"></div>
+      <div class="field"><label>Made by</label><input type="text" id="fBy" style="width:130px" placeholder="your name"></div>
       <div class="field"><label>Type</label><div class="seg" id="fMode"><button data-v="chords" title="Each lane is a chord, like the rock songs">Chords</button><button data-v="melody" title="Every note has its own pitch, like the piano songs">Melody</button></div></div>
       <div class="field"><label>Tempo</label><input type="number" id="fBpm" min="40" max="240" style="width:72px"></div>
       <div class="field"><label>Beats per bar</label><select id="fBpb"><option value="4">4/4</option><option value="3">3/4</option></select></div>
@@ -236,6 +247,16 @@ textarea{width:100%;min-height:240px;background:#0a080e;color:#e6dcf5;border:1px
   <div class="row" style="justify-content:flex-end;margin-top:14px"><button onclick="this.closest('dialog').close()">Cancel</button><button class="primary" id="gGo">Generate</button></div>
 </dialog>
 
+<dialog id="dShare">
+  <h3>Share this song</h3>
+  <p class="hint" style="margin-top:0">The whole song is inside the link. No account and no upload.</p>
+  <div style="display:grid;gap:10px">
+    <button class="go" id="shPlay" style="text-align:left;padding:12px">&#127928; <b>Play link</b><br><small style="font-weight:500">Opens straight into the game with this song. Best for players.</small></button>
+    <button id="shEdit" style="text-align:left;padding:12px">&#9998; <b>Edit link</b><br><small style="font-weight:500;color:var(--muted)">Opens this song in the composer so someone can change it.</small></button>
+  </div>
+  <div class="row" style="justify-content:flex-end;margin-top:12px"><button onclick="this.closest('dialog').close()">Close</button></div>
+</dialog>
+
 <dialog id="dExport">
   <h3>Export</h3>
   <div class="seg" id="exTab" style="margin-bottom:10px"><button data-v="cs" class="sel">Game code (C#)</button><button data-v="json">Song file (JSON)</button></div>
@@ -250,6 +271,9 @@ textarea{width:100%;min-height:240px;background:#0a080e;color:#e6dcf5;border:1px
     <div class="score"><span id="hScore">0</span><small id="hCombo">combo 0</small></div>
     <div style="text-align:right"><div id="hTitle" style="font-weight:800"></div><button class="small" id="hQuit" style="margin-top:6px">&#10005; Back to composer</button></div>
   </div>
+  <div id="intro"><div class="box"><div class="hint">THRONE ROCK</div><div class="ttl" id="iTitle"></div><div class="by" id="iBy"></div><div class="meta" id="iMeta"></div>
+    <button class="go start" id="iStart">&#9654; Play</button><div class="best" id="iBest"></div>
+    <div class="how">Tap the lanes as the notes reach the line, or use the D F J K keys.<br>Made in the <a href="./" id="iEdit">Throne Rock Composer</a></div></div></div>
   <div id="results"><div class="box"><div class="hint">SONG COMPLETE</div><div class="big" id="rScore">0</div><div id="rLine" class="hint" style="margin:6px 0 14px"></div><div class="row" style="justify-content:center"><button id="rAgain" class="go">Play again</button><button id="rBack">Back to composer</button></div></div></div>
 </div>
 
@@ -896,7 +920,7 @@ async function enableMidi(){
 // ============================================================ rendering
 function renderAll(){ renderSong(); renderPads(); renderMixer(); renderSecs(); }
 function renderSong(){
-  $("fTitle").value = song.title; $("fBpm").value = song.bpm; $("fDrive").value = song.drive; $("fSeed").value = song.seed ?? "";
+  $("fTitle").value = song.title; $("fBy").value = song.by || ""; $("fBpm").value = song.bpm; $("fDrive").value = song.drive; $("fSeed").value = song.seed ?? "";
   $("fBpb").value = song.bpb; $("fRes").value = song.res;
   $("driveVal").textContent = Math.round(song.drive * 100) + "%";
   $("driveField").style.visibility = song.instrument === "guitar" ? "visible" : "hidden";
@@ -1221,7 +1245,7 @@ function tryIt(){
   const spb = 60 / song.bpm;
   Object.assign(game, {on: true, c, spb, start: ctx.currentTime + 1.6, notes: c.lead.map(n => ({...n, t: n.beat * spb, d: n.beats * spb, hit: 0})),
     ev: buildEvents(c, -1, c.beats, false), ei: 0, score: 0, combo: 0, best: 0, perfect: 0, good: 0, miss: 0, flashes: [], end: c.beats * spb, pressed: [0,0,0,0]});
-  $("hTitle").textContent = song.title; $("results").classList.remove("show"); $("stage").classList.add("show");
+  $("hTitle").textContent = song.title; $("results").classList.remove("show"); $("intro").classList.remove("show"); $("hQuit").style.display = ""; $("stage").classList.add("show");
   resize(); game.timer = setInterval(gamePump, 25); game.raf = requestAnimationFrame(gameDraw); updHud();
 }
 function gamePump(){
@@ -1251,8 +1275,10 @@ function finishGame(){
   $("rScore").textContent = game.score.toLocaleString();
   $("rLine").textContent = `${game.perfect} perfect · ${game.good} good · ${game.miss} missed · best combo ${game.best} · ${acc}% accuracy`;
   $("results").classList.add("show");
+  try { const k = "trc.best." + songKey(), b = +(localStorage.getItem(k) || 0); if (game.score > b) { localStorage.setItem(k, game.score); $("rLine").textContent += " · new best!"; } } catch (e) {}
 }
-function quitGame(){ game.on = false; clearInterval(game.timer); cancelAnimationFrame(game.raf); $("stage").classList.remove("show"); if (ctx) { master.gain.setTargetAtTime(0, ctx.currentTime, .05); setTimeout(() => master.gain.setTargetAtTime(.8, ctx.currentTime, .05), 250); } }
+function quitGame(){ if (playOnly) { game.on = false; clearInterval(game.timer); cancelAnimationFrame(game.raf); if (ctx) master.gain.setTargetAtTime(.8, ctx.currentTime, .05); return showIntro(); }
+  game.on = false; clearInterval(game.timer); cancelAnimationFrame(game.raf); $("stage").classList.remove("show"); if (ctx) { master.gain.setTargetAtTime(0, ctx.currentTime, .05); setTimeout(() => master.gain.setTargetAtTime(.8, ctx.currentTime, .05), 250); } }
 const cv = $("cv"), g2 = cv.getContext("2d");
 function resize(){ const dpr = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; g2.setTransform(dpr, 0, 0, dpr, 0, 0); }
 addEventListener("resize", () => game.on && resize());
@@ -1369,6 +1395,24 @@ function loadSong(s, msg){ stopListen(); snapshot(); song = migrate(s); selNote 
 let toastT;
 function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 3000); }
 
+async function songLink(play){
+  const json = JSON.stringify(song), packed = await deflate(json);
+  return location.origin + location.pathname + (play ? "#play&" : "#") + (packed ? "z=" + bytesToB64(packed) : "j=" + b64e(json));
+}
+// ============================================================ play-only page (from a play link)
+let playOnly = false;
+function showIntro(){
+  const c = compile(song), secs = Math.round(c.beats * 60 / song.bpm);
+  $("iTitle").textContent = song.title || "Untitled";
+  $("iBy").textContent = song.by ? "by " + song.by : "";
+  $("iMeta").textContent = `${c.lead.length} notes · ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")} · ${song.bpm} BPM`;
+  const best = +(localStorage.getItem("trc.best." + songKey()) || 0);
+  $("iBest").textContent = best ? "Your best: " + best.toLocaleString() : "";
+  $("results").classList.remove("show"); $("intro").classList.add("show"); $("stage").classList.add("show");
+  $("hQuit").style.display = "none";
+}
+function songKey(){ let h = 0; const s = JSON.stringify([song.title, song.sections.map(x => x.notes)]); for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36); }
+
 // ============================================================ wiring
 function wire(){
   $("kRoot").innerHTML = NOTE.map((n, i) => `<option value="${i}">${n}</option>`).join("");
@@ -1468,13 +1512,16 @@ function wire(){
     if (i >= 0) mine[i] = clone(song); else mine.unshift(clone(song));
     try { localStorage.setItem("trc.songs", JSON.stringify(mine.slice(0, 60))); toast(`Saved "${song.title}" on this device`); } catch (e) { toast("Could not save: browser storage is full"); }
   };
-  $("bShare").onclick = async () => {
-    const json = JSON.stringify(song), packed = await deflate(json);
-    const url = location.origin + location.pathname + (packed ? "#z=" + bytesToB64(packed) : "#j=" + b64e(json));
-    window.history.replaceState(null, "", url);
-    try { await navigator.clipboard.writeText(url); toast("Link copied. Anyone who opens it gets this song."); }
+  $("bShare").onclick = () => $("dShare").showModal();
+  const copyLink = async play => {
+    const url = await songLink(play);
+    if (!play) window.history.replaceState(null, "", url);
+    $("dShare").close();
+    try { await navigator.clipboard.writeText(url); toast(play ? "Play link copied. It opens straight into the game." : "Edit link copied. It opens this song in the composer."); }
     catch (e) { prompt("Copy this link:", url); }
   };
+  $("shPlay").onclick = () => copyLink(true); $("shEdit").onclick = () => copyLink(false);
+  $("fBy").oninput = e => { song.by = e.target.value.trim(); persist(); };
   $("bExport").onclick = openExport;
   $("exTab").onclick = e => { const v = e.target.dataset.v; if (v) { exTab = v; openExport(); } };
   $("exCopy").onclick = async () => { try { await navigator.clipboard.writeText($("exText").value); toast("Copied"); } catch (e) { $("exText").select(); document.execCommand("copy"); toast("Copied"); } };
@@ -1501,10 +1548,12 @@ function wire(){
     generate(seed, $("gStyle").value, $("gLen").value, $("gSwipe").checked, $("gTempo").checked);
     renderAll(); persist(); $("dGen").close(); toast(`"${song.title}" from seed ${seed}. Press Listen.`);
   };
+  $("iStart").onclick = () => { $("hQuit").style.display = ""; tryIt(); };
   $("hQuit").onclick = quitGame; $("rBack").onclick = quitGame; $("rAgain").onclick = () => { quitGame(); tryIt(); };
   const laneKey = k => { const i = "dfjk".indexOf(k.toLowerCase()); return i >= 0 ? i : "1234".indexOf(k); };
   addEventListener("keydown", e => {
     if (game.on) { if (e.repeat) return; const l = laneKey(e.key); if (l >= 0) press(l); else if (e.key === "Escape") quitGame(); return; }
+    if (playOnly) { if (e.key === " " || e.key === "Enter") { e.preventDefault(); if ($("results").classList.contains("show")) $("rAgain").click(); else $("iStart").click(); } return; }
     if (e.target.matches("input,select,textarea") || document.querySelector("dialog[open]")) return;
     const mod = e.ctrlKey || e.metaKey;
     if (mod && e.key.toLowerCase() === "z") { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
@@ -1527,15 +1576,17 @@ function wire(){
 
 async function boot(){
   wire();
-  const h = location.hash;
+  let h = location.hash;
+  if (h.startsWith("#play&")) { playOnly = true; h = "#" + h.slice(6); document.body.classList.add("playonly"); }
   try {
     if (h.startsWith("#z=")) song = migrate(JSON.parse(await inflate(b64ToBytes(h.slice(3)))));
     else if (h.startsWith("#j=")) song = migrate(JSON.parse(b64d(h.slice(3))));
     else if (h.startsWith("#s=")) song = migrate(v1expand(JSON.parse(b64d(h.slice(3)))));
-    if (song) toast(`Opened "${song.title}" from a shared link`);
+    if (song && !playOnly) toast(`Opened "${song.title}" from a shared link`);
   } catch (e) { song = null; toast("That song link is broken"); }
   if (!song) { try { song = migrate(JSON.parse(localStorage.getItem("trc.current") || "null")); } catch (e) { song = null; } }
   if (!song) song = fromSeed(SEEDS[0]);
+  if (playOnly) { history.length = 0; persist = () => {}; renderSong(); showIntro(); $("iEdit").href = "./" + h; $("rBack").textContent = "Back"; $("hQuit").innerHTML = "&#10005; Stop"; return; }
   renderAll();
 }
 boot();
