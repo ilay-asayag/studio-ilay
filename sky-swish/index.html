@@ -61,7 +61,7 @@
     <img src="../img/sky-swish.jpg" alt="">
     <div>
       <h1>Sky Swish</h1>
-      <p>Tap to flap. Drop the ball through every hoop; a clean swish scores more, and clean swishes in a row set it on fire.</p>
+      <p>Tap to flap. Drop the ball through every hoop and thread the pipes between them; a clean swish scores more, and clean swishes in a row set it on fire.</p>
     </div>
   </div>
 
@@ -77,10 +77,22 @@
         <div class="switch"><input type="checkbox" data-key="boosters" data-default="1"><i></i></div></label>
       <label class="row"><div class="txt"><b>Tricky hoops</b><span>Moving, tilted and upside-down hoops, saws on the rims (those hoops are a bit wider) and locked hoops as you go further. Off: plain hoops only.</span></div>
         <div class="switch"><input type="checkbox" data-key="variety" data-default="1"><i></i></div></label>
+      <div class="row" style="cursor:default"><div class="txt"><b>Pipes</b><span>Steel pipes between the hoops: fly through the gap. Crashing into one costs a ball (a shield saves you) and you smash on through.</span></div>
+        <div class="seg" data-seg="pipes" data-default="450" role="group" aria-label="Pipes"><button type="button" data-v="0">Off</button><button type="button" data-v="250">Few</button><button type="button" data-v="450">Some</button><button type="button" data-v="700">Lots</button></div></div>
+      <div class="row" style="cursor:default"><div class="txt"><b>Sideways hoops</b><span>The rim stands on its side: fly through it left to right. Green light and arrows show the way.</span></div>
+        <div class="seg" data-seg="sideways" data-default="220" role="group" aria-label="Sideways hoops"><button type="button" data-v="0">Off</button><button type="button" data-v="120">Few</button><button type="button" data-v="220">Some</button><button type="button" data-v="380">Lots</button></div></div>
       <label class="row"><div class="txt"><b>Squeeze zones</b><span>Now and then the ceiling and the floor close in around a few hoops. Touch either and it counts as a mistake.</span></div>
         <div class="switch"><input type="checkbox" data-key="squeeze" data-default="1"><i></i></div></label>
-      <div class="row" style="cursor:default"><div class="txt"><b>Nets</b><span>Mix: some hoops have no net. A no-net basket is worth +1, but nothing slows the ball as it drops through.</span></div>
-        <div class="seg" id="nets" role="group" aria-label="Nets"><button type="button" data-v="all">All</button><button type="button" data-v="mix">Mix</button><button type="button" data-v="none">None</button></div></div>
+      <label class="row"><div class="txt"><b>Ceiling costs a ball</b><span>Off: the ceiling sparks and holds the ball down, at no cost. On: touching it is a mistake.</span></div>
+        <div class="switch"><input type="checkbox" data-key="ceiling" data-on="fault" data-off="bump" data-default="0"><i></i></div></label>
+      <div class="row" style="cursor:default"><div class="txt"><b>Nets</b><span>None: the ball drops through every hoop at full speed. Mix: some hoops have a net. All: every hoop has one.</span></div>
+        <div class="seg" data-seg="nets" data-default="none" role="group" aria-label="Nets"><button type="button" data-v="none">None</button><button type="button" data-v="mix">Mix</button><button type="button" data-v="all">All</button></div></div>
+      <label class="row"><div class="txt"><b>Nets slow the ball</b><span>A basket through a net kills the ball's forward speed (the old feel).</span></div>
+        <div class="switch"><input type="checkbox" data-key="netslow" data-default="0"><i></i></div></label>
+      <label class="row"><div class="txt"><b>+1 for a no-net hoop</b><span>With nets on some hoops, a basket through a bare rim pays one more point.</span></div>
+        <div class="switch"><input type="checkbox" data-key="bonus" data-default="0"><i></i></div></label>
+      <div class="row" style="cursor:default"><div class="txt"><b>Rim bounce</b><span>Soft: touching a rim costs the clean bonus and the combo, but doesn't throw the ball across the screen.</span></div>
+        <div class="seg" data-seg="rim" data-default="150" role="group" aria-label="Rim bounce"><button type="button" data-v="150">Soft</button><button type="button" data-v="300">Medium</button><button type="button" data-v="570">Bouncy</button></div></div>
       <label class="row"><div class="txt"><b>Combo scoring</b><span>Clean baskets in a row pay 2, 4, 6, 8&hellip; Off: the classic doubling ladder.</span></div>
         <div class="switch"><input type="checkbox" data-key="combo" data-default="1"><i></i></div></label>
       <label class="row"><div class="txt"><b>Solid made hoops</b><span>A hoop you already scored still blocks the ball with its rim. Off: the ball passes through it.</span></div>
@@ -91,8 +103,10 @@
 
     <h2>Look</h2>
     <div class="group">
+      <label class="row"><div class="txt"><b>Show the ceiling and the floor</b><span>Steel with hazard stripes, always on screen near the edges; the red edge lights up as the ball gets close.</span></div>
+        <div class="switch"><input type="checkbox" data-key="bounds" data-default="1"><i></i></div></label>
       <label class="row"><div class="txt"><b>Play as the glider</b><span>Floppy Bird's pixel sugar glider instead of the ball. Same game, different look.</span></div>
-        <div class="switch"><input type="checkbox" data-key="skin" data-on="glider" data-default="0"><i></i></div></label>
+        <div class="switch"><input type="checkbox" data-key="skin" data-on="glider" data-off="ball" data-default="0"><i></i></div></label>
       <label class="row"><div class="txt"><b>See-through made hoops</b><span>A hoop you scored fades, so it's clear it is behind you.</span></div>
         <div class="switch"><input type="checkbox" data-key="fade" data-default="1"><i></i></div></label>
     </div>
@@ -114,13 +128,21 @@
 <script>
 (function () {
   var GAME = "https://ilay-asayag.github.io/floppy-dunk/";
-  var STORE = "studio-ilay.sky-swish.v1";
-  var netBtns = Array.prototype.slice.call(document.querySelectorAll("#nets button")), nets = "mix";
+  var STORE = "studio-ilay.sky-swish.v2";
   var boxes = Array.prototype.slice.call(document.querySelectorAll("input[data-key]"));
+  var segs = Array.prototype.slice.call(document.querySelectorAll("[data-seg]"));
+  var seg = {};
   var ballsOut = document.getElementById("balls"), balls = 1;
   var names = { lives: "hearts", boosters: "boosters", variety: "tricky hoops", combo: "combo scoring",
-    solid: "solid made hoops", skin: "glider", fade: "see-through hoops", bot: "bot", squeeze: "squeeze zones" };
+    solid: "solid made hoops", skin: "glider", fade: "see-through hoops", bot: "bot", squeeze: "squeeze zones",
+    ceiling: "ceiling costs a ball", netslow: "nets slow the ball", bonus: "no-net bonus", bounds: "ceiling and floor shown" };
+  var segNames = { pipes: "pipes", sideways: "sideways hoops", nets: "nets", rim: "rim bounce" };
+  var segLabel = function (el, v) {
+    var b = el.querySelector('[data-v="' + v + '"]');
+    return b ? b.textContent.toLowerCase() : v;
+  };
 
+  function valid(el, v) { return !!el.querySelector('[data-v="' + v + '"]'); }
   function load() {
     var saved = {};
     try { saved = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) {}
@@ -128,30 +150,43 @@
       var k = b.dataset.key;
       b.checked = k in saved ? !!saved[k] : b.dataset.default === "1";
     });
+    segs.forEach(function (el) {
+      var k = el.dataset.seg, v = saved.seg && saved.seg[k];
+      seg[k] = v !== undefined && valid(el, v) ? v : el.dataset.default;
+    });
     balls = saved.balls >= 1 && saved.balls <= 9 ? saved.balls : 1;
-    nets = saved.nets === "all" || saved.nets === "none" ? saved.nets : "mix";
   }
   function save() {
-    var s = { balls: balls, nets: nets };
+    var s = { balls: balls, seg: seg };
     boxes.forEach(function (b) { s[b.dataset.key] = b.checked; });
     try { localStorage.setItem(STORE, JSON.stringify(s)); } catch (e) {}
   }
   function url() {
     var q = [];
     boxes.forEach(function (b) {
-      var def = b.dataset.default === "1";
-      if (b.checked === def) return; // only what differs from the game's defaults
+      if (b.checked === (b.dataset.default === "1")) return; // only what differs from the game's defaults
       var k = b.dataset.key;
-      if (k === "skin") q.push("skin=" + (b.checked ? "glider" : "ball"));
+      if (b.dataset.on) q.push(k + "=" + (b.checked ? b.dataset.on : b.dataset.off));
       else q.push(k + "=" + (b.checked ? "1" : "0"));
     });
+    segs.forEach(function (el) {
+      var k = el.dataset.seg, v = seg[k];
+      if (v === el.dataset.default) return;
+      if (k === "pipes" || k === "sideways") {
+        if (v === "0") q.push(k + "=0");
+        else q.push((k === "pipes" ? "pipefreq=" : "sidefreq=") + v);
+      } else q.push(k + "=" + v);
+    });
     if (balls !== 1) q.push("balls=" + balls);
-    if (nets !== "mix") q.push("nets=" + nets);
     return GAME + (q.length ? "?" + q.join("&") : "");
   }
   function render() {
     ballsOut.textContent = balls;
-    netBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === nets ? "true" : "false"); });
+    segs.forEach(function (el) {
+      Array.prototype.forEach.call(el.querySelectorAll("button"), function (b) {
+        b.setAttribute("aria-pressed", b.dataset.v === seg[el.dataset.seg] ? "true" : "false");
+      });
+    });
     document.getElementById("ballsDown").disabled = balls <= 1;
     document.getElementById("ballsUp").disabled = balls >= 9;
     var u = url();
@@ -161,19 +196,27 @@
     boxes.forEach(function (b) {
       if (b.checked !== (b.dataset.default === "1")) changed.push((b.checked ? "" : "no ") + names[b.dataset.key]);
     });
+    segs.forEach(function (el) {
+      var k = el.dataset.seg;
+      if (seg[k] !== el.dataset.default) changed.push(segNames[k] + ": " + segLabel(el, seg[k]));
+    });
     if (balls !== 1) changed.push(balls + " starting balls");
-    if (nets !== "mix") changed.push(nets === "all" ? "nets on every hoop" : "no nets");
     document.getElementById("summary").textContent = changed.length ? "Custom: " + changed.join(", ") : "Default settings";
     save();
   }
 
   boxes.forEach(function (b) { b.addEventListener("change", render); });
-  netBtns.forEach(function (b) { b.onclick = function () { nets = b.dataset.v; render(); }; });
+  segs.forEach(function (el) {
+    Array.prototype.forEach.call(el.querySelectorAll("button"), function (b) {
+      b.onclick = function () { seg[el.dataset.seg] = b.dataset.v; render(); };
+    });
+  });
   document.getElementById("ballsDown").onclick = function () { if (balls > 1) { balls--; render(); } };
   document.getElementById("ballsUp").onclick = function () { if (balls < 9) { balls++; render(); } };
   document.getElementById("reset").onclick = function () {
     boxes.forEach(function (b) { b.checked = b.dataset.default === "1"; });
-    balls = 1; nets = "mix"; render();
+    segs.forEach(function (el) { seg[el.dataset.seg] = el.dataset.default; });
+    balls = 1; render();
   };
   document.getElementById("copy").onclick = function () {
     var btn = this, u = url();
