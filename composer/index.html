@@ -251,8 +251,10 @@ body.playonly header.top,body.playonly main{display:none}
   <h3>Share this song</h3>
   <p class="hint" style="margin-top:0">The whole song is inside the link. No account and no upload.</p>
   <div style="display:grid;gap:10px">
-    <button class="go" id="shPlay" style="text-align:left;padding:12px">&#127928; <b>Play link</b><br><small style="font-weight:500">Opens straight into the game with this song. Best for players.</small></button>
+    <button class="go" id="shGame" style="text-align:left;padding:12px">&#127928; <b>Play link: the real game</b><br><small style="font-weight:500">Opens Throne Rock in the browser with this song ready to play. Best for players.</small></button>
+    <button id="shGameOpen" style="text-align:left;padding:10px">&#9654; <b>Play it in the game now</b> <small style="font-weight:500;color:var(--muted)">(opens a new tab)</small></button>
     <button id="shEdit" style="text-align:left;padding:12px">&#9998; <b>Edit link</b><br><small style="font-weight:500;color:var(--muted)">Opens this song in the composer so someone can change it.</small></button>
+    <button id="shPlay" style="text-align:left;padding:10px"><b>Quick preview link</b> <small style="font-weight:500;color:var(--muted)">(simple player inside the composer, loads fast)</small></button>
   </div>
   <div class="row" style="justify-content:flex-end;margin-top:12px"><button onclick="this.closest('dialog').close()">Close</button></div>
 </dialog>
@@ -1373,6 +1375,36 @@ function csExport(){
   L.push(`        .WithGroove(drums, sections, glides, ${fl(song.drive)});`, "}");
   return L.join("\n");
 }
+// The song as the game reads it (ComposerSongDto in the Throne Rock package): same sounds, notes,
+// backing and rounding as the C# export, flattened into arrays.
+function gameSong(){
+  const c = compile(song), mel = song.mode === "melody";
+  const r3 = v => Math.round(v * 1000) / 1000, r5 = v => Math.round(v * 100000) / 100000;
+  const names = [], roots = [], minor = [], counts = [], notes = [], key = {};
+  const addSound = (name, root, isMinor, ps) => { names.push(name); roots.push(root); minor.push(isMinor ? 1 : 0); counts.push(ps.length); notes.push(...ps); return names.length - 1; };
+  if (!mel) song.chords.forEach(ch => addSound(ch.name, ch.root, ch.type === "minor", ch.notes));
+  const soundIndex = n => {
+    if (!mel) return n.lane;
+    const ps = Array.isArray(n.p) ? n.p : [n.p ?? song.lanePitch[n.lane]], k = ps.join(",");
+    if (key[k] == null) key[k] = addSound(ps.length > 1 ? NOTE[pc12(ps[0])] : pname(ps[0]), (ps[0] + 3) % 12, false, ps);
+    return key[k];
+  };
+  const lead = []; c.lead.forEach(n => lead.push(r3(n.beat), r3(n.beats), soundIndex(n), n.lane));
+  const pads = c.band.filter(n => n.inst === "pad").map(n => ({...n, vel: .12}));
+  const backing = []; c.bass.concat(pads).concat(c.acc).sort((a, b) => a.beat - b.beat).forEach(n => backing.push(r3(n.beat), r3(n.beats), n.midi, r5(n.vel)));
+  const order = Object.keys(VOICE), drums = []; c.drums.forEach(d => drums.push(r3(d.beat), order.indexOf(d.v), r5(d.vel)));
+  const classical = mel && !c.drums.length && !c.bass.length && song.instrument === "piano";
+  const glideCounts = [], glideBeats = []; c.glides.forEach(g => { glideCounts.push(g.length); glideBeats.push(...g.map(r3)); });
+  return { v: 1, title: song.title || "Untitled", by: song.by || "", label: (song.by ? "by " + song.by + " · " : "") + "Composer · " + song.instrument,
+    bpm: Math.round(song.bpm), beats: r3(c.beats), drive: r5(song.drive ?? -1), piano: song.instrument === "piano", classical,
+    soundNames: names, soundRoots: roots, soundMinor: minor, soundNoteCounts: counts, soundNotes: notes,
+    lead, backing, drums, sectionNames: c.sections.map(x => x.name), sectionBeats: c.sections.map(x => r3(x.beat)), glideCounts, glideBeats };
+}
+const GAME_URL = localStorage.getItem("trc.gameUrl") || "https://ilay-asayag.github.io/throne-rock-play/";
+async function gameLink(){
+  const json = JSON.stringify(gameSong()), packed = await deflate(json);
+  return GAME_URL + "#song=" + (packed ? "z" + bytesToB64(packed) : "j" + b64e(json));
+}
 let exTab = "cs";
 function openExport(){
   const c = compile(song);
@@ -1521,6 +1553,14 @@ function wire(){
     catch (e) { prompt("Copy this link:", url); }
   };
   $("shPlay").onclick = () => copyLink(true); $("shEdit").onclick = () => copyLink(false);
+  $("shGame").onclick = async () => {
+    const c = compile(song); if (!c.lead.length) { toast("Add some notes first."); return; }
+    const url = await gameLink();
+    try { await navigator.clipboard.writeText(url); toast("Game link copied. Send it to anyone: it opens Throne Rock with this song."); }
+    catch (e) { prompt("Copy this link:", url); }
+    $("dShare").close();
+  };
+  $("shGameOpen").onclick = async () => { const c = compile(song); if (!c.lead.length) { toast("Add some notes first."); return; } window.open(await gameLink(), "_blank"); $("dShare").close(); };
   $("fBy").oninput = e => { song.by = e.target.value.trim(); persist(); };
   $("bExport").onclick = openExport;
   $("exTab").onclick = e => { const v = e.target.dataset.v; if (v) { exTab = v; openExport(); } };
