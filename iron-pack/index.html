@@ -95,6 +95,10 @@
         [["", "Iron Pack (shipped)"], ["pearl", "Pearl Tide (alternate)"]].forEach(function (o) { skin.appendChild(el("option", { value: o[0] }, o[1])); });
         skin.value = params.get("skin") === "pearl" ? "pearl" : "";
         var l0 = el("label", {}, "Skin "); l0.appendChild(skin); host.appendChild(l0);
+        var marbles = el("select", { id: "sw-marbles" });
+        [["", "Paw emblem (default)"], ["plain", "Plain glossy"], ["paw", "Paw emblem"]].forEach(function (o) { marbles.appendChild(el("option", { value: o[0] }, o[1])); });
+        marbles.value = ["plain", "paw"].indexOf(params.get("marbles")) >= 0 ? params.get("marbles") : "";
+        var lm = el("label", {}, "Marbles (Iron Pack) "); lm.appendChild(marbles); host.appendChild(lm);
         host.appendChild(el("h3", {}, "Run"));
         var tier = el("select", { id: "sw-tier" }); tier.appendChild(el("option", { value: "" }, "From the seed (shipped)"));
         tiers.forEach(function (t, i) { tier.appendChild(el("option", { value: i }, t)); });
@@ -133,6 +137,7 @@
         function url() {
             var q = new URLSearchParams();
             if (skin.value) q.set("skin", skin.value);
+            if (marbles.value) q.set("marbles", marbles.value);
             if (tier.value) q.set("tier", tier.value);
             if (tracks.value) q.set("tracks", tracks.value);
             if (auto.value) { q.set("autoplay", "1"); q.set("skill", auto.value); }
@@ -194,7 +199,7 @@
         showError(message);
     });
 </script>
-<!-- Game Studio Hub leaderboard (served next to the game on studio-ilay). Build a19db19 -->
+<!-- Game Studio Hub leaderboard (served next to the game on studio-ilay). Build 3050fbf -->
 <script src="../lb.js" data-game="pearl-tide"></script>
 </body>
 </html>
