@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <script>
+        // iOS: game audio follows the ringer switch, like the native app.
+        if (navigator.audioSession) { try { navigator.audioSession.type = 'ambient'; } catch (e) {} }
+    </script>
+    <title>Iron Pack</title>
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="description" content="Iron Pack: an armoured wolf holds the frozen pass. Shoot marbles into the rolling chain and match three before it reaches the hole. A Play Perfect prototype built in Unity.">
+    <meta property="og:image" content="TemplateData/share.jpg">
+    <meta name="theme-color" content="#1b2430">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="icon" href="TemplateData/favicon.png">
+    <link rel="apple-touch-icon" href="TemplateData/apple-touch-icon.png">
+    <style>
+        :root { --ink: #f4f8fc; --muted: #b8c8d8; --accent: #e5484d; --panel: #18212c; --line: rgba(255,255,255,.1); }
+        html, body { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden;
+            background: radial-gradient(110% 80% at 50% 0%, #5d7fa0 0%, #263646 50%, #0d131a 100%);
+            font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); }
+        #stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 44px; }
+        #frame { position: relative; height: min(100vh, 100dvh); aspect-ratio: 390 / 844; max-width: 100vw; background: #1a2533; overflow: hidden; }
+        #unity-canvas { width: 100%; height: 100%; display: block; background: #1a2533; outline: none; touch-action: none; }
+        #loader { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 30px; background: radial-gradient(90% 60% at 50% 40%, #a9c6de 0%, #2c3e52 70%); transition: opacity .4s; }
+        #loader img { width: 80%; max-width: 380px; filter: drop-shadow(0 10px 22px rgba(0,0,0,.45)); animation: bob 1.8s ease-in-out infinite; }
+        #bar { width: 56%; height: 12px; border-radius: 99px; background: rgba(255,255,255,.14); overflow: hidden; }
+        #fill { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #cfe6ff, #e5484d); transition: width .2s; }
+        #status { font-size: 14px; color: var(--muted); letter-spacing: .04em; text-align: center; padding: 0 24px; }
+        #status.error { color: #ffb3c4; font-size: 15px; line-height: 1.45; }
+        #side { max-width: 340px; display: none; max-height: 92vh; overflow-y: auto; }
+        #side img.logo { width: 100%; margin-bottom: 8px; }
+        #side p { margin: 0 0 14px; line-height: 1.45; color: var(--muted); font-size: 15px; }
+        #side b { color: var(--ink); }
+        #side kbd { background: rgba(255,255,255,.14); border-radius: 6px; padding: 1px 7px; font-family: inherit; }
+        #side a { color: var(--accent); }
+        .small { font-size: 12.5px; opacity: .85; }
+        #gear { position: absolute; right: 10px; bottom: 10px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(14,20,28,.6);
+            color: #fff; font-size: 21px; z-index: 5; cursor: pointer; display: none; }
+        #switches { display: none; position: absolute; inset: 0; z-index: 6; background: rgba(12,17,24,.94); overflow-y: auto; padding: 18px 18px 90px; box-sizing: border-box; }
+        #switches.open { display: block; }
+        .sw h3 { margin: 18px 0 8px; font-size: 13px; letter-spacing: .08em; color: var(--accent); text-transform: uppercase; }
+        .sw label { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13.5px; color: var(--muted); margin: 7px 0; }
+        .sw label span.v { min-width: 44px; text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+        .sw input[type=range] { flex: 1; accent-color: #8fb8dc; }
+        .sw select, .sw input[type=text] { background: #263444; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; font: inherit; }
+        .sw .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+        .sw button { background: #b8333a; color: #fff; border: 0; border-radius: 10px; padding: 9px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+        .sw button.ghost { background: transparent; border: 1px solid var(--line); }
+        .sw .changed { color: #ffd37a; }
+        @media (min-width: 900px) and (min-height: 560px) {
+            #frame { height: min(92vh, 900px); border-radius: 34px; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 10px #051019; }
+            #side { display: block; }
+        }
+        @media not ((min-width: 900px) and (min-height: 560px)) { #gear { display: block; } }
+        @keyframes bob { 0%,100% { transform: translateY(0) rotate(-1deg) } 50% { transform: translateY(-10px) rotate(1deg) } }
+    </style>
+</head>
+<body>
+<div id="stage">
+    <div id="frame">
+        <canvas id="unity-canvas" tabindex="-1"></canvas>
+        <div id="loader">
+            <img src="TemplateData/logo.png" alt="Iron Pack">
+            <div id="bar"><div id="fill"></div></div>
+            <div id="status">Sharpening claws…</div>
+        </div>
+        <button id="gear" title="Switches">⚙</button>
+        <div id="switches" class="sw"></div>
+    </div>
+    <div id="side">
+        <img class="logo" src="TemplateData/logo.png" alt="Iron Pack">
+        <p><b>Drag</b> anywhere to aim, <b>release</b> to shoot. Tap the <b>wolf</b> (or press <kbd>Space</kbd>) to swap the loaded marble with the one on its back.</p>
+        <p>Make <b>3 or more</b> of a colour touch to smash them. When a gap closes and the colours meet, the rear chain <b>rushes back</b> and can set off a <b>combo</b>. Don't let the chain reach the <b>hole</b>!</p>
+        <p>Smashes fill the meter: each time it's full you earn a booster (Avalanche, Blizzard, Howl, Storm Strike, Wild Rune). Tap it in the bar to use it. Clear <b>3 ridges</b> before the time runs out.</p>
+        <p class="small">The switches also hold the alternate <b>Pearl Tide</b> skin (or add <code>?skin=pearl</code>): same game, same scores, a reef look.</p>
+        <div id="sideSwitches" class="sw"></div>
+        <p class="small">A Play Perfect prototype. Unity WebGL build of the platform game package.</p>
+    </div>
+</div>
+<script>
+// ---------------------------------------------------------------- switches (Guy's Cut loop)
+// The hosted game always plays the shipped rules; these switches only override them on this page, through the URL.
+(function () {
+    var params = new URLSearchParams(location.search);
+    var tiers = ["Very easy", "Easy", "Medium", "Hard", "Very hard"];
+    // track sets from the rules-2 pool (indexes into PearlTideTracks.All)
+    var trackSets = [["0,6,13", "Open loops → single → two chains"], ["10,11,12", "Tunnels (world 2)"], ["13,14,15", "Two chains (world 3)"], ["11,15,18", "Tunnel → two chains with tunnels"], ["16,17,18", "Hardest (world 3 tunnels)"]];
+    function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
+    function build(host, feel) {
+        host.innerHTML = "";
+        host.appendChild(el("h3", {}, "Look"));
+        var skin = el("select", { id: "sw-skin" });
+        [["", "Iron Pack (shipped)"], ["pearl", "Pearl Tide (alternate)"]].forEach(function (o) { skin.appendChild(el("option", { value: o[0] }, o[1])); });
+        skin.value = params.get("skin") === "pearl" ? "pearl" : "";
+        var l0 = el("label", {}, "Skin "); l0.appendChild(skin); host.appendChild(l0);
+        host.appendChild(el("h3", {}, "Run"));
+        var tier = el("select", { id: "sw-tier" }); tier.appendChild(el("option", { value: "" }, "From the seed (shipped)"));
+        tiers.forEach(function (t, i) { tier.appendChild(el("option", { value: i }, t)); });
+        tier.value = params.get("tier") || "";
+        var l = el("label", {}, "Difficulty "); l.appendChild(tier); host.appendChild(l);
+        var tracks = el("select", { id: "sw-tracks" }); tracks.appendChild(el("option", { value: "" }, "From the seed (shipped)"));
+        trackSets.forEach(function (s) { tracks.appendChild(el("option", { value: s[0] }, s[1])); });
+        tracks.value = params.get("tracks") || "";
+        l = el("label", {}, "Tracks "); l.appendChild(tracks); host.appendChild(l);
+        var auto = el("select", { id: "sw-auto" });
+        [["", "I play"], ["850", "Auto-play: good"], ["600", "Auto-play: average"], ["300", "Auto-play: weak"]].forEach(function (o) { auto.appendChild(el("option", { value: o[0] }, o[1])); });
+        auto.value = params.get("autoplay") === "1" ? (params.get("skill") || "850") : "";
+        l = el("label", {}, "Player "); l.appendChild(auto); host.appendChild(l);
+        var seed = el("select", { id: "sw-seed" });
+        [["", "New seed every run"], ["preview", "Fixed preview seed"]].forEach(function (o) { seed.appendChild(el("option", { value: o[0] }, o[1])); });
+        seed.value = params.get("seed") === "preview" ? "preview" : "";
+        l = el("label", {}, "Seed "); l.appendChild(seed); host.appendChild(l);
+        var speed = el("select", { id: "sw-speed" });
+        [["", "Normal speed"], ["0.5", "Half speed"], ["2", "Double speed"]].forEach(function (o) { speed.appendChild(el("option", { value: o[0] }, o[1])); });
+        speed.value = params.get("speed") || "";
+        l = el("label", {}, "Speed "); l.appendChild(speed); host.appendChild(l);
+
+        var groups = {};
+        (feel || []).forEach(function (f) {
+            if (!groups[f.group]) { groups[f.group] = true; host.appendChild(el("h3", {}, f.group)); }
+            var cur = params.has("art." + f.key) ? parseFloat(params.get("art." + f.key)) : f.value;
+            var row = el("label", {}), name = el("span", {}, f.label), input = el("input", { type: "range", min: f.min, max: f.max, step: (f.max - f.min) / 100, "data-key": f.key, "data-default": f.value });
+            input.value = cur;
+            var v = el("span", { "class": "v" }, (+cur).toFixed(2));
+            if (Math.abs(cur - f.value) > 1e-6) name.className = "changed";
+            input.oninput = function () { v.textContent = (+input.value).toFixed(2); name.className = Math.abs(input.value - f.value) > 1e-6 ? "changed" : ""; };
+            row.appendChild(name); row.appendChild(input); row.appendChild(v); host.appendChild(row);
+        });
+        var buttons = el("div", { "class": "row" });
+        var apply = el("button", {}, "Apply & restart"), reset = el("button", { "class": "ghost" }, "Shipped defaults"), copy = el("button", { "class": "ghost" }, "Copy link");
+        function url() {
+            var q = new URLSearchParams();
+            if (skin.value) q.set("skin", skin.value);
+            if (tier.value) q.set("tier", tier.value);
+            if (tracks.value) q.set("tracks", tracks.value);
+            if (auto.value) { q.set("autoplay", "1"); q.set("skill", auto.value); }
+            if (seed.value) q.set("seed", seed.value);
+            if (speed.value) q.set("speed", speed.value);
+            host.querySelectorAll("input[type=range]").forEach(function (r) {
+                if (Math.abs(r.value - r.getAttribute("data-default")) > 1e-6) q.set("art." + r.getAttribute("data-key"), (+r.value).toFixed(3));
+            });
+            var s = q.toString();
+            return location.pathname + (s ? "?" + s : "");
+        }
+        apply.onclick = function () { location.href = url(); };
+        reset.onclick = function () { location.href = location.pathname; };
+        copy.onclick = function () { try { navigator.clipboard.writeText(location.origin + url()); copy.textContent = "Copied!"; } catch (e) { } };
+        buttons.appendChild(apply); buttons.appendChild(reset); buttons.appendChild(copy);
+        host.appendChild(buttons);
+        host.appendChild(el("p", { "class": "small" }, "Switches only change this page. A run with a forced difficulty, tracks or seed is a test run: it never reaches the leaderboard, and neither does auto-play."));
+    }
+    fetch("TemplateData/feel.json").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }).then(function (feel) {
+        build(document.getElementById("sideSwitches"), feel);
+        var sheet = document.getElementById("switches");
+        build(sheet, feel);
+        var close = el("button", { "class": "ghost", style: "position:sticky;top:0;float:right" }, "Close");
+        close.onclick = function () { sheet.classList.remove("open"); };
+        sheet.insertBefore(close, sheet.firstChild);
+        document.getElementById("gear").onclick = function () { sheet.classList.add("open"); };
+    });
+})();
+</script>
+<script src="Build/WebGL.loader.js"></script>
+<script>
+    var canvas = document.querySelector("#unity-canvas");
+    var config = {
+        dataUrl: "Build/WebGL.data.unityweb",
+        frameworkUrl: "Build/WebGL.framework.js.unityweb",
+        codeUrl: "Build/WebGL.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "PlayPerfect",
+        productName: "Iron Pack",
+        productVersion: "1.0",
+        webglContextAttributes: { preserveDrawingBuffer: false, powerPreference: 2, premultipliedAlpha: true },
+        // Load problems are shown in the page, never in an alert().
+        showBanner: function (msg, type) { if (type === "error") showError(msg); else console.log(msg); },
+    };
+    var fill = document.getElementById("fill"), status = document.getElementById("status"), loader = document.getElementById("loader");
+    function showError(message) {
+        loader.style.display = "flex"; loader.style.opacity = 1;
+        status.className = "error";
+        status.textContent = "Iron Pack could not start: " + message;
+    }
+    createUnityInstance(canvas, config, function (p) {
+        fill.style.width = Math.round(p * 100) + "%";
+    }).then(function (instance) {
+        window.unityInstance = instance;
+        loader.style.opacity = 0;
+        setTimeout(function () { loader.style.display = "none"; }, 450);
+        canvas.focus();
+    }).catch(function (message) {
+        showError(message);
+    });
+</script>
+<!-- Game Studio Hub leaderboard (served next to the game on studio-ilay). Build a19db19 -->
+<script src="../lb.js" data-game="pearl-tide"></script>
+</body>
+</html>
