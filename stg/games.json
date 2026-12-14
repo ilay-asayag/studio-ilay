@@ -1,175 +1,175 @@
 {
- "games": [
-  {
-   "key": "ironpack",
-   "title": "Iron Pack",
-   "poster": "iron-pack.jpg",
-   "version": "v4",
-   "seed": "4922,12841,109651,30881,54871",
-   "settings": {
-    "timerActive": true,
-    "startCountdownSeconds": 15,
-    "resumeCountdownSeconds": 3,
-    "accruedScoreSubmittable": false,
-    "forfeitSubmitsZero": false,
-    "runTelemetry": true,
-    "timerValue": 180,
-    "matchDurationSeconds": 180,
-    "pauseBudgetSeconds": 900
-   },
-   "date": "2026-12-14",
-   "notes": "Rules 4: fixes the tunnel-spoke and abyss-spoke tracks; one round, 3:00."
-  },
-  {
-   "key": "skydunes",
-   "title": "Sky Dunes",
-   "poster": "sky-dunes.jpg",
-   "version": "v3",
-   "seed": "2715,10634,107444",
-   "settings": {
-    "timerActive": true,
-    "startCountdownSeconds": 15,
-    "resumeCountdownSeconds": 3,
-    "accruedScoreSubmittable": false,
-    "forfeitSubmitsZero": false,
-    "runTelemetry": true,
-    "timerValue": 480,
-    "pauseBudgetSeconds": 660
-   },
-   "date": "2026-12-14",
-   "notes": "Styled results card 2.2-2.5 s after NIGHTFALL (score count-up, NEW BEST, stats); ASTC art, 19.8 MB."
-  },
-  {
-   "key": "fruitblade",
-   "title": "Fruit Blade",
-   "poster": "fruit-blade.jpg",
-   "version": "v1",
-   "seed": "0,404656220,480697592,407130548,663613298",
-   "settings": {
-    "timerActive": true,
-    "startCountdownSeconds": 15,
-    "resumeCountdownSeconds": 3,
-    "accruedScoreSubmittable": false,
-    "forfeitSubmitsZero": false,
-    "runTelemetry": true,
-    "timerValue": 90,
-    "pauseBudgetSeconds": 900
-   },
-   "date": "2026-12-14",
-   "notes": "Zur's build as on staging. No designed start or results screen yet (Zur's team owns it)."
-  },
-  {
-   "key": "floppydunk",
-   "title": "Sky Swish",
-   "poster": "sky-swish.jpg",
-   "version": "v1",
-   "seed": "2728,10647",
-   "settings": {
-    "timerActive": true,
-    "startCountdownSeconds": 15,
-    "resumeCountdownSeconds": 3,
-    "accruedScoreSubmittable": false,
-    "forfeitSubmitsZero": false,
-    "runTelemetry": true,
-    "pauseBudgetSeconds": 840
-   },
-   "date": "2026-12-14",
-   "notes": "The bar for start and end: styled intro and results card. Same build as on staging."
-  },
-  {
-   "key": "pixelpicnic",
-   "title": "Pixel Picnic",
-   "poster": "pixel-picnic.jpg",
-   "version": "v2",
-   "seed": "1,4,1,1,1",
-   "settings": {
-    "timerActive": true,
-    "startCountdownSeconds": 15,
-    "resumeCountdownSeconds": 3,
-    "accruedScoreSubmittable": false,
-    "forfeitSubmitsZero": false,
-    "runTelemetry": true,
-    "timerValue": 450,
-    "pauseBudgetSeconds": 690
-   },
-   "date": "2026-12-14",
-   "notes": "Start screen on the real level (logo, countdown on the plate, 3-2-1, LET'S EAT!), no Unity splash; shorter end banner, BEST and NEW BEST on the results card."
-  },
-  {
-   "key": "thronerock",
-   "title": "Throne Rock",
-   "poster": "throne-rock.jpg",
-   "version": "v2",
-   "seed": "6069,13988,110798,1305778,15491932",
-   "settings": {
-    "timerActive": true,
-    "startCountdownSeconds": 15,
-    "resumeCountdownSeconds": 3,
-    "accruedScoreSubmittable": false,
-    "forfeitSubmitsZero": false,
-    "runTelemetry": true,
-    "timerValue": 80,
-    "pauseBudgetSeconds": 900
-   },
-   "date": "2026-12-14",
-   "notes": "Song intro over the real stage (countdown ring, 3-2-1 lights the lanes, notes start at GO); ENCORE / SONG COMPLETE banner and results card; no black bands."
-  },
-  {
-   "key": "nebularush",
-   "title": "Nebula Rush",
-   "poster": "nebula-rush.jpg",
-   "version": "v2",
-   "seed": "1013,8932,105742,26972,50962",
-   "settings": {
-    "timerActive": true,
-    "startCountdownSeconds": 15,
-    "resumeCountdownSeconds": 3,
-    "accruedScoreSubmittable": false,
-    "forfeitSubmitsZero": false,
-    "runTelemetry": true,
-    "timerValue": 300,
-    "pauseBudgetSeconds": 840
-   },
-   "date": "2026-12-14",
-   "notes": "Start screen on the real stage 1 scene and ship (countdown ring, 3-2-1-GO); SHOT DOWN banner and a cockpit results card with BEST."
-  },
-  {
-   "key": "knifestorm",
-   "title": "Knife Storm",
-   "poster": "spin-strike.jpg",
-   "version": "v2",
-   "seed": "11386,692221,512976,410369,369620",
-   "settings": {
-    "timerActive": true,
-    "startCountdownSeconds": 15,
-    "resumeCountdownSeconds": 3,
-    "accruedScoreSubmittable": false,
-    "forfeitSubmitsZero": false,
-    "runTelemetry": true,
-    "matchDurationSeconds": 0,
-    "pauseBudgetSeconds": 840
-   },
-   "date": "2026-12-14",
-   "notes": "New start screen on the real first wheel (TAP TO THROW, 3-2-1-GO) and a wooden results card with BEST and stats."
-  },
-  {
-   "key": "powderdash",
-   "title": "Powder Dash",
-   "poster": "powder-dash.jpg",
-   "version": "v2",
-   "seed": "3052,10971,107781",
-   "settings": {
-    "timerActive": true,
-    "startCountdownSeconds": 15,
-    "resumeCountdownSeconds": 3,
-    "accruedScoreSubmittable": false,
-    "forfeitSubmitsZero": false,
-    "runTelemetry": true,
-    "matchDurationSeconds": 0,
-    "pauseBudgetSeconds": 840
-   },
-   "date": "2026-12-14",
-   "notes": "Round 9 (truck chains, rules v18). Start and end screens unchanged for now."
-  }
- ]
+  "games": [
+    {
+      "key": "ironpack",
+      "title": "Iron Pack",
+      "poster": "iron-pack.jpg",
+      "version": "v4",
+      "seed": "4922,12841,109651,30881,54871",
+      "settings": {
+        "timerActive": true,
+        "startCountdownSeconds": 15,
+        "resumeCountdownSeconds": 3,
+        "accruedScoreSubmittable": false,
+        "forfeitSubmitsZero": false,
+        "runTelemetry": true,
+        "timerValue": 190,
+        "matchDurationSeconds": 190,
+        "pauseBudgetSeconds": 900
+      },
+      "date": "2026-12-14",
+      "notes": "Rules 4: fixes the tunnel-spoke and abyss-spoke tracks; one round, 3:00."
+    },
+    {
+      "key": "skydunes",
+      "title": "Sky Dunes",
+      "poster": "sky-dunes.jpg",
+      "version": "v3",
+      "seed": "2715,10634,107444",
+      "settings": {
+        "timerActive": true,
+        "startCountdownSeconds": 15,
+        "resumeCountdownSeconds": 3,
+        "accruedScoreSubmittable": false,
+        "forfeitSubmitsZero": false,
+        "runTelemetry": true,
+        "timerValue": 480,
+        "pauseBudgetSeconds": 660
+      },
+      "date": "2026-12-14",
+      "notes": "Styled results card 2.2-2.5 s after NIGHTFALL (score count-up, NEW BEST, stats); ASTC art, 19.8 MB."
+    },
+    {
+      "key": "fruitblade",
+      "title": "Fruit Blade",
+      "poster": "fruit-blade.jpg",
+      "version": "v1",
+      "seed": "0,404656220,480697592,407130548,663613298",
+      "settings": {
+        "timerActive": true,
+        "startCountdownSeconds": 15,
+        "resumeCountdownSeconds": 3,
+        "accruedScoreSubmittable": false,
+        "forfeitSubmitsZero": false,
+        "runTelemetry": true,
+        "timerValue": 90,
+        "pauseBudgetSeconds": 900
+      },
+      "date": "2026-12-14",
+      "notes": "Zur's build as on staging. No designed start or results screen yet (Zur's team owns it)."
+    },
+    {
+      "key": "floppydunk",
+      "title": "Sky Swish",
+      "poster": "sky-swish.jpg",
+      "version": "v1",
+      "seed": "2728,10647",
+      "settings": {
+        "timerActive": true,
+        "startCountdownSeconds": 15,
+        "resumeCountdownSeconds": 3,
+        "accruedScoreSubmittable": false,
+        "forfeitSubmitsZero": false,
+        "runTelemetry": true,
+        "pauseBudgetSeconds": 840
+      },
+      "date": "2026-12-14",
+      "notes": "The bar for start and end: styled intro and results card. Same build as on staging."
+    },
+    {
+      "key": "pixelpicnic",
+      "title": "Pixel Picnic",
+      "poster": "pixel-picnic.jpg",
+      "version": "v2",
+      "seed": "1,4,1,1,1",
+      "settings": {
+        "timerActive": true,
+        "startCountdownSeconds": 15,
+        "resumeCountdownSeconds": 3,
+        "accruedScoreSubmittable": false,
+        "forfeitSubmitsZero": false,
+        "runTelemetry": true,
+        "timerValue": 450,
+        "pauseBudgetSeconds": 690
+      },
+      "date": "2026-12-14",
+      "notes": "Start screen on the real level (logo, countdown on the plate, 3-2-1, LET'S EAT!), no Unity splash; shorter end banner, BEST and NEW BEST on the results card."
+    },
+    {
+      "key": "thronerock",
+      "title": "Throne Rock",
+      "poster": "throne-rock.jpg",
+      "version": "v2",
+      "seed": "6069,13988,110798,1305778,15491932",
+      "settings": {
+        "timerActive": true,
+        "startCountdownSeconds": 15,
+        "resumeCountdownSeconds": 3,
+        "accruedScoreSubmittable": false,
+        "forfeitSubmitsZero": false,
+        "runTelemetry": true,
+        "timerValue": 80,
+        "pauseBudgetSeconds": 900
+      },
+      "date": "2026-12-14",
+      "notes": "Song intro over the real stage (countdown ring, 3-2-1 lights the lanes, notes start at GO); ENCORE / SONG COMPLETE banner and results card; no black bands."
+    },
+    {
+      "key": "nebularush",
+      "title": "Nebula Rush",
+      "poster": "nebula-rush.jpg",
+      "version": "v2",
+      "seed": "1013,8932,105742,26972,50962",
+      "settings": {
+        "timerActive": true,
+        "startCountdownSeconds": 15,
+        "resumeCountdownSeconds": 3,
+        "accruedScoreSubmittable": false,
+        "forfeitSubmitsZero": false,
+        "runTelemetry": true,
+        "timerValue": 300,
+        "pauseBudgetSeconds": 840
+      },
+      "date": "2026-12-14",
+      "notes": "Start screen on the real stage 1 scene and ship (countdown ring, 3-2-1-GO); SHOT DOWN banner and a cockpit results card with BEST."
+    },
+    {
+      "key": "knifestorm",
+      "title": "Knife Storm",
+      "poster": "spin-strike.jpg",
+      "version": "v2",
+      "seed": "11386,692221,512976,410369,369620",
+      "settings": {
+        "timerActive": true,
+        "startCountdownSeconds": 15,
+        "resumeCountdownSeconds": 3,
+        "accruedScoreSubmittable": false,
+        "forfeitSubmitsZero": false,
+        "runTelemetry": true,
+        "matchDurationSeconds": 0,
+        "pauseBudgetSeconds": 840
+      },
+      "date": "2026-12-14",
+      "notes": "New start screen on the real first wheel (TAP TO THROW, 3-2-1-GO) and a wooden results card with BEST and stats."
+    },
+    {
+      "key": "powderdash",
+      "title": "Powder Dash",
+      "poster": "powder-dash.jpg",
+      "version": "v2",
+      "seed": "3052,10971,107781",
+      "settings": {
+        "timerActive": true,
+        "startCountdownSeconds": 15,
+        "resumeCountdownSeconds": 3,
+        "accruedScoreSubmittable": false,
+        "forfeitSubmitsZero": false,
+        "runTelemetry": true,
+        "matchDurationSeconds": 0,
+        "pauseBudgetSeconds": 840
+      },
+      "date": "2026-12-14",
+      "notes": "Round 9 (truck chains, rules v18). Start and end screens unchanged for now."
+    }
+  ]
 }
