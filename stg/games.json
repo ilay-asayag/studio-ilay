@@ -1,6 +1,25 @@
 {
  "games": [
   {
+   "key": "thronerock",
+   "title": "Throne Rock",
+   "poster": "throne-rock.jpg",
+   "version": "v2",
+   "seed": "6069,13988,110798,1305778,15491932",
+   "settings": {
+    "timerActive": true,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3,
+    "accruedScoreSubmittable": false,
+    "forfeitSubmitsZero": false,
+    "runTelemetry": true,
+    "timerValue": 80,
+    "pauseBudgetSeconds": 900
+   },
+   "date": "2026-12-14",
+   "notes": "Song intro over the real stage (countdown ring, 3-2-1 lights the lanes, notes start at GO); ENCORE / SONG COMPLETE banner and results card; no black bands."
+  },
+  {
    "key": "nebularush",
    "title": "Nebula Rush",
    "poster": "nebula-rush.jpg",
