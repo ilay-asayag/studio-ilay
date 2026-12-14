@@ -1,6 +1,25 @@
 {
  "games": [
   {
+   "key": "knifestorm",
+   "title": "Knife Storm",
+   "poster": "spin-strike.jpg",
+   "version": "v2",
+   "seed": "11386,692221,512976,410369,369620",
+   "settings": {
+    "timerActive": true,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3,
+    "accruedScoreSubmittable": false,
+    "forfeitSubmitsZero": false,
+    "runTelemetry": true,
+    "matchDurationSeconds": 0,
+    "pauseBudgetSeconds": 840
+   },
+   "date": "2026-12-14",
+   "notes": "New start screen on the real first wheel (TAP TO THROW, 3-2-1-GO) and a wooden results card with BEST and stats."
+  },
+  {
    "key": "powderdash",
    "title": "Powder Dash",
    "poster": "powder-dash.jpg",
