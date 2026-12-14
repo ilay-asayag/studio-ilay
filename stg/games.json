@@ -4,8 +4,8 @@
    "key": "ironpack",
    "title": "Iron Pack",
    "poster": "iron-pack.jpg",
-   "version": "v3",
-   "seed": "4832,12751,109561,30791,54781",
+   "version": "v4",
+   "seed": "4922,12841,109651,30881,54871",
    "settings": {
     "timerActive": true,
     "startCountdownSeconds": 15,
@@ -18,7 +18,7 @@
     "pauseBudgetSeconds": 900
    },
    "date": "2026-12-14",
-   "notes": "One round per run, 3:00 cap (rules 3), built from main."
+   "notes": "Rules 4: fixes the tunnel-spoke and abyss-spoke tracks; one round, 3:00."
   },
   {
    "key": "skydunes",
