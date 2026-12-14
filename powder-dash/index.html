@@ -25,18 +25,18 @@
 <a class="back" href="../">&larr; Game Studio Hub</a>
 <div id="game">
   <canvas id="unity-canvas" tabindex="0"></canvas>
-  <div id="status"><b>Powder Dash</b><div class="bar"><i id="fill"></i></div><small id="msg">Loading about 130 MB, best on Wi-Fi.</small></div>
+  <div id="status"><b>Powder Dash</b><div class="bar"><i id="fill"></i></div><small id="msg">Loading about 140 MB, best on Wi-Fi.</small></div>
 </div>
 <script>
 // GitHub Pages limits files to 100 MB and cannot send Content-Encoding headers, so the build is stored gzipped
 // (the data file split into pieces). These virtual URLs are put back together and unzipped in the browser
 // (DecompressionStream) before Unity reads them.
 (function () {
-  var V = "202612091747";
+  var V = "202612141513";
   var files = {
-    "Build/WebNative-202612091747.data": { parts: ["Build/WebNative.data.gz.part-a", "Build/WebNative.data.gz.part-b", "Build/WebNative.data.gz.part-c"],
-      type: "application/octet-stream", size: 156269361 },
-    "Build/WebNative-202612091747.wasm": { parts: ["Build/WebNative.wasm.gz"], type: "application/wasm", size: 64828689 }
+    "Build/WebNative-202612141513.data": { parts: ["Build/WebNative.data.gz.part-a", "Build/WebNative.data.gz.part-b", "Build/WebNative.data.gz.part-c"],
+      type: "application/octet-stream", size: 151622639 },
+    "Build/WebNative-202612141513.wasm": { parts: ["Build/WebNative.wasm.gz"], type: "application/wasm", size: 26053425 }
   };
   var realFetch = window.fetch.bind(window);
   function joined(parts) {
@@ -78,13 +78,13 @@
     document.getElementById("msg").textContent = "This browser is too old to run the game. Update it and try again.";
   } else {
     createUnityInstance(canvas, {
-      dataUrl: "Build/WebNative-202612091747.data",
+      dataUrl: "Build/WebNative-202612141513.data",
       frameworkUrl: "Build/WebNative.framework.js",
-      codeUrl: "Build/WebNative-202612091747.wasm",
+      codeUrl: "Build/WebNative-202612141513.wasm",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "PlayPerfect",
       productName: "Powder Dash",
-      productVersion: "202612091747",
+      productVersion: "202612141513",
       cacheControl: function (url) { return url.indexOf(".data") >= 0 ? "immutable" : "no-store"; },
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
     }, function (p) {
