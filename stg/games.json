@@ -1,0 +1,23 @@
+{
+ "games": [
+  {
+   "key": "powderdash",
+   "title": "Powder Dash",
+   "poster": "powder-dash.jpg",
+   "version": "v2",
+   "seed": "3052,10971,107781",
+   "settings": {
+    "timerActive": true,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3,
+    "accruedScoreSubmittable": false,
+    "forfeitSubmitsZero": false,
+    "runTelemetry": true,
+    "matchDurationSeconds": 0,
+    "pauseBudgetSeconds": 840
+   },
+   "date": "2026-12-14",
+   "notes": "Round 9 (truck chains, rules v18). Start and end screens unchanged for now."
+  }
+ ]
+}

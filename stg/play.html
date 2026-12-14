@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Staging preview</title>
+<style>
+html,body{margin:0;padding:0;background:#000;overflow:hidden;height:100%;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#f4f1fa}
+iframe{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;border:0;background:#000}
+#bar{position:fixed;left:8px;top:8px;z-index:5;display:flex;gap:6px;opacity:.55}
+#bar:hover{opacity:1}
+#bar a,#bar button{background:rgba(13,11,20,.8);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:4px 10px;font:600 12px inherit;text-decoration:none;cursor:pointer}
+#done{position:fixed;inset:auto 0 24px 0;z-index:6;display:none;justify-content:center}
+#done div{background:rgba(13,11,20,.92);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center}
+#done button{background:#ffb547;color:#1a0f12;border:0;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer}
+</style></head>
+<body><iframe id="g" allow="autoplay"></iframe>
+<div id="bar"><a href="./">All games</a><button onclick="location.reload()">Restart</button></div>
+<div id="done"><div><span id="msg"></span><button onclick="location.reload()">Play again</button></div></div>
+<script>
+// Staging preview: plays the app's role for a hosted WebGL game page (same messages the Throne app sends),
+// so a staging build can be tried in a browser before it goes to R2. Nothing is reported to any server.
+// Query: g=<key> (required), seed=<comma parts> (default: a medium staging seed), timer=<seconds> (override).
+const Q = new URLSearchParams(location.search);
+const key = Q.get('g');
+const iframe = document.getElementById('g');
+let nextId = 1; const pending = new Map(); let ready = false, timer = null, endSent = false, finalScore = null;
+function send(env) { const e = Object.assign({ v: 1, sdk: '0.25.0' }, env); for (const k of Object.keys(e)) if (e[k] == null) delete e[k];
+  iframe.contentWindow.postMessage({ source: 'pp-launcher', type: 'deliver', payload: JSON.stringify(e) }, '*'); }
+function request(method, payload) { const id = String(nextId++); pending.set(id, method); send({ kind: 'request', method, id, payload: payload ? JSON.stringify(payload) : null }); }
+function respond(m, obj) { send({ kind: 'response', id: m.id, payload: obj ? JSON.stringify(obj) : null }); }
+function endQuery() { if (endSent) return; endSent = true; request('lifecycle.end-query', null); }
+function showDone() { document.getElementById('msg').textContent = finalScore != null ? 'Run over · score ' + finalScore : 'Run over';
+  document.getElementById('done').style.display = 'flex'; }
+function scoreOf(p) { try { const o = JSON.parse(p || '{}'); return o.score ?? o.value ?? o.finalScore ?? null; } catch (e) { return null; } }
+fetch('games.json', { cache: 'no-store' }).then(r => r.json()).then(all => {
+  const G = all.games.find(x => x.key === key); if (!G) { document.body.innerHTML = '<p style="padding:20px">Unknown game.</p>'; return; }
+  document.title = G.title + ' · staging preview';
+  const seed = Q.get('seed') || G.seed; const settings = JSON.stringify(G.settings);
+  const hostTimer = +(Q.get('timer') || G.settings.timerValue || 0);
+  window.addEventListener('message', ev => {
+    const d = ev.data; if (!d || d.source !== 'pp-shim' || d.type !== 'envelope') return;
+    let m; try { m = JSON.parse(d.payload); } catch (e) { return; }
+    if (m.kind === 'notification') {
+      if (m.method === 'game.ready' && !ready) { ready = true;
+        request('lifecycle.load', { tournament: { entryFee: 0, prizePool: 0, opponentCount: 1, tournamentId: 'studio-preview' },
+          launchConfig: seed ? JSON.stringify({ Seed: seed.split(','), Version: 1 }) : '',
+          platform: { locale: 'en', sfx: true, music: true, haptics: true, env: 'dev' }, gameConfig: { settings } }); }
+      else if (m.method === 'game.match-started') { if (hostTimer > 0) timer = setTimeout(endQuery, hostTimer * 1000); }
+      else if (m.method === 'score.final') { finalScore = scoreOf(m.payload); clearTimeout(timer); setTimeout(endQuery, 300); }
+      else if (m.method === 'game.ended') { clearTimeout(timer); setTimeout(showDone, 1500); }
+      return; }
+    if (m.kind === 'response') { const method = pending.get(m.id); pending.delete(m.id);
+      if (method === 'lifecycle.load' && !m.error_code) request('lifecycle.start', null); return; }
+    if (m.kind === 'request') {
+      if (m.method === 'score.final') { finalScore = scoreOf(m.payload); clearTimeout(timer); setTimeout(endQuery, 300); }
+      switch (m.method) {
+        case 'ui.requestExitConfirmation': respond(m, { confirmed: true }); break;
+        case 'localization.get': { let k = ''; try { k = JSON.parse(m.payload || '{}').key || ''; } catch (e) {} respond(m, { value: k }); break; }
+        case 'localization.bulk': { let ks = []; try { ks = JSON.parse(m.payload || '{}').keys || []; } catch (e) {} const v = {}; for (const k of ks) v[k] = k; respond(m, { values: v }); break; }
+        default: respond(m, null);
+      } }
+  });
+  iframe.src = key + '/index.html';
+});
+</script></body></html>
