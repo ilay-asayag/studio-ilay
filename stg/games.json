@@ -1,6 +1,63 @@
 {
  "games": [
   {
+   "key": "fruitblade",
+   "title": "Fruit Blade",
+   "poster": "fruit-blade.jpg",
+   "version": "v1",
+   "seed": "0,404656220,480697592,407130548,663613298",
+   "settings": {
+    "timerActive": true,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3,
+    "accruedScoreSubmittable": false,
+    "forfeitSubmitsZero": false,
+    "runTelemetry": true,
+    "timerValue": 90,
+    "pauseBudgetSeconds": 900
+   },
+   "date": "2026-12-14",
+   "notes": "Zur's build as on staging. No designed start or results screen yet (Zur's team owns it)."
+  },
+  {
+   "key": "ironpack",
+   "title": "Iron Pack",
+   "poster": "iron-pack.jpg",
+   "version": "v2",
+   "seed": "4832,12751,109561,30791,54781",
+   "settings": {
+    "timerActive": true,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3,
+    "accruedScoreSubmittable": false,
+    "forfeitSubmitsZero": false,
+    "runTelemetry": true,
+    "timerValue": 300,
+    "matchDurationSeconds": 300,
+    "pauseBudgetSeconds": 900
+   },
+   "date": "2026-12-14",
+   "notes": "Same build as on staging (v2, ASTC art)."
+  },
+  {
+   "key": "floppydunk",
+   "title": "Sky Swish",
+   "poster": "sky-swish.jpg",
+   "version": "v1",
+   "seed": "2728,10647",
+   "settings": {
+    "timerActive": true,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3,
+    "accruedScoreSubmittable": false,
+    "forfeitSubmitsZero": false,
+    "runTelemetry": true,
+    "pauseBudgetSeconds": 840
+   },
+   "date": "2026-12-14",
+   "notes": "The bar for start and end: styled intro and results card. Same build as on staging."
+  },
+  {
    "key": "pixelpicnic",
    "title": "Pixel Picnic",
    "poster": "pixel-picnic.jpg",
