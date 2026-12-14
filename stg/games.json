@@ -1,6 +1,26 @@
 {
  "games": [
   {
+   "key": "ironpack",
+   "title": "Iron Pack",
+   "poster": "iron-pack.jpg",
+   "version": "v3",
+   "seed": "4832,12751,109561,30791,54781",
+   "settings": {
+    "timerActive": true,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3,
+    "accruedScoreSubmittable": false,
+    "forfeitSubmitsZero": false,
+    "runTelemetry": true,
+    "timerValue": 180,
+    "matchDurationSeconds": 180,
+    "pauseBudgetSeconds": 900
+   },
+   "date": "2026-12-14",
+   "notes": "One round per run, 3:00 cap (rules 3), built from main."
+  },
+  {
    "key": "skydunes",
    "title": "Sky Dunes",
    "poster": "sky-dunes.jpg",
@@ -37,26 +57,6 @@
    },
    "date": "2026-12-14",
    "notes": "Zur's build as on staging. No designed start or results screen yet (Zur's team owns it)."
-  },
-  {
-   "key": "ironpack",
-   "title": "Iron Pack",
-   "poster": "iron-pack.jpg",
-   "version": "v2",
-   "seed": "4832,12751,109561,30791,54781",
-   "settings": {
-    "timerActive": true,
-    "startCountdownSeconds": 15,
-    "resumeCountdownSeconds": 3,
-    "accruedScoreSubmittable": false,
-    "forfeitSubmitsZero": false,
-    "runTelemetry": true,
-    "timerValue": 300,
-    "matchDurationSeconds": 300,
-    "pauseBudgetSeconds": 900
-   },
-   "date": "2026-12-14",
-   "notes": "Same build as on staging (v2, ASTC art)."
   },
   {
    "key": "floppydunk",
