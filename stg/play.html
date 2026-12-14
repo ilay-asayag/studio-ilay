@@ -8,13 +8,19 @@ iframe{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;border
 #bar{position:fixed;left:8px;top:8px;z-index:5;display:flex;gap:6px;opacity:.55}
 #bar:hover{opacity:1}
 #bar a,#bar button{background:rgba(13,11,20,.8);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:4px 10px;font:600 12px inherit;text-decoration:none;cursor:pointer}
-#done{position:fixed;inset:auto 0 24px 0;z-index:6;display:none;justify-content:center}
-#done div{background:rgba(13,11,20,.92);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center}
-#done button{background:#ffb547;color:#1a0f12;border:0;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer}
+#done{position:fixed;inset:0;z-index:6;display:none;align-items:center;justify-content:center;background:#0d0b14}
+#done .card{text-align:center;max-width:300px;padding:24px}
+#done .k{font:700 12px inherit;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+#done .s{font:800 44px inherit;margin:6px 0 12px}
+#done p{opacity:.7;line-height:1.45;margin:0 0 20px}
+#done button,#done a{background:#ffb547;color:#1a0f12;border:0;border-radius:10px;padding:10px 16px;font:800 14px inherit;cursor:pointer;text-decoration:none;display:inline-block;margin:4px}
+#done a{background:rgba(255,255,255,.12);color:#fff}
 </style></head>
 <body><iframe id="g" allow="autoplay"></iframe>
 <div id="bar"><a href="./">All games</a><button onclick="location.reload()">Restart</button></div>
-<div id="done"><div><span id="msg"></span><button onclick="location.reload()">Play again</button></div></div>
+<div id="done"><div class="card"><div class="k" id="dk">Run complete</div><div class="s" id="msg"></div>
+<p>The game sent its final score and closed, as it does in the app. In the app, Throne takes over here with its own results.</p>
+<button onclick="location.reload()">Play again</button><a href="./">All games</a></div></div>
 <script>
 // Staging preview: plays the app's role for a hosted WebGL game page (same messages the Throne app sends),
 // so a staging build can be tried in a browser before it goes to R2. Nothing is reported to any server.
@@ -28,7 +34,9 @@ function send(env) { const e = Object.assign({ v: 1, sdk: '0.25.0' }, env); for 
 function request(method, payload) { const id = String(nextId++); pending.set(id, method); send({ kind: 'request', method, id, payload: payload ? JSON.stringify(payload) : null }); }
 function respond(m, obj) { send({ kind: 'response', id: m.id, payload: obj ? JSON.stringify(obj) : null }); }
 function endQuery() { if (endSent) return; endSent = true; request('lifecycle.end-query', null); }
-function showDone() { document.getElementById('msg').textContent = finalScore != null ? 'Run over · score ' + finalScore : 'Run over';
+// game.ended is where the app closes the game page, so the preview closes it too.
+function showDone() { document.getElementById('msg').textContent = finalScore != null ? Number(finalScore).toLocaleString('en-US') : '—';
+  iframe.src = 'about:blank'; document.getElementById('bar').style.display = 'none';
   document.getElementById('done').style.display = 'flex'; }
 function scoreOf(p) { try { const o = JSON.parse(p || '{}'); return o.score ?? o.value ?? o.finalScore ?? null; } catch (e) { return null; } }
 fetch('games.json', { cache: 'no-store' }).then(r => r.json()).then(all => {
@@ -46,7 +54,7 @@ fetch('games.json', { cache: 'no-store' }).then(r => r.json()).then(all => {
           platform: { locale: 'en', sfx: true, music: true, haptics: true, env: 'dev' }, gameConfig: { settings } }); }
       else if (m.method === 'game.match-started') { if (hostTimer > 0) timer = setTimeout(endQuery, hostTimer * 1000); }
       else if (m.method === 'score.final') { finalScore = scoreOf(m.payload); clearTimeout(timer); setTimeout(endQuery, 300); }
-      else if (m.method === 'game.ended') { clearTimeout(timer); setTimeout(showDone, 1500); }
+      else if (m.method === 'game.ended') { clearTimeout(timer); if (finalScore == null) finalScore = scoreOf(m.payload); setTimeout(showDone, 400); }
       return; }
     if (m.kind === 'response') { const method = pending.get(m.id); pending.delete(m.id);
       if (method === 'lifecycle.load' && !m.error_code) request('lifecycle.start', null); return; }
