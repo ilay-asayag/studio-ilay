@@ -73,7 +73,7 @@
         <img class="logo" src="TemplateData/logo.png" alt="Iron Pack">
         <p><b>Drag</b> anywhere to aim, <b>release</b> to shoot. Tap the <b>wolf</b> (or press <kbd>Space</kbd>) to swap the loaded marble with the one on its back.</p>
         <p>Make <b>3 or more</b> of a colour touch to smash them. When a gap closes and the colours meet, the rear chain <b>rushes back</b> and can set off a <b>combo</b>. Don't let the chain reach the <b>hole</b>!</p>
-        <p>Smashes fill the meter: each time it's full you earn a booster (Avalanche, Blizzard, Howl, Storm Strike, Wild Rune). Tap it in the bar to use it. Clear <b>3 ridges</b> before the time runs out.</p>
+        <p>Smashes fill the meter: each time it's full you earn a booster (Avalanche, Blizzard, Howl, Storm Strike, Wild Rune). Tap it in the bar to use it. Smash the <b>whole pack</b> before it reaches the hole: one round, <b>3 minutes</b> at most.</p>
         <p class="small">The switches also hold the alternate <b>Pearl Tide</b> skin (or add <code>?skin=pearl</code>): same game, same scores, a reef look.</p>
         <div id="sideSwitches" class="sw"></div>
         <p class="small">A Play Perfect prototype. Unity WebGL build of the platform game package.</p>
@@ -85,8 +85,13 @@
 (function () {
     var params = new URLSearchParams(location.search);
     var tiers = ["Very easy", "Easy", "Medium", "Hard", "Very hard"];
-    // track sets from the rules-2 pool (indexes into IronPackTracks.All)
-    var trackSets = [["0,6,13", "Open loops → single → two chains"], ["10,11,12", "Tunnels (world 2)"], ["13,14,15", "Two chains (world 3)"], ["11,15,18", "Tunnel → two chains with tunnels"], ["16,17,18", "Hardest (world 3 tunnels)"]];
+    // one track per run (rules 3): every track of the pool (indexes into IronPackTracks.All), with its world
+    var trackNames = ["Lagoon Spiral", "Coral Clover", "Star Loop", "Wave Garden", "Horseshoe Bay", "Lantern Coil",
+        "Kelp Sway", "Sea Serpent", "Current Hook", "Eel Run", "Figure Eight (tunnel)", "Tunnel Spoke (tunnel)", "Curl Reef (tunnels)",
+        "Twin Arms (two chains)", "Mirror Snakes (two chains)", "Crossed Currents (two chains, tunnels)", "Abyss Spoke (tunnel)", "Trefoil Knot (tunnels)", "Twin Eights (two chains, tunnels)"];
+    var worldNames = ["Frozen Ridge", "Pine Hollow", "Storm Summit"];
+    var trackSets = trackNames.map(function (n, i) { return [String(i), worldNames[i < 6 ? 0 : i < 13 ? 1 : 2] + ": " + n]; });
+    var caps = [["", "3:00 (shipped)"], ["60", "1:00 (test)"], ["30", "0:30 (test)"]];
     function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
     function build(host, feel) {
         host.innerHTML = "";
@@ -107,7 +112,11 @@
         var tracks = el("select", { id: "sw-tracks" }); tracks.appendChild(el("option", { value: "" }, "From the seed (shipped)"));
         trackSets.forEach(function (s) { tracks.appendChild(el("option", { value: s[0] }, s[1])); });
         tracks.value = params.get("tracks") || "";
-        l = el("label", {}, "Tracks "); l.appendChild(tracks); host.appendChild(l);
+        l = el("label", {}, "Track "); l.appendChild(tracks); host.appendChild(l);
+        var cap = el("select", { id: "sw-cap" });
+        caps.forEach(function (o) { cap.appendChild(el("option", { value: o[0] }, o[1])); });
+        cap.value = params.get("cap") || "";
+        l = el("label", {}, "Run cap "); l.appendChild(cap); host.appendChild(l);
         var auto = el("select", { id: "sw-auto" });
         [["", "I play"], ["850", "Auto-play: good"], ["600", "Auto-play: average"], ["300", "Auto-play: weak"]].forEach(function (o) { auto.appendChild(el("option", { value: o[0] }, o[1])); });
         auto.value = params.get("autoplay") === "1" ? (params.get("skill") || "850") : "";
@@ -140,6 +149,7 @@
             if (marbles.value) q.set("marbles", marbles.value);
             if (tier.value) q.set("tier", tier.value);
             if (tracks.value) q.set("tracks", tracks.value);
+            if (cap.value) q.set("cap", cap.value);
             if (auto.value) { q.set("autoplay", "1"); q.set("skill", auto.value); }
             if (seed.value) q.set("seed", seed.value);
             if (speed.value) q.set("speed", speed.value);
@@ -154,7 +164,7 @@
         copy.onclick = function () { try { navigator.clipboard.writeText(location.origin + url()); copy.textContent = "Copied!"; } catch (e) { } };
         buttons.appendChild(apply); buttons.appendChild(reset); buttons.appendChild(copy);
         host.appendChild(buttons);
-        host.appendChild(el("p", { "class": "small" }, "Switches only change this page. A run with a forced difficulty, tracks or seed is a test run: it never reaches the leaderboard, and neither does auto-play."));
+        host.appendChild(el("p", { "class": "small" }, "Switches only change this page. A run with a forced difficulty, track, run cap or seed is a test run: it never reaches the leaderboard, and neither does auto-play."));
     }
     fetch("TemplateData/feel.json").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }).then(function (feel) {
         build(document.getElementById("sideSwitches"), feel);
@@ -199,7 +209,7 @@
         showError(message);
     });
 </script>
-<!-- Game Studio Hub leaderboard (served next to the game on studio-ilay). Build 2c86dbd -->
+<!-- Game Studio Hub leaderboard (served next to the game on studio-ilay). Build 686ce3f -->
 <script src="../lb.js" data-game="iron-pack"></script>
 </body>
 </html>
