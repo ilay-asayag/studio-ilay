@@ -1,6 +1,25 @@
 {
  "games": [
   {
+   "key": "pixelpicnic",
+   "title": "Pixel Picnic",
+   "poster": "pixel-picnic.jpg",
+   "version": "v2",
+   "seed": "1,4,1,1,1",
+   "settings": {
+    "timerActive": true,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3,
+    "accruedScoreSubmittable": false,
+    "forfeitSubmitsZero": false,
+    "runTelemetry": true,
+    "timerValue": 450,
+    "pauseBudgetSeconds": 690
+   },
+   "date": "2026-12-14",
+   "notes": "Start screen on the real level (logo, countdown on the plate, 3-2-1, LET'S EAT!), no Unity splash; shorter end banner, BEST and NEW BEST on the results card."
+  },
+  {
    "key": "thronerock",
    "title": "Throne Rock",
    "poster": "throne-rock.jpg",
