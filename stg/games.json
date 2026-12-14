@@ -1,6 +1,25 @@
 {
  "games": [
   {
+   "key": "skydunes",
+   "title": "Sky Dunes",
+   "poster": "sky-dunes.jpg",
+   "version": "v3",
+   "seed": "2715,10634,107444",
+   "settings": {
+    "timerActive": true,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3,
+    "accruedScoreSubmittable": false,
+    "forfeitSubmitsZero": false,
+    "runTelemetry": true,
+    "timerValue": 480,
+    "pauseBudgetSeconds": 660
+   },
+   "date": "2026-12-14",
+   "notes": "Styled results card 2.2-2.5 s after NIGHTFALL (score count-up, NEW BEST, stats); ASTC art, 19.8 MB."
+  },
+  {
    "key": "fruitblade",
    "title": "Fruit Blade",
    "poster": "fruit-blade.jpg",
