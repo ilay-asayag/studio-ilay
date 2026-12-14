@@ -1,11 +1,11 @@
 {
   "games": [
     {
-      "key": "pixelpicnic-v3",
-      "title": "Pixel Picnic (v3 candidate, 16 boards)",
+      "key": "pixelpicnic",
+      "title": "Pixel Picnic",
       "poster": "pixel-picnic.jpg",
       "version": "v3",
-      "seed": "2,14,1,1,2",
+      "seed": "4,4,1,1,1",
       "settings": {
         "timerActive": true,
         "startCountdownSeconds": 15,
@@ -17,7 +17,7 @@
         "pauseBudgetSeconds": 690
       },
       "date": "2026-12-14",
-      "notes": "Candidate from Dor's PR #6 (not merged): 6 new boards, rules 8. Opens on Watermelon; use ?seed= for other boards."
+      "notes": "16 boards (6 new from Dor's PR #6), rules 8. Opens on Triple Scoop; ?seed= picks a board."
     },
     {
       "key": "powderdash",
@@ -113,25 +113,6 @@
       },
       "date": "2026-12-14",
       "notes": "The bar for start and end: styled intro and results card. Same build as on staging."
-    },
-    {
-      "key": "pixelpicnic",
-      "title": "Pixel Picnic",
-      "poster": "pixel-picnic.jpg",
-      "version": "v2",
-      "seed": "1,4,1,1,1",
-      "settings": {
-        "timerActive": true,
-        "startCountdownSeconds": 15,
-        "resumeCountdownSeconds": 3,
-        "accruedScoreSubmittable": false,
-        "forfeitSubmitsZero": false,
-        "runTelemetry": true,
-        "timerValue": 450,
-        "pauseBudgetSeconds": 690
-      },
-      "date": "2026-12-14",
-      "notes": "Start screen on the real level (logo, countdown on the plate, 3-2-1, LET'S EAT!), no Unity splash; shorter end banner, BEST and NEW BEST on the results card."
     },
     {
       "key": "thronerock",
