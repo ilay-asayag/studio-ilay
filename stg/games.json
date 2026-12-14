@@ -1,6 +1,25 @@
 {
   "games": [
     {
+      "key": "pixelpicnic-v3",
+      "title": "Pixel Picnic (v3 candidate, 16 boards)",
+      "poster": "pixel-picnic.jpg",
+      "version": "v3",
+      "seed": "2,14,1,1,2",
+      "settings": {
+        "timerActive": true,
+        "startCountdownSeconds": 15,
+        "resumeCountdownSeconds": 3,
+        "accruedScoreSubmittable": false,
+        "forfeitSubmitsZero": false,
+        "runTelemetry": true,
+        "timerValue": 450,
+        "pauseBudgetSeconds": 690
+      },
+      "date": "2026-12-14",
+      "notes": "Candidate from Dor's PR #6 (not merged): 6 new boards, rules 8. Opens on Watermelon; use ?seed= for other boards."
+    },
+    {
       "key": "powderdash",
       "title": "Powder Dash",
       "poster": "powder-dash.jpg",
