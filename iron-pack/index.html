@@ -85,7 +85,7 @@
 (function () {
     var params = new URLSearchParams(location.search);
     var tiers = ["Very easy", "Easy", "Medium", "Hard", "Very hard"];
-    // track sets from the rules-2 pool (indexes into PearlTideTracks.All)
+    // track sets from the rules-2 pool (indexes into IronPackTracks.All)
     var trackSets = [["0,6,13", "Open loops → single → two chains"], ["10,11,12", "Tunnels (world 2)"], ["13,14,15", "Two chains (world 3)"], ["11,15,18", "Tunnel → two chains with tunnels"], ["16,17,18", "Hardest (world 3 tunnels)"]];
     function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
     function build(host, feel) {
@@ -199,7 +199,7 @@
         showError(message);
     });
 </script>
-<!-- Game Studio Hub leaderboard (served next to the game on studio-ilay). Build 3050fbf -->
-<script src="../lb.js" data-game="pearl-tide"></script>
+<!-- Game Studio Hub leaderboard (served next to the game on studio-ilay). Build 2c86dbd -->
+<script src="../lb.js" data-game="iron-pack"></script>
 </body>
 </html>
