@@ -1,6 +1,25 @@
 {
   "games": [
     {
+      "key": "powderdash-v3",
+      "title": "Powder Dash (v3 candidate)",
+      "poster": "powder-dash.jpg",
+      "version": "v3",
+      "seed": "3052,10971,107781",
+      "settings": {
+        "timerActive": true,
+        "startCountdownSeconds": 15,
+        "resumeCountdownSeconds": 3,
+        "accruedScoreSubmittable": false,
+        "forfeitSubmitsZero": false,
+        "runTelemetry": true,
+        "matchDurationSeconds": 0,
+        "pauseBudgetSeconds": 840
+      },
+      "date": "2026-12-14",
+      "notes": "Candidate: every seed starts at 15 m/s (rules 19, PR #15 not merged). Compare with Powder Dash v2 below."
+    },
+    {
       "key": "ironpack",
       "title": "Iron Pack",
       "poster": "iron-pack.jpg",
