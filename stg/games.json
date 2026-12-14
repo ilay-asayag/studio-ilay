@@ -1,6 +1,25 @@
 {
  "games": [
   {
+   "key": "nebularush",
+   "title": "Nebula Rush",
+   "poster": "nebula-rush.jpg",
+   "version": "v2",
+   "seed": "1013,8932,105742,26972,50962",
+   "settings": {
+    "timerActive": true,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3,
+    "accruedScoreSubmittable": false,
+    "forfeitSubmitsZero": false,
+    "runTelemetry": true,
+    "timerValue": 300,
+    "pauseBudgetSeconds": 840
+   },
+   "date": "2026-12-14",
+   "notes": "Start screen on the real stage 1 scene and ship (countdown ring, 3-2-1-GO); SHOT DOWN banner and a cockpit results card with BEST."
+  },
+  {
    "key": "knifestorm",
    "title": "Knife Storm",
    "poster": "spin-strike.jpg",
