@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Pop n Drop (test page)</title>
+<style>html,body{margin:0;height:100%;background:#05010d;overflow:hidden;touch-action:none}
+#unity-canvas{display:block;margin:0 auto;height:100vh;height:100dvh;width:min(100vw,calc(100dvh * 0.4625));background:#0a0420;outline:none}</style>
+</head><body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<script src="Build/StandaloneWeb.loader.js"></script>
+<script>
+createUnityInstance(document.querySelector('#unity-canvas'), {
+  dataUrl: 'Build/StandaloneWeb.data.unityweb', frameworkUrl: 'Build/StandaloneWeb.framework.js.unityweb', codeUrl: 'Build/StandaloneWeb.wasm.unityweb',
+  streamingAssetsUrl: 'StreamingAssets', companyName: 'PlayPerfect', productName: 'Pop n Drop (test page)', productVersion: '1.0'
+}).catch(function (m) { console.error(m); });
+</script></body></html>
