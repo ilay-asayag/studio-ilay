@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061325">
+<link rel="icon" href="data:,">
+<title>Powder Dash · Northstar</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#061325;color:#fcfeff;font:600 15px -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,#020c20a6,#08152950 32%,#020c20f0 90%),url(valley.jpg) center 32%/cover}
+main{width:min(93vw,93svh,776px);margin:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2.5svh,25px);padding-block:max(2svh,env(safe-area-inset-top)) 2svh}
+header,footer,section,.caption,.meta{display:flex;align-items:center;justify-content:space-between}
+header,footer,.meta{letter-spacing:.11em;font:700 clamp(10px,1.4svh,13px) ui-monospace,monospace;text-transform:uppercase}
+header svg{fill:#73ffeb;width:44px;vertical-align:middle;margin-inline-end:9px}
+nav{display:flex;gap:20px}
+a{color:inherit;text-decoration:none}
+nav a{color:#d4eeff}
+nav a:hover,footer a:hover{text-decoration:underline}
+h1,h2,p{margin:0}
+h1{font:1000 italic clamp(34px,min(10.6vw,9.5svh),84px)/.94 system-ui,sans-serif;letter-spacing:-.056em;filter:drop-shadow(0 6px #0b2554)}
+h1 span{color:#73ffeb}
+.hero{text-align:center;padding-block:1.8svh 1.2svh}
+.hero p{font:700 clamp(14px,2.3svh,20px) system-ui,sans-serif;margin-block-start:2.1svh;text-shadow:0 2px 4px #00173e}
+section{gap:clamp(9px,2.4vw,22px)}
+.pick{flex:1;isolation:isolate;position:relative;overflow:hidden;border:1.4px solid #a1faff7d;border-radius:24px;background:#09192e;box-shadow:0 14px 30px #000a1d70;transition:transform .25s,border-color .25s}
+.pick:focus-visible{outline:4px solid #8bfcff;outline-offset:3px}
+.pick img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;transition:transform .45s}
+.pick:hover{transform:translateY(-5px);border-color:#a9fdff}
+.pick:hover img{transform:scale(1.026)}
+.caption{padding:4.3% 6% 5%;background:linear-gradient(90deg,#0a2745,#0a1a34);border-block-start:1px solid #94c8ff40}
+h2{letter-spacing:-.04em;font-weight:900;font-size:clamp(20px,4svh,36px);font-style:italic;text-transform:uppercase}
+.go{width:15%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;color:#061b31;background:#73ffeb}
+.go svg{width:63%;fill:none;stroke:currentColor;stroke-width:2.3}
+.onyx .go{background:#256aff;color:white}
+.onyx .caption{background:linear-gradient(90deg,#113377,#061530)}
+footer{color:#a8bedb;letter-spacing:.06em}
+footer a{color:white}
+@media(max-width:620px) and (orientation:portrait){
+ main{width:91vw;gap:2.25svh}
+ .hero{padding:0}
+ section{flex-direction:column;align-items:stretch;gap:1.5svh}
+ .pick{min-height:clamp(168px,28svh,325px);border-radius:21px}
+ .pick img{position:absolute;width:67%;height:100%;inset:0 0 0 auto;object-fit:cover;object-position:50% 20%}
+ .caption,.onyx .caption{position:absolute;inset:0;align-items:flex-start;justify-content:center;flex-direction:column;gap:1.7svh;padding:6%;border:0;background:linear-gradient(90deg,#07172e 10%,#0c2744 31%,transparent 57%)}
+ h2{font-size:clamp(22px,7.5vw,40px)}
+ .go{width:12%}
+ header svg{width:34px}
+ nav{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){.pick,.pick img{transition:none}.pick:hover,.pick:hover img{transform:none}}
+.pick,.go{border-radius:0;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.go{clip-path:polygon(0 0,80% 0,100% 20%,100% 100%,20% 100%,0 80%)}
+.pick{border:0;box-shadow:inset 0 0 0 1px #a1faff5c}
+.pick:focus-visible{outline-offset:-5px}
+h1{letter-spacing:-.06em}
+.hero p{text-transform:uppercase;font-size:clamp(11px,1.8svh,16px);letter-spacing:.17em;color:#e6f6ff}
+h2::before{display:block;content:"01    /    ALPINE";font:700 clamp(10px,1.43svh,14px) system-ui;letter-spacing:.11em;color:#73ffeb;margin-block-end:.5em}
+.onyx h2::before{content:"02    /    FREESTYLE";color:#8ebeff}
+header,footer{font-family:system-ui;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<main>
+<header><div><svg viewBox="0 0 64 36" aria-hidden="true"><path d="M0 34 26 2l8 10-5 6-3-4-15 20zm19 0L45 2l19 32H52L44 18 31 34z"/></svg>Northstar</div><nav><a href="../switchback/">Switchback</a><a href="../../">Original</a></nav></header>
+<div class="hero"><h1>POWDER <span>DASH</span></h1><p>Choose your rider</p></div>
+<section aria-label="Riders">
+<a class="pick" href="ride.html?rider=frost&amp;v=202612151827" aria-label="Ride as Frost"><img src="Frost.jpg" alt="Frost in a white jacket with her star snowboard"><div class="caption"><h2>Frost</h2><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div></a>
+<a class="pick onyx" href="ride.html?rider=onyx&amp;v=202612151827" aria-label="Ride as Onyx"><img src="Onyx.jpg" alt="Onyx in black with a cobalt stripe and lightning snowboard"><div class="caption"><h2>Onyx</h2><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></div></a>
+</section>
+<footer><a href="../../../">← Studio Ilay</a><span>Unranked preview</span></footer>
+</main>
+</body>
+</html>
