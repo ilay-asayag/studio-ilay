@@ -44,11 +44,11 @@
 // (the data file split into pieces). These virtual URLs are put back together and unzipped in the browser
 // (DecompressionStream) before Unity reads them.
 (function () {
-  var V = "202612151642";
+  var V = "202612151647";
   var files = {
-    "Build/WebNative-202612151642.data": { parts: ["Build/WebNative.data.gz.part-a"],
+    "Build/WebNative-202612151647.data": { parts: ["Build/WebNative.data.gz.part-a?v=202612151647"],
       type: "application/octet-stream", size: 24742309 },
-    "Build/WebNative-202612151642.wasm": { parts: ["Build/WebNative.wasm.gz"], type: "application/wasm", size: 26605849 }
+    "Build/WebNative-202612151647.wasm": { parts: ["Build/WebNative.wasm.gz?v=202612151647"], type: "application/wasm", size: 26605875 }
   };
   var realFetch = window.fetch.bind(window);
   function joined(parts) {
@@ -83,20 +83,20 @@
   window.__pdVersion = V;
 })();
 </script>
-<script src="Build/WebNative.loader.js"></script>
+<script src="Build/WebNative.loader.js?v=202612151647"></script>
 <script>
   var canvas = document.getElementById("unity-canvas"), statusBox = document.getElementById("status");
   if (!("DecompressionStream" in window)) {
     document.getElementById("msg").textContent = "This browser is too old to run the game. Update it and try again.";
   } else {
     createUnityInstance(canvas, {
-      dataUrl: "Build/WebNative-202612151642.data",
-      frameworkUrl: "Build/WebNative.framework.js",
-      codeUrl: "Build/WebNative-202612151642.wasm",
+      dataUrl: "Build/WebNative-202612151647.data",
+      frameworkUrl: "Build/WebNative.framework.js?v=202612151647",
+      codeUrl: "Build/WebNative-202612151647.wasm",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "PlayPerfect",
       productName: "Powder Dash",
-      productVersion: "202612151642",
+      productVersion: "202612151647",
       cacheControl: function (url) { return url.indexOf(".data") >= 0 ? "immutable" : "no-store"; },
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
     }, function (p) {
