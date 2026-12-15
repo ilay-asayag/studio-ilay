@@ -3,40 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>Powder Dash · Game Studio Hub</title>
-<meta name="theme-color" content="#0e1d29">
+<link rel="icon" href="data:,"><title>Powder Dash · Game Studio Hub</title>
+<meta name="theme-color" content="#061122">
 <style>
-  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #0e1d29; color: #fff;
-    font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #061122; color: #fff;
+    font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
   body { display: flex; justify-content: center; align-items: center; }
   #game { width: min(100vw, 56.25dvh); height: 100dvh; position: relative; }
   canvas { display: block; width: 100%; height: 100%; touch-action: none; }
-  #status { position: absolute; inset: 34% 8% auto; text-align: center; padding: 22px 20px; background: #142c3e;
+  #status { position: absolute; inset: 34% 8% auto; text-align: center; padding: 22px 20px; background: #091931;
     border-radius: 18px; pointer-events: none; }
-  #status b { display: block; font-size: 22px; margin-bottom: 12px; }
+  #status b { display: block; font-size: 22px; margin-block-end: 12px; }
   .bar { height: 8px; border-radius: 99px; background: #0b1822; overflow: hidden; }
   .bar i { display: block; height: 100%; width: 0; background: #8fd6ea; transition: width .2s; }
   small { display: block; margin-top: 12px; color: #b4cbdc; }
   .back { position: fixed; top: 10px; left: 10px; z-index: 2; color: #b4cbdc; text-decoration: none; font-size: 13px;
     background: rgba(14, 29, 41, .7); padding: 6px 10px; border-radius: 99px; }
+
+  .rider { left: auto; right: 10px; }
+  canvas:focus { outline: 1px solid #73e0fa50; outline-offset: -1px; }
+  body { background: linear-gradient(#06112294,#061122ef), url(valley.jpg) center / cover; }
+  #status { inset: 0; border-radius: 0; padding: 0; background: #061122;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  video { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  #status b { font-size: clamp(24px,3.7vh,40px); margin: 4vh 0 2vh; font-weight: 950; font-style: italic; letter-spacing: -.04em; }
+  #status em { color: #73ffeb; }
+  .bar { width: 62%; height: 5px; background: #243e57; }
+  .bar i { background: linear-gradient(90deg,#2c62ff,#73ffeb); }
+  small { color: #b7d7f7; font-size: 13px; margin: 16px; }
+  @media (prefers-reduced-motion: reduce) { video { display:none } }
 </style>
 </head>
 <body>
 <a class="back" href="../">&larr; Game Studio Hub</a>
+<a class="back rider" id="rider" href="?rider=onyx">Ride as Onyx</a>
 <div id="game">
   <canvas id="unity-canvas" tabindex="0"></canvas>
-  <div id="status"><b>Powder Dash</b><div class="bar"><i id="fill"></i></div><small id="msg">Loading about 15 MB.</small></div>
+  <div id="status"><video src="intro.mp4" poster="Blue-Hour.jpg" autoplay playsinline muted aria-hidden="true"></video><b>POWDER <em>DASH</em></b><div class="bar"><i id="fill"></i></div><small id="msg">Loading the slope…</small></div>
 </div>
 <script>
 // GitHub Pages limits files to 100 MB and cannot send Content-Encoding headers, so the build is stored gzipped
 // (the data file split into pieces). These virtual URLs are put back together and unzipped in the browser
 // (DecompressionStream) before Unity reads them.
 (function () {
-  var V = "202612141704";
+  var V = "202612151930";
   var files = {
-    "Build/WebNative-202612141704.data": { parts: ["Build/WebNative.data.gz.part-a"],
-      type: "application/octet-stream", size: 18208017 },
-    "Build/WebNative-202612141704.wasm": { parts: ["Build/WebNative.wasm.gz"], type: "application/wasm", size: 26590840 }
+    "Build/WebNative-202612151930.data": { parts: ["Build/WebNative.data.gz.part-a?v=202612151930"],
+      type: "application/octet-stream", size: 21963431 },
+    "Build/WebNative-202612151930.wasm": { parts: ["Build/WebNative.wasm.gz?v=202612151930"], type: "application/wasm", size: 26647871 }
   };
   var realFetch = window.fetch.bind(window);
   function joined(parts) {
@@ -71,20 +85,27 @@
   window.__pdVersion = V;
 })();
 </script>
-<script src="Build/WebNative.loader.js"></script>
+<script>
+  // Frost rides by default; Onyx is the second choice.
+  if (location.search.indexOf("rider=onyx") >= 0) {
+    var other = document.getElementById("rider"); other.href = "./"; other.textContent = "Ride as Frost";
+  }
+</script>
+<script src="../lb.js" data-game="powder-dash"></script>
+<script src="Build/WebNative.loader.js?v=202612151930"></script>
 <script>
   var canvas = document.getElementById("unity-canvas"), statusBox = document.getElementById("status");
   if (!("DecompressionStream" in window)) {
     document.getElementById("msg").textContent = "This browser is too old to run the game. Update it and try again.";
   } else {
     createUnityInstance(canvas, {
-      dataUrl: "Build/WebNative-202612141704.data",
-      frameworkUrl: "Build/WebNative.framework.js",
-      codeUrl: "Build/WebNative-202612141704.wasm",
+      dataUrl: "Build/WebNative-202612151930.data",
+      frameworkUrl: "Build/WebNative.framework.js?v=202612151930",
+      codeUrl: "Build/WebNative-202612151930.wasm",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "PlayPerfect",
       productName: "Powder Dash",
-      productVersion: "202612141704",
+      productVersion: "202612151930",
       cacheControl: function (url) { return url.indexOf(".data") >= 0 ? "immutable" : "no-store"; },
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
     }, function (p) {
@@ -92,7 +113,7 @@
     }).then(function (instance) {
       window.unityInstance = instance;
       statusBox.remove();
-      var back = document.querySelector(".back"); if (back) back.remove();
+      document.querySelectorAll(".back").forEach(function (a) { a.remove(); });
       canvas.focus();
     }).catch(function (e) {
       document.getElementById("msg").textContent = "Could not start the game: " + e;
@@ -100,6 +121,6 @@
     });
   }
 </script>
-<script src="../lb.js" data-game="powder-dash"></script>
+
 </body>
 </html>
