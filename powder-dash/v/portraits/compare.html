@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061326">
+<link rel="icon" href="data:,">
+<title>Powder Dash · Compare riders</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#061326;color:#fbfdff;font:600 16px system-ui,sans-serif;--ink:#71ffed;--wash:#043842}
+body[data-rider="ember"]{--ink:#ff9bab;--wash:#50172c}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(115deg,#00142cce,#061229ae 45%,#05132cea),url(valley.jpg) center/cover}
+main{width:min(94vw,960px);min-height:100svh;margin:auto;display:grid;grid-template-columns:1.3fr 1fr;gap:min(5vw,64px);align-items:center;justify-content:center;padding-block:24px}
+a{text-decoration:none;color:inherit}
+aside{display:flex;flex-direction:column;gap:26px}
+.home,small,figure span{font:800 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em}
+.home{color:#d3f4ff;align-self:flex-start}
+.home:hover{text-decoration:underline}
+h1{font:1000 italic clamp(44px,7vw,88px)/.95 system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.06em;margin:7px 0 0}
+small{color:var(--ink)}
+p{font-size:14px;color:#d3e4f7;font-weight:500;line-height:1.45;margin:14px 0 0}
+figure{--pos:40%;position:relative;margin:0;aspect-ratio:3/4;width:min(100%,66svh);justify-self:center;overflow:hidden;background:#132f4c;box-shadow:0 10px 52px #00102480}
+figure img,figure input{width:100%;height:100%;inset:0;position:absolute}
+#after{clip-path:inset(0 0 0 var(--pos))}
+figure span{position:absolute;inset-block-start:12px;background:#071932de;padding:7px 11px;border-radius:5px;font-size:11px}
+.pre{left:12px}.post{right:12px;color:var(--ink)}
+.line{position:absolute;inset-block:0;left:var(--pos);width:2px;background:white;box-shadow:0 0 5px #1235}
+.line::after{display:grid;place-content:center;content:'‹  ›';font-size:21px;font-weight:900;white-space:pre;background:#03172ef2;color:var(--ink);width:42px;height:42px;position:absolute;top:57%;transform:translate(-50%,-50%);border-radius:50%;border:2px solid white}
+figure input{opacity:0;margin:0;cursor:ew-resize;touch-action:pan-y}
+figure:focus-within{outline:3px solid var(--ink);outline-offset:4px}
+.switches{display:grid;gap:10px}
+.group{display:flex;gap:4px;background:#051225b8;border:1px solid #94accf45;padding:4px;border-radius:10px}
+button,.play{display:flex;align-items:center;justify-content:center;flex:1;height:44px;font:800 14px system-ui,sans-serif;color:white;background:none;cursor:pointer;border:0;border-radius:6px}
+button[aria-pressed=true]{background:var(--wash);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:2px}
+.play{background:var(--ink);color:#021428;flex:none;min-height:50px;letter-spacing:.035em;text-transform:uppercase;clip-path:polygon(0 0,96% 0,100% 25%,100% 100%,4% 100%,0 75%);border-radius:0}
+@media(max-width:670px) and (orientation:portrait){
+ main{display:flex;flex-direction:column;width:93vw;gap:1.6svh;padding-block:max(1.7svh,env(safe-area-inset-top))}
+ aside{display:contents}
+ figure{width:min(92vw,44.5svh);order:2}
+ .switches{width:min(92vw,450px);order:1;display:flex;gap:7px}
+ .group{flex:1;padding:3px}
+ button{height:36px;font-size:clamp(11px,3.15vw,14px);padding:0 4px}
+ .intro{order:0;text-align:center}.intro small,.intro h1{display:none}
+ .intro p{font-size:13px;margin:0}.play{order:3;width:min(92vw,450px);min-height:44px}
+ .home{align-self:center;order:-1}
+}
+@media(orientation:landscape) and (max-height:540px){aside{gap:9px}main{padding-block:10px}h1{font-size:38px}p{margin-top:5px;font-size:12px}button{height:29px}.play{min-height:36px;height:36px}}
+</style>
+</head>
+<body data-rider="ember">
+<main>
+<figure>
+<img id="before" alt="Previous in-game model">
+<img id="after" alt="New in-game model">
+<span class="pre">Before</span><span class="post">After</span>
+<div class="line"></div>
+<input type="range" min="0" max="100" value="40" aria-label="Share of the previous model">
+</figure>
+<aside>
+<a class="home" href="./">← Powder Dash</a>
+<div class="intro"><small>Rider comparison</small><h1>Ember</h1><p>Drag the line to compare the two in-game models.</p></div>
+<div class="switches">
+<div class="group" role="group" aria-label="Rider"><button data-r="frost">Frost</button><button data-r="ember">Ember</button></div>
+<div class="group" role="group" aria-label="Camera"><button data-v="portrait">Front</button><button data-v="rear">Back</button></div>
+</div>
+<a class="play" href="ride.html?rider=ember&amp;v=202612152027">Ride as Ember →</a>
+</aside>
+</main>
+<script>
+let rider=location.hash==='#frost'?'frost':'ember', view='portrait';
+const choose=s=>document.querySelector(s);
+const slider=choose('input');
+function slide(){
+ choose('figure').style.setProperty('--pos',slider.value+'%');
+ slider.setAttribute('aria-valuetext',slider.value+'% previous, '+(100-slider.value)+'% new');
+}
+function update(){
+ const name=rider==='ember'?'Ember':'Frost';
+ document.body.dataset.rider=rider;
+ choose('h1').textContent=name;
+ choose('.play').textContent='Ride as '+name+' →';
+ choose('.play').href='ride.html?rider='+rider+'&v=202612152027';
+ for(const k of ['before','after']){
+  const img=choose('#'+k);
+  img.src='Compare/'+k+'-'+rider+'-'+view+'.png';
+  img.alt=name+' '+(view==='rear'?'from behind':'from the front')+' '+(k==='before'?'before':'after')+' the update';
+ }
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.r===rider||b.dataset.v===view)));
+ slide();
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{rider=b.dataset.r||rider;view=b.dataset.v||view;update()});
+slider.oninput=slide;update();
+</script>
+</body>
+</html>
