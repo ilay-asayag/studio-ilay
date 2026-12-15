@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#091625">
+<link rel="icon" href="data:,"><title>Powder Dash · Alpine</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 45%,#214569,transparent 68%),#07121e;color:#f4fbff;font:600 14px system-ui,sans-serif}
+main{display:flex;flex-direction:column;justify-content:center;margin:auto;width:min(95vw,74dvh,650px);min-height:100dvh;padding:4dvh 2vw}
+header,footer,.name{display:flex;align-items:center;justify-content:space-between}
+header,footer{font:700 clamp(10px,1.4dvh,13px) ui-monospace,monospace;letter-spacing:.12em;color:#a7bece}
+header{border-block-end:1px solid #385064;padding-block-end:1.6dvh}
+svg{width:42px;fill:#6ae8ff;vertical-align:middle;margin-inline-end:10px}
+h1{font:italic 1000 min(10.6vw,7.65dvh,68px)/.96 system-ui;letter-spacing:-.067em;margin:4.4dvh 0 1.4dvh;white-space:nowrap}
+h1 span{color:#70ebff}
+p{font-size:clamp(14px,2.1dvh,21px);margin:0 0 3.5dvh;color:#cadfea}
+section{display:grid;grid-template-columns:1fr 1fr;gap:3%}
+a{color:inherit;text-decoration:none}
+section a{--accent:#61e7ff;position:relative;background:#102239;border:1px solid #547490;border-radius:12px;overflow:hidden;transition:transform .2s,border-color .2s}
+section a+a{--accent:#ff8244}
+section a:is(:hover,:focus-visible){transform:translateY(-5px);border-color:var(--accent)}
+img{width:100%;display:block;aspect-ratio:.72;object-fit:cover}
+.name{padding:8% 7%;font:italic 950 min(6vw,4.1dvh,33px)/1 system-ui;letter-spacing:-.05em;border-block-start:3px solid var(--accent)}
+.name b{color:var(--accent);font-style:normal}
+footer{margin-block-start:3.8dvh}
+footer a{color:white}
+</style>
+<main>
+<header><span><svg viewBox="0 0 60 31" aria-hidden="true"><path d="M0 30 24 1l7 9-5 6-2-3-14 17zm16 0L41 0l19 30H47l-7-13-11 13z"/></svg>ALPINE SERIES</span><span>FREESTYLE</span></header>
+<h1>POWDER <span>DASH</span></h1>
+<p>Choose your rider</p>
+<section>
+<a href="ride.html?rider=frost"><img alt="White shell and glacier blue deck" src="frost.jpg"><div class="name">FROST <b>↗</b></div></a>
+<a href="ride.html?rider=onyx"><img alt="Black shell and ember deck" src="onyx.jpg"><div class="name">ONYX <b>↗</b></div></a>
+</section>
+<footer><a href="../../">← ORIGINAL</a><span>PREVIEW · UNRANKED</span></footer>
+</main>
+</html>
