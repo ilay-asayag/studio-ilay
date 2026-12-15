@@ -4,7 +4,7 @@
    "key": "fruitblade",
    "title": "Fruit Blade",
    "poster": "fruit-blade.jpg",
-   "version": "v2",
+   "version": "v3",
    "seed": "0,404656220,480697592,407130548,663613298",
    "settings": {
     "timerActive": true,
@@ -18,7 +18,45 @@
     "pauseBudgetSeconds": 900
    },
    "date": "2026-12-15",
-   "notes": "Dor's version (Sunset Cove skin, rules 7) with the hosted-app fixes; host timer 100"
+   "notes": "Fixes the magenta countdown and START (font shader was missing). Dor's Sunset Cove, rules 7."
+  },
+  {
+   "key": "nebularush",
+   "title": "Nebula Rush",
+   "poster": "nebula-rush.jpg",
+   "version": "v3",
+   "seed": "1013,8932,105742,26972,50962",
+   "settings": {
+    "timerActive": true,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3,
+    "accruedScoreSubmittable": false,
+    "forfeitSubmitsZero": false,
+    "runTelemetry": true,
+    "timerValue": 600,
+    "pauseBudgetSeconds": 840
+   },
+   "date": "2026-12-15",
+   "notes": "Guy's PR #8 (rules 6): no clock, 9 waves per stage, endless Alien Invasion after boss 3. Host timer 600."
+  },
+  {
+   "key": "chickenRun",
+   "title": "Chicken Run",
+   "poster": "chicken-run.jpg",
+   "version": "v2",
+   "seed": "8786,7350,2296,6912,3006",
+   "settings": {
+    "timerActive": true,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3,
+    "accruedScoreSubmittable": true,
+    "forfeitSubmitsZero": false,
+    "runTelemetry": true,
+    "timerValue": 300,
+    "pauseBudgetSeconds": 300
+   },
+   "date": "2026-12-15",
+   "notes": "Guy's playtest cut (PRs #4+#5, rules v7): no cash-out, Mode B clock and Crazy Time, eggs, hawk. Exit pays the score."
   },
   {
    "key": "pixelpicnic",
@@ -133,25 +171,6 @@
    },
    "date": "2026-12-14",
    "notes": "Song intro over the real stage (countdown ring, 3-2-1 lights the lanes, notes start at GO); ENCORE / SONG COMPLETE banner and results card; no black bands."
-  },
-  {
-   "key": "nebularush",
-   "title": "Nebula Rush",
-   "poster": "nebula-rush.jpg",
-   "version": "v2",
-   "seed": "1013,8932,105742,26972,50962",
-   "settings": {
-    "timerActive": true,
-    "startCountdownSeconds": 15,
-    "resumeCountdownSeconds": 3,
-    "accruedScoreSubmittable": false,
-    "forfeitSubmitsZero": false,
-    "runTelemetry": true,
-    "timerValue": 300,
-    "pauseBudgetSeconds": 840
-   },
-   "date": "2026-12-14",
-   "notes": "Start screen on the real stage 1 scene and ship (countdown ring, 3-2-1-GO); SHOT DOWN banner and a cockpit results card with BEST."
   },
   {
    "key": "knifestorm",
