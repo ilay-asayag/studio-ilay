@@ -44,11 +44,11 @@
 // (the data file split into pieces). These virtual URLs are put back together and unzipped in the browser
 // (DecompressionStream) before Unity reads them.
 (function () {
-  var V = "202612162347";
+  var V = "202612170024";
   var files = {
-    "Build/WebNative-202612162347.data": { parts: ["Build/WebNative.data.gz.part-a?v=202612162347"],
-      type: "application/octet-stream", size: 22214850 },
-    "Build/WebNative-202612162347.wasm": { parts: ["Build/WebNative.wasm.gz?v=202612162347"], type: "application/wasm", size: 33360021 }
+    "Build/WebNative-202612170024.data": { parts: ["Build/WebNative.data.gz.part-a?v=202612170024"],
+      type: "application/octet-stream", size: 22217228 },
+    "Build/WebNative-202612170024.wasm": { parts: ["Build/WebNative.wasm.gz?v=202612170024"], type: "application/wasm", size: 33371686 }
   };
   var realFetch = window.fetch.bind(window);
   function joined(parts) {
@@ -83,20 +83,20 @@
   window.__pdVersion = V;
 })();
 </script>
-<script src="Build/WebNative.loader.js?v=202612162347"></script>
+<script src="Build/WebNative.loader.js?v=202612170024"></script>
 <script>
   var canvas = document.getElementById("unity-canvas"), statusBox = document.getElementById("status");
   if (!("DecompressionStream" in window)) {
     document.getElementById("msg").textContent = "This browser is too old to run the game. Update it and try again.";
   } else {
     createUnityInstance(canvas, {
-      dataUrl: "Build/WebNative-202612162347.data",
-      frameworkUrl: "Build/WebNative.framework.js?v=202612162347",
-      codeUrl: "Build/WebNative-202612162347.wasm",
+      dataUrl: "Build/WebNative-202612170024.data",
+      frameworkUrl: "Build/WebNative.framework.js?v=202612170024",
+      codeUrl: "Build/WebNative-202612170024.wasm",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "PlayPerfect",
       productName: "Powder Dash",
-      productVersion: "202612162347",
+      productVersion: "202612170024",
       cacheControl: function (url) { return url.indexOf(".data") >= 0 ? "immutable" : "no-store"; },
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
     }, function (p) {

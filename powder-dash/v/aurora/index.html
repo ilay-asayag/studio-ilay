@@ -54,23 +54,23 @@ nav a{padding:15px 14px}.brand{font-size:10px}
 <div class="brand"><span class="mark"></span> Powder Dash <i>Studio Ilay</i></div>
 <h1>Steel<br> <em>Rush</em></h1>
 <div class="stars" aria-hidden="true">ϟ <i>ϟ ϟ</i> <i>ϟ ϟ</i></div>
-<p>Ride the snow park rail between ice walls. Land <b>three tricks</b>, then swipe down and hold to build a <b>×5 grind</b>. In a full run, every five pickups alternate between Aurora Ride and Steel Rush.</p>
+<p>Hold down to switch between <b>six rail tricks</b>. In Steel Rush, land three jumps first and hold for up to <b>×5</b>. Every fifth charge restores a missing board.</p>
 <nav aria-label="Play">
-<a class="primary" href="ride.html?v=27a&practice=steel">Steel Rush</a>
-<a href="ride.html?v=27a&practice=aurora-night">Aurora Ride</a>
-<a href="ride.html?v=27a&run=full">Full run</a>
-<a href="ride.html?v=27a&practice=charge">Bolt jump</a>
-<a href="ride.html?v=27a&practice=rail">Rail press</a>
-<a href="ride.html?v=27a&practice=aurora">Day ride</a>
+<a class="primary" href="ride.html?v=28a&practice=steel">Steel Rush</a>
+<a href="ride.html?v=28a&practice=aurora-night">Aurora Ride</a>
+<a href="ride.html?v=28a&run=full">Full run</a>
+<a href="ride.html?v=28a&practice=charge">Bolt jump</a>
+<a href="ride.html?v=28a&practice=rail">Rail press</a>
+<a href="ride.html?v=28a&practice=aurora">Day ride</a>
 </nav>
-<small class="tip">Swipe up to jump, or use ↑ and ↓ on a keyboard.<br>Each bonus preview starts with four charges.</small>
+<small class="tip">Swipe up to jump, or use ↑ and ↓ on a keyboard.<br>Aurora Ride starts with a countdown before the first turn.</small>
 <div class="choice">Charge meter</div>
 <div role="group" aria-label="Charge meter">
 <button aria-pressed="true" data-mode="compact">Compact</button><button aria-pressed="false" data-mode="wide">Wide</button>
 </div>
-<div class="extra">Cross into <a href="ride.html?v=27a&practice=aurora-dusk">Dusk</a> · <a href="ride.html?v=27a&practice=aurora-dawn">Dawn</a> · <a href="ride.html?v=27a&practice=lift">Roof duck</a></div>
+<div class="extra">Cross into <a href="ride.html?v=28a&practice=aurora-dusk">Dusk</a> · <a href="ride.html?v=28a&practice=aurora-dawn">Dawn</a> · <a href="ride.html?v=28a&practice=lift">Roof duck</a></div>
 </section>
-<figure><img src="compact.jpg?v=27a" width="360" height="640" alt="Steel Rush with the compact charge meter"></figure>
+<figure><img src="compact.jpg?v=28a" width="360" height="640" alt="Steel Rush with the snowboard score display"></figure>
 </main>
 <script>
 const options=document.querySelectorAll('button');
@@ -78,7 +78,7 @@ for(const button of options)button.onclick=()=>{
  const mode=button.dataset.mode;
  for(const other of options)other.setAttribute('aria-pressed',String(button===other));
  for(const link of document.links){const url=new URL(link.href);url.searchParams.set('gauge',mode);link.href=url}
- const image=document.querySelector('figure img');image.src=mode+'.jpg?v=27a';image.alt=mode==='wide'?'Aurora Ride with the wide charge meter':'Steel Rush with the compact charge meter';
+ const image=document.querySelector('figure img');image.src=mode+'.jpg?v=28a';image.alt=mode==='wide'?'Aurora Ride with the wide charge meter':'Steel Rush with the snowboard score display';
 };
 </script>
 </body>
