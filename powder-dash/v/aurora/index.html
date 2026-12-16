@@ -54,20 +54,20 @@ nav a{padding:15px 14px}.brand{font-size:10px}
 <div class="brand"><span class="mark"></span> Powder Dash <i>Studio Ilay</i></div>
 <h1>Aurora<br> <em>Ride</em></h1>
 <div class="stars" aria-hidden="true">★★<i>★★</i><i>★</i></div>
-<p>Jump for <b>five stars</b>, then follow one winding trail. Miss a turn and the ride ends with a protected landing.</p>
+<p>Stars appear at <b>nightfall</b> in a full run. Catch five to unlock a sky trail with six turns and a gold bar at the finish.</p>
 <nav aria-label="Play">
-<a class="primary" href="ride.html?v=22c&practice=aurora">Try the ride</a>
-<a href="ride.html?v=22c&practice=aurora-night">Night ride <span>☾</span></a>
-<a href="ride.html?v=22c&run=full">Full run</a>
+<a class="primary" href="ride.html?v=23a&practice=aurora">Try the ride</a>
+<a href="ride.html?v=23a&practice=aurora-night">Night ride <span>☾</span></a>
+<a href="ride.html?v=23a&run=full">Full run</a>
 </nav>
 <small class="tip">Practice starts with four stars. Stay centered on the ramp.<br>Swipe or use the arrow keys when the trail bends.</small>
 <div class="choice">Star meter</div>
 <div role="group" aria-label="Star meter">
 <button aria-pressed="true" data-mode="compact">Compact</button><button aria-pressed="false" data-mode="wide">Wide</button>
 </div>
-<div class="extra">Cross into <a href="ride.html?v=22c&practice=aurora-dusk">Dusk</a> · <a href="ride.html?v=22c&practice=aurora-dawn">Dawn</a></div>
+<div class="extra">Cross into <a href="ride.html?v=23a&practice=aurora-dusk">Dusk</a> · <a href="ride.html?v=23a&practice=aurora-dawn">Dawn</a></div>
 </section>
-<figure><img src="compact.jpg?v=22c" width="360" height="640" alt="In-game view of the aurora ribbon and compact star meter"></figure>
+<figure><img src="compact.jpg?v=23a" width="360" height="640" alt="In-game view of the aurora ribbon and compact star meter"></figure>
 </main>
 <script>
 const options=document.querySelectorAll('button');
@@ -75,7 +75,7 @@ for(const button of options)button.onclick=()=>{
  const mode=button.dataset.mode;
  for(const other of options)other.setAttribute('aria-pressed',String(button===other));
  for(const link of document.links){const url=new URL(link.href);url.searchParams.set('gauge',mode);link.href=url}
- const image=document.querySelector('figure img');image.src=mode+'.jpg?v=22c';image.alt='In-game view of the aurora ribbon and '+mode+' star meter';
+ const image=document.querySelector('figure img');image.src=mode+'.jpg?v=23a';image.alt='In-game view of the aurora ribbon and '+mode+' star meter';
 };
 </script>
 </body>
