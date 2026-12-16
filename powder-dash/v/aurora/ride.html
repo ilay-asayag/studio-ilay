@@ -31,6 +31,12 @@
   .bar i { background: linear-gradient(90deg,#2c62ff,#73ffeb); }
   small { color: #b7d7f7; font-size: 13px; margin: 16px; }
   @media (prefers-reduced-motion: reduce) { video { display:none } }
+@font-face{font-family:Carve;src:url("Carve.ttf?v=28b") format("truetype");font-display:swap}
+#status{background:linear-gradient(160deg,#133e88,#071833 68%)}
+#status b,#status em,.back{font-family:Carve,sans-serif;font-weight:400;font-style:normal;letter-spacing:.02em}
+#status em{color:#84deff}
+.bar{background:#375888}.bar i{background:linear-gradient(90deg,#2788fd,#93eeff)}
+.back{color:#0c3876;background:linear-gradient(#fff,#c4e5ff);padding:8px 14px}
 </style>
 </head>
 <body>
@@ -44,11 +50,11 @@
 // (the data file split into pieces). These virtual URLs are put back together and unzipped in the browser
 // (DecompressionStream) before Unity reads them.
 (function () {
-  var V = "202612170024";
+  var V = "202612170038";
   var files = {
-    "Build/WebNative-202612170024.data": { parts: ["Build/WebNative.data.gz.part-a?v=202612170024"],
-      type: "application/octet-stream", size: 22217228 },
-    "Build/WebNative-202612170024.wasm": { parts: ["Build/WebNative.wasm.gz?v=202612170024"], type: "application/wasm", size: 33371686 }
+    "Build/WebNative-202612170038.data": { parts: ["Build/WebNative.data.gz.part-a?v=202612170038"],
+      type: "application/octet-stream", size: 22047858 },
+    "Build/WebNative-202612170038.wasm": { parts: ["Build/WebNative.wasm.gz?v=202612170038"], type: "application/wasm", size: 33371346 }
   };
   var realFetch = window.fetch.bind(window);
   function joined(parts) {
@@ -83,20 +89,20 @@
   window.__pdVersion = V;
 })();
 </script>
-<script src="Build/WebNative.loader.js?v=202612170024"></script>
+<script src="Build/WebNative.loader.js?v=202612170038"></script>
 <script>
   var canvas = document.getElementById("unity-canvas"), statusBox = document.getElementById("status");
   if (!("DecompressionStream" in window)) {
     document.getElementById("msg").textContent = "This browser is too old to run the game. Update it and try again.";
   } else {
     createUnityInstance(canvas, {
-      dataUrl: "Build/WebNative-202612170024.data",
-      frameworkUrl: "Build/WebNative.framework.js?v=202612170024",
-      codeUrl: "Build/WebNative-202612170024.wasm",
+      dataUrl: "Build/WebNative-202612170038.data",
+      frameworkUrl: "Build/WebNative.framework.js?v=202612170038",
+      codeUrl: "Build/WebNative-202612170038.wasm",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "PlayPerfect",
       productName: "Powder Dash",
-      productVersion: "202612170024",
+      productVersion: "202612170038",
       cacheControl: function (url) { return url.indexOf(".data") >= 0 ? "immutable" : "no-store"; },
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
     }, function (p) {
