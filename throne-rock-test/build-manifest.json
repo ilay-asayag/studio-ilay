@@ -1,0 +1,10 @@
+{
+  "version": "e89c37c773c4",
+  "source": "Unity WebGL",
+  "files": {
+    "loader.js": "ThroneRockPublicWeb.loader.js",
+    "framework.js": "ThroneRockPublicWeb.framework.js",
+    "wasm": "ThroneRockPublicWeb.wasm",
+    "data": "ThroneRockPublicWeb.data"
+  }
+}
