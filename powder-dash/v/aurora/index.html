@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070e21"><link rel="icon" href="data:,">
-<title>Aurora Ride · Powder Dash</title>
+<title>Steel Rush · Powder Dash</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--mint:#72ffdd;--ice:#92ddff;--navy:#070e21}
@@ -23,9 +23,9 @@ p{line-height:1.57;color:#ccdbed;max-width:415px;margin:0 0 22px;font-size:17px}
 p b{color:white}
 nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:430px}
 a{text-decoration:none;color:inherit}
-nav a{padding:17px 20px;display:flex;justify-content:space-between;align-items:center;background:#0c1e37cc;border:1px solid #8bceff54;clip-path:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,13px 100%,0 calc(100% - 13px));font-weight:800;transition:transform .18s}
+nav a{padding:17px 20px;display:flex;justify-content:space-between;align-items:center;background:#0c1e37cc;border:1px solid #8bceff54;border-radius:32px;font-size:15px;font-weight:800;transition:transform .18s}
 nav a:hover{background:#263762;transform:translateY(-2px)}
-nav a.primary{grid-column:span 2;background:var(--mint);color:#061a2a;font-weight:950;font-style:italic;text-transform:uppercase;font-size:21px}
+nav a.primary{background:var(--mint);color:#061a2a;font-weight:950;font-style:italic;text-transform:uppercase;font-size:16px}
 a:focus-visible,button:focus-visible{outline:3px solid white;outline-offset:4px}
 nav span{font-size:20px}
 .choice{margin:26px 0 10px;color:#abbedc;font-size:10px}
@@ -52,24 +52,25 @@ nav a{padding:15px 14px}.brand{font-size:10px}
 <main>
 <section>
 <div class="brand"><span class="mark"></span> Powder Dash <i>Studio Ilay</i></div>
-<h1>Aurora<br> <em>Ride</em></h1>
+<h1>Steel<br> <em>Rush</em></h1>
 <div class="stars" aria-hidden="true">ϟ <i>ϟ ϟ</i> <i>ϟ ϟ</i></div>
-<p>Look for a bolt above a jump. Each section has <b>at most one</b>. Catch five to ride the aurora, then turn where the trail widens.</p>
+<p>Land <b>three tricks</b>, then swipe down and hold to build a <b>×5 grind</b>. In a full run, every five pickups alternate between Aurora Ride and Steel Rush.</p>
 <nav aria-label="Play">
-<a class="primary" href="ride.html?v=25a&practice=aurora">Try the ride</a>
-<a href="ride.html?v=25a&practice=aurora-night">Night ride <span>☾</span></a>
-<a href="ride.html?v=25a&run=full">Full run</a>
-<a href="ride.html?v=25a&practice=charge">Bolt jump</a>
-<a href="ride.html?v=25a&practice=lift">Roof duck</a>
+<a class="primary" href="ride.html?v=26a&practice=steel">Steel Rush</a>
+<a href="ride.html?v=26a&practice=aurora-night">Aurora Ride</a>
+<a href="ride.html?v=26a&run=full">Full run</a>
+<a href="ride.html?v=26a&practice=charge">Bolt jump</a>
+<a href="ride.html?v=26a&practice=rail">Rail press</a>
+<a href="ride.html?v=26a&practice=aurora">Day ride</a>
 </nav>
-<small class="tip">Ride practice starts at 4/5. Stay centered on the ramp.<br>Swipe or use the arrow keys to turn.</small>
+<small class="tip">Swipe up to jump, or use ↑ and ↓ on a keyboard.<br>Each bonus preview starts with four charges.</small>
 <div class="choice">Charge meter</div>
 <div role="group" aria-label="Charge meter">
 <button aria-pressed="true" data-mode="compact">Compact</button><button aria-pressed="false" data-mode="wide">Wide</button>
 </div>
-<div class="extra">Cross into <a href="ride.html?v=25a&practice=aurora-dusk">Dusk</a> · <a href="ride.html?v=25a&practice=aurora-dawn">Dawn</a></div>
+<div class="extra">Cross into <a href="ride.html?v=26a&practice=aurora-dusk">Dusk</a> · <a href="ride.html?v=26a&practice=aurora-dawn">Dawn</a> · <a href="ride.html?v=26a&practice=lift">Roof duck</a></div>
 </section>
-<figure><img src="compact.jpg?v=25a" width="360" height="640" alt="The first Volt pickup with the compact charge meter"></figure>
+<figure><img src="compact.jpg?v=26a" width="360" height="640" alt="Steel Rush with the compact charge meter"></figure>
 </main>
 <script>
 const options=document.querySelectorAll('button');
@@ -77,7 +78,7 @@ for(const button of options)button.onclick=()=>{
  const mode=button.dataset.mode;
  for(const other of options)other.setAttribute('aria-pressed',String(button===other));
  for(const link of document.links){const url=new URL(link.href);url.searchParams.set('gauge',mode);link.href=url}
- const image=document.querySelector('figure img');image.src=mode+'.jpg?v=25a';image.alt=mode==='wide'?'Aurora Ride with the wide charge meter':'The first Volt pickup with the compact charge meter';
+ const image=document.querySelector('figure img');image.src=mode+'.jpg?v=26a';image.alt=mode==='wide'?'Aurora Ride with the wide charge meter':'Steel Rush with the compact charge meter';
 };
 </script>
 </body>
