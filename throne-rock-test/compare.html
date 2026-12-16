@@ -16,8 +16,8 @@ footer{display:flex;gap:18px;color:#ffc477;font-size:14px;flex-wrap:wrap}#note{f
 <small>THRONE ROCK &nbsp; / &nbsp; ECLIPSE</small><h1>Soundcheck</h1>
 <p>Play a clip, then switch tempos at the same beat. Listen for the space between hits.</p>
 <div id="tracks"></div><nav><button></button><button></button></nav>
-<footer><a href="./?v=fire">Play the game ↗</a><a href="ThroneRock-Live.apk" download>Android APK ↓</a><a href="stage-comparison.jpg?v=fire">Before / after</a><a id="save" download>Save clip ↓</a></footer>
-<p id="note">Unity gameplay · Eclipse Fire Stage with assisted input. Audio uses the game’s on-time reference performance.</p>
+<footer><a href="./?v=solar">Play the game ↗</a><a href="ThroneRock-Live.apk?v=solar" download>Android APK ↓</a><a href="stage-comparison.jpg?v=solar">Before / after</a><a id="save" download>Save clip ↓</a></footer>
+<p id="note">Unity gameplay · Eclipse Solar Stage with assisted input. Audio uses the game’s on-time reference performance.</p>
 </section></main>
 <script>
 const tracks=[['iron-furnace','Iron Furnace',158,134],['mountain-king','Mountain King',152,130],['black-organ','Black Organ',164,140]];
@@ -27,7 +27,7 @@ function show(i,s,play){
  const song=tracks[i],pos=i===current?Math.max(0,video.currentTime*song[2+speed]/song[2+s]):0;
  current=i;speed=s;
  const file='eclipse/'+song[0]+(s?'-slow':'');
- video.poster=file+'.jpg?v=fire';video.src=file+'.mp4?v=fire';document.querySelector('#save').href=file+'.mp4?v=fire';
+ video.poster=file+'.jpg?v=solar';video.src=file+'.mp4?v=solar';document.querySelector('#save').href=file+'.mp4?v=solar';
  if(pos>0)video.currentTime=pos;
  if(play)video.play().catch(()=>{});
  buttons.forEach((b,j)=>{b.textContent=(j?'Slow':'Original')+' · '+song[2+j]+' BPM';b.setAttribute('aria-pressed',s===j)});
