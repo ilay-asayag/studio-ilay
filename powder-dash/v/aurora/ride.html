@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<link rel="icon" href="data:,"><title>Powder Dash · Aurora Ride</title>
+<meta name="theme-color" content="#061122">
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #061122; color: #fff;
+    font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  body { display: flex; justify-content: center; align-items: center; }
+  #game { width: min(100vw, 56.25dvh); height: 100dvh; position: relative; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  #status { position: absolute; inset: 34% 8% auto; text-align: center; padding: 22px 20px; background: #091931;
+    border-radius: 18px; pointer-events: none; }
+  #status b { display: block; font-size: 22px; margin-block-end: 12px; }
+  .bar { height: 8px; border-radius: 99px; background: #0b1822; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: #8fd6ea; transition: width .2s; }
+  small { display: block; margin-top: 12px; color: #b4cbdc; }
+  .back { position: fixed; top: 10px; left: 10px; z-index: 2; color: #b4cbdc; text-decoration: none; font-size: 13px;
+    background: rgba(14, 29, 41, .7); padding: 6px 10px; border-radius: 99px; }
+
+  canvas:focus { outline: 1px solid #73e0fa50; outline-offset: -1px; }
+  body { background: linear-gradient(#06112294,#061122ef), url(../ember/valley.jpg) center / cover; }
+  #status { inset: 0; border-radius: 0; padding: 0; background: #061122;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  video { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  #status b { font-size: clamp(24px,3.7vh,40px); margin: 4vh 0 2vh; font-weight: 950; font-style: italic; letter-spacing: -.04em; }
+  #status em { color: #73ffeb; }
+  .bar { width: 62%; height: 5px; background: #243e57; }
+  .bar i { background: linear-gradient(90deg,#2c62ff,#73ffeb); }
+  small { color: #b7d7f7; font-size: 13px; margin: 16px; }
+  @media (prefers-reduced-motion: reduce) { video { display:none } }
+</style>
+</head>
+<body>
+<a class="back" href="./">&larr; Ride menu</a>
+<div id="game">
+  <canvas id="unity-canvas" tabindex="0"></canvas>
+  <div id="status"><video src="../ember/intro.mp4" poster="../ember/Blue-Hour.jpg" autoplay playsinline muted aria-hidden="true"></video><b>AURORA <em>RIDE</em></b><div class="bar"><i id="fill"></i></div><small id="msg">Collect 5 stars to ride the aurora</small></div>
+</div>
+<script>
+// GitHub Pages limits files to 100 MB and cannot send Content-Encoding headers, so the build is stored gzipped
+// (the data file split into pieces). These virtual URLs are put back together and unzipped in the browser
+// (DecompressionStream) before Unity reads them.
+(function () {
+  var V = "202612161823";
+  var files = {
+    "Build/WebNative-202612161823.data": { parts: ["Build/WebNative.data.gz.part-a?v=202612161823"],
+      type: "application/octet-stream", size: 20953847 },
+    "Build/WebNative-202612161823.wasm": { parts: ["Build/WebNative.wasm.gz?v=202612161823"], type: "application/wasm", size: 33330898 }
+  };
+  var realFetch = window.fetch.bind(window);
+  function joined(parts) {
+    var i = 0, reader = null;
+    return new ReadableStream({
+      pull: function (ctl) {
+        if (!reader) {
+          if (i >= parts.length) { ctl.close(); return; }
+          return realFetch(parts[i++]).then(function (r) {
+            if (!r.ok) throw new Error("Could not load " + parts[i - 1] + " (" + r.status + ")");
+            reader = r.body.getReader();
+            return this.pull(ctl);
+          }.bind(this));
+        }
+        return reader.read().then(function (res) {
+          if (res.done) { reader = null; return this.pull(ctl); }
+          ctl.enqueue(res.value);
+        }.bind(this));
+      }
+    });
+  }
+  window.fetch = function (input, init) {
+    var url = typeof input === "string" ? input : input.url;
+    var key = Object.keys(files).filter(function (k) { return url.indexOf(k) >= 0; })[0];
+    if (!key) return realFetch(input, init);
+    var f = files[key];
+    var headers = { "Content-Type": f.type, "Content-Length": String(f.size) };
+    if (init && init.method === "HEAD") return Promise.resolve(new Response(null, { status: 200, headers: headers }));
+    var body = joined(f.parts).pipeThrough(new DecompressionStream("gzip"));
+    return Promise.resolve(new Response(body, { status: 200, headers: headers }));
+  };
+  window.__pdVersion = V;
+})();
+</script>
+<script src="Build/WebNative.loader.js?v=202612161823"></script>
+<script>
+  var canvas = document.getElementById("unity-canvas"), statusBox = document.getElementById("status");
+  if (!("DecompressionStream" in window)) {
+    document.getElementById("msg").textContent = "This browser is too old to run the game. Update it and try again.";
+  } else {
+    createUnityInstance(canvas, {
+      dataUrl: "Build/WebNative-202612161823.data",
+      frameworkUrl: "Build/WebNative.framework.js?v=202612161823",
+      codeUrl: "Build/WebNative-202612161823.wasm",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "PlayPerfect",
+      productName: "Powder Dash",
+      productVersion: "202612161823",
+      cacheControl: function (url) { return url.indexOf(".data") >= 0 ? "immutable" : "no-store"; },
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+    }, function (p) {
+      document.getElementById("fill").style.width = Math.round(p * 100) + "%";
+    }).then(function (instance) {
+      window.unityInstance = instance;
+      statusBox.remove();
+      var back = document.querySelector(".back"); if (back) back.remove();
+      canvas.focus();
+    }).catch(function (e) {
+      document.getElementById("msg").textContent = "Could not start the game: " + e;
+      console.error(e);
+    });
+  }
+</script>
+
+</body>
+</html>

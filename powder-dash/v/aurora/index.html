@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070e21"><link rel="icon" href="data:,">
+<title>Aurora Ride · Powder Dash</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#72ffdd;--ice:#92ddff;--navy:#070e21}
+body{background:var(--navy);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f1f6ff;margin:0;min-height:100svh;display:grid;align-items:center;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none}
+body:before{background:linear-gradient(90deg,#050d21ec,#10113589),linear-gradient(#01091d66,#030b21d9),url(../ember/valley.jpg) center/cover}
+body:after{inset:-23% -20% 35%;background:url(AuroraVeil.jpg) center/cover;opacity:.31;transform:skewY(-10deg);mask-image:linear-gradient(155deg,#000,transparent 71%);animation:veil 12s ease-in-out infinite alternate;mix-blend-mode:screen;z-index:-1}
+@keyframes veil{to{transform:translateX(8%) skewY(9deg);opacity:.39}}
+main{margin:auto;display:grid;grid-template-columns:1fr minmax(230px,34%);align-items:center;gap:clamp(42px,7vw,110px);width:min(91%,970px);padding:48px 0}
+.brand,.eyebrow,.choice{font-weight:800;font-size:11px;letter-spacing:.19em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{display:inline-block;width:23px;height:16px;transform:skewX(-23deg);background:linear-gradient(90deg,white 0 23%,transparent 23% 36%,var(--ice) 36% 61%,transparent 61% 74%,var(--mint) 74%)}
+.brand i{border-left:1px solid #ccccff66;padding-left:14px;color:#bbcbdf;font-style:normal}
+h1{font-size:clamp(76px,9.6vw,132px);font-weight:950;font-style:italic;line-height:.82;letter-spacing:-.069em;text-transform:uppercase;margin:36px 0 24px}
+h1 em{color:var(--mint);background:linear-gradient(115deg,#63ffcf,#65dcff 55%,#b49aff);background-clip:text;-webkit-text-fill-color:transparent}
+p{line-height:1.57;color:#ccdbed;max-width:415px;margin:0 0 22px;font-size:17px}
+p b{color:white}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:430px}
+a{text-decoration:none;color:inherit}
+nav a{padding:17px 20px;display:flex;justify-content:space-between;align-items:center;background:#0c1e37cc;border:1px solid #8bceff54;clip-path:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,13px 100%,0 calc(100% - 13px));font-weight:800;transition:transform .18s}
+nav a:hover{background:#263762;transform:translateY(-2px)}
+nav a.primary{grid-column:span 2;background:var(--mint);color:#061a2a;font-weight:950;font-style:italic;text-transform:uppercase;font-size:21px}
+a:focus-visible,button:focus-visible{outline:3px solid white;outline-offset:4px}
+nav span{font-size:20px}
+.choice{margin:26px 0 10px;color:#abbedc;font-size:10px}
+button{border:none;padding:6px 0;background:none;cursor:pointer;color:#b3c6e4;font-size:14px;margin-inline-end:20px;border-block-end:2px solid transparent}
+button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
+figure{margin:0;display:grid;place-items:center;position:relative}
+figure img{width:100%;max-height:83vh;height:auto;object-fit:contain;border-radius:25px;outline:1px solid #bbf5ff7a;box-shadow:0 18px 86px #020616c9,0 0 24px #50ffe722}
+.tip{display:block;font-size:13px;color:#aec5e0;margin:14px 0 0;line-height:1.45}
+.stars{letter-spacing:.2em;font-size:19px;color:#6cffe1;margin-block-end:5px}
+.stars i{color:#7ecfff;font-style:normal}.stars i:last-child{color:#baaaff}
+.extra{font-size:13px;margin-block-start:16px;color:#93b4d5}
+.extra a{padding:6px;color:#bdeaff;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:690px){
+main{display:block;max-width:430px;padding:32px 5px}
+h1{font-size:clamp(57px,15vw,80px);margin:26px 0 22px;line-height:.91}
+h1 br{display:none}h1 em{display:block}
+p{font-size:16px}figure{margin:34px auto 0;max-width:310px}
+nav a{padding:15px 14px}.brand{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){body:after{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<section>
+<div class="brand"><span class="mark"></span> Powder Dash <i>Studio Ilay</i></div>
+<h1>Aurora<br> <em>Ride</em></h1>
+<div class="stars" aria-hidden="true">★★<i>★★</i><i>★</i></div>
+<p>Jump for <b>five stars</b> to lift off. Steer through five lines of coins, then follow the arrows back to the snow.</p>
+<nav aria-label="Play">
+<a class="primary" href="ride.html?practice=aurora">Try the ride <span>↗</span></a>
+<a href="ride.html?practice=aurora-night">Night ride <span>☾</span></a>
+<a href="ride.html?run=full">Full run <span>→</span></a>
+</nav>
+<small class="tip">Practice starts with four stars. Stay in the middle for the ramp.<br>Full runs start at zero. Swipe or use the arrow keys.</small>
+<div class="choice">Star meter</div>
+<div role="group" aria-label="Star meter">
+<button aria-pressed="true" data-mode="compact">Compact</button><button aria-pressed="false" data-mode="wide">Wide</button>
+</div>
+<div class="extra">Cross into <a href="ride.html?practice=aurora-dusk">Dusk</a> · <a href="ride.html?practice=aurora-dawn">Dawn</a></div>
+</section>
+<figure><img src="compact.jpg" width="360" height="640" alt="In-game view of the aurora ribbon and compact star meter"></figure>
+</main>
+<script>
+const options=document.querySelectorAll('button');
+for(const button of options)button.onclick=()=>{
+ const mode=button.dataset.mode;
+ for(const other of options)other.setAttribute('aria-pressed',String(button===other));
+ for(const link of document.links){const url=new URL(link.href);url.searchParams.set('gauge',mode);link.href=url}
+ const image=document.querySelector('figure img');image.src=mode+'.jpg';image.alt='In-game view of the aurora ribbon and '+mode+' star meter';
+};
+</script>
+</body>
+</html>
