@@ -18,7 +18,7 @@
     "pauseBudgetSeconds": 900
    },
    "date": "2026-12-17",
-   "notes": "Rules 3: 11 bigger balls across, high bounces that stay under the wall, drops that follow the side you hit, aim highlight, ice ball (6 s with the clock and the wall at half speed, up to 3 per run). Same ball art as v1, larger. Classic tier, 2:00 round; timer 150 s."
+   "notes": "Rules 3: 13 balls across, high bounces that stay under the wall, drops that follow the side you hit, ice ball (6 s with the clock and the wall at half speed, up to 3 per run) that freezes the balls one by one. No aim highlight. Same ball art as v1, larger. Classic tier, 2:00 round; timer 150 s."
   },
   {
    "key": "fruitblade",
