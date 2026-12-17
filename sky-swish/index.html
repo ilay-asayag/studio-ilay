@@ -71,9 +71,9 @@
   <section id="settings">
     <h2>Rules</h2>
     <div class="group">
-      <label class="row"><div class="txt"><b>Hearts</b><span>You start with two balls and a shield, and never hold more than that. A heart wins back a lost ball. Hearts get rarer as you go and then stop. Off: one ball, the first mistake ends the run.</span></div>
+      <label class="row"><div class="txt"><b>Hearts</b><span>You start with one ball. A heart adds one, up to two. Hearts get rarer as you go and then stop. Off: one ball, the first mistake ends the run.</span></div>
         <div class="switch"><input type="checkbox" data-key="lives" data-default="1"><i></i></div></label>
-      <label class="row"><div class="txt"><b>Shields</b><span>A shield blocks one mistake. You start with one, and can hold one at a time. They get rarer as you go and then stop.</span></div>
+      <label class="row"><div class="txt"><b>Shields</b><span>A shield blocks one mistake. You can hold one at a time. They get rarer as you go and then stop.</span></div>
         <div class="switch"><input type="checkbox" data-key="boosters" data-default="1"><i></i></div></label>
       <label class="row"><div class="txt"><b>Tricky hoops</b><span>Moving, tilted and upside-down hoops, saws on the rims (those hoops are a bit wider) and locked hoops, more and more of them as you go further. Off: plain hoops only.</span></div>
         <div class="switch"><input type="checkbox" data-key="variety" data-default="1"><i></i></div></label>
@@ -93,12 +93,14 @@
         <div class="switch"><input type="checkbox" data-key="bonus" data-default="0"><i></i></div></label>
       <div class="row" style="cursor:default"><div class="txt"><b>Rim bounce</b><span>Soft: touching a rim costs the clean bonus and the combo, but doesn't throw the ball across the screen.</span></div>
         <div class="seg" data-seg="rim" data-default="150" role="group" aria-label="Rim bounce"><button type="button" data-v="150">Soft</button><button type="button" data-v="300">Medium</button><button type="button" data-v="570">Bouncy</button></div></div>
-      <label class="row"><div class="txt"><b>Combo scoring</b><span>Clean baskets in a row pay 2, 4, 6, 8&hellip; Off: the classic doubling ladder.</span></div>
+      <div class="row" style="cursor:default"><div class="txt"><b>Clean streak points</b><span>Fire: 2 each, 4 from the 3rd in a row, 6 from the 10th, 8 from the 20th, 10 from the 40th. A: one more each time, up to 7. C: 2 each and a bonus every 5th. Old: 2, 4, 6, 8&hellip; with no limit.</span></div>
+        <div class="seg" data-seg="score" data-default="fire" role="group" aria-label="Clean streak points"><button type="button" data-v="plusone">A</button><button type="button" data-v="fire">B fire</button><button type="button" data-v="bonus">C bonus</button><button type="button" data-v="classic">Old</button></div></div>
+      <label class="row"><div class="txt"><b>Combo scoring</b><span>Off: Pop Shot's ladder (1 or 2 points, doubled while on fire) instead of the choice above.</span></div>
         <div class="switch"><input type="checkbox" data-key="combo" data-default="1"><i></i></div></label>
       <label class="row"><div class="txt"><b>Solid made hoops</b><span>A hoop you already scored still blocks the ball with its rim. Off: the ball passes through it.</span></div>
         <div class="switch"><input type="checkbox" data-key="solid" data-default="0"><i></i></div></label>
       <div class="row" style="cursor:default"><div class="txt"><b>Starting balls</b><span>Start with more balls, handy for seeing the later hoops.</span></div>
-        <div class="stepper"><button type="button" id="ballsDown" aria-label="Fewer balls">&minus;</button><output id="balls">2</output><button type="button" id="ballsUp" aria-label="More balls">+</button></div></div>
+        <div class="stepper"><button type="button" id="ballsDown" aria-label="Fewer balls">&minus;</button><output id="balls">1</output><button type="button" id="ballsUp" aria-label="More balls">+</button></div></div>
     </div>
 
     <h2>Look</h2>
@@ -124,15 +126,15 @@
 <script>
 (function () {
   var GAME = "https://ilay-asayag.github.io/floppy-dunk/";
-  var STORE = "studio-ilay.sky-swish.v5";
+  var STORE = "studio-ilay.sky-swish.v6";
   var boxes = Array.prototype.slice.call(document.querySelectorAll("input[data-key]"));
   var segs = Array.prototype.slice.call(document.querySelectorAll("[data-seg]"));
   var seg = {};
-  var ballsOut = document.getElementById("balls"), balls = 2;
+  var ballsOut = document.getElementById("balls"), balls = 1;
   var names = { lives: "hearts", boosters: "shields", variety: "tricky hoops", combo: "combo scoring",
     solid: "solid made hoops", skin: "glider", court: "street court look", fade: "see-through hoops", squeeze: "squeeze zones",
     ceiling: "ceiling costs a ball", netslow: "nets slow the ball", bonus: "no-net bonus", bounds: "ceiling and floor shown" };
-  var segNames = { pipes: "pipes", sideways: "sideways hoops", nets: "nets", rim: "rim bounce" };
+  var segNames = { pipes: "pipes", sideways: "sideways hoops", nets: "nets", rim: "rim bounce", score: "clean streak points" };
   var segLabel = function (el, v) {
     var b = el.querySelector('[data-v="' + v + '"]');
     return b ? b.textContent.toLowerCase() : v;
@@ -150,7 +152,7 @@
       var k = el.dataset.seg, v = saved.seg && saved.seg[k];
       seg[k] = v !== undefined && valid(el, v) ? v : el.dataset.default;
     });
-    balls = saved.balls >= 1 && saved.balls <= 9 ? saved.balls : 2;
+    balls = saved.balls >= 1 && saved.balls <= 9 ? saved.balls : 1;
   }
   function save() {
     var s = { balls: balls, seg: seg };
@@ -170,7 +172,7 @@
       if (v === el.dataset.default) return;
       q.push(k + "=" + v);
     });
-    if (balls !== 2) q.push("balls=" + balls);
+    if (balls !== 1) q.push("balls=" + balls);
     return GAME + (q.length ? "?" + q.join("&") : "");
   }
   function render() {
@@ -193,7 +195,7 @@
       var k = el.dataset.seg;
       if (seg[k] !== el.dataset.default) changed.push(segNames[k] + ": " + segLabel(el, seg[k]));
     });
-    if (balls !== 2) changed.push(balls + " starting balls");
+    if (balls !== 1) changed.push(balls + " starting balls");
     document.getElementById("summary").textContent = changed.length ? "Custom: " + changed.join(", ") : "Default settings";
     save();
   }
@@ -209,7 +211,7 @@
   document.getElementById("reset").onclick = function () {
     boxes.forEach(function (b) { b.checked = b.dataset.default === "1"; });
     segs.forEach(function (el) { seg[el.dataset.seg] = el.dataset.default; });
-    balls = 2; render();
+    balls = 1; render();
   };
   document.getElementById("copy").onclick = function () {
     var btn = this, u = url();
