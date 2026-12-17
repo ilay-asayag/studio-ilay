@@ -159,7 +159,7 @@
    "key": "floppydunk",
    "title": "Sky Swish",
    "poster": "sky-swish.jpg",
-   "version": "v2",
+   "version": "v3",
    "seed": "2728,10647",
    "settings": {
     "timerActive": true,
@@ -172,7 +172,7 @@
     "runTelemetry": true
    },
    "date": "2026-12-17",
-   "notes": "fd9: three balls, difficulty that builds up, three safe seconds after a mistake (the ball blinks), no x2, street court look. Same build and settings as on staging."
+   "notes": "fd10: any touch of the rim costs the clean; you start with two balls and a shield and never hold more; hearts and shields are rarer. Same build and settings as on staging."
   },
   {
    "key": "thronerock",
