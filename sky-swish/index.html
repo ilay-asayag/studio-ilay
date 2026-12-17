@@ -103,9 +103,9 @@
 
     <h2>Look</h2>
     <div class="group">
-      <label class="row"><div class="txt"><b>Street court look (proposal)</b><span>Graffiti wall, court asphalt and painted columns instead of steel and yellow stripes. Same shapes, same places.</span></div>
-        <div class="switch"><input type="checkbox" data-key="court" data-on="street" data-off="hazard" data-default="0"><i></i></div></label>
-      <label class="row"><div class="txt"><b>Show the ceiling and the floor</b><span>Steel with hazard stripes, always on screen near the edges; the red edge lights up as the ball gets close.</span></div>
+      <label class="row"><div class="txt"><b>Street court look</b><span>Graffiti wall, court asphalt and concrete columns. Off: the older steel with yellow stripes. Same shapes, same places.</span></div>
+        <div class="switch"><input type="checkbox" data-key="court" data-on="street" data-off="hazard" data-default="1"><i></i></div></label>
+      <label class="row"><div class="txt"><b>Show the ceiling and the floor</b><span>Always on screen near the edges; the red edge lights up as the ball gets close.</span></div>
         <div class="switch"><input type="checkbox" data-key="bounds" data-default="1"><i></i></div></label>
       <label class="row"><div class="txt"><b>Play as the glider</b><span>Floppy Bird's pixel sugar glider instead of the ball. Same game, different look.</span></div>
         <div class="switch"><input type="checkbox" data-key="skin" data-on="glider" data-off="ball" data-default="0"><i></i></div></label>
@@ -124,7 +124,7 @@
 <script>
 (function () {
   var GAME = "https://ilay-asayag.github.io/floppy-dunk/";
-  var STORE = "studio-ilay.sky-swish.v3";
+  var STORE = "studio-ilay.sky-swish.v4";
   var boxes = Array.prototype.slice.call(document.querySelectorAll("input[data-key]"));
   var segs = Array.prototype.slice.call(document.querySelectorAll("[data-seg]"));
   var seg = {};
