@@ -18,13 +18,13 @@ div{background:#70ffc8;width:0;height:100%;transition:width .2s}
 p{font-weight:600;font-size:14px;max-width:80vw}
 </style>
 <canvas id="unity-canvas" tabindex="0" aria-label="Cove Putt mini golf"></canvas>
-<main><small>ALPINE TOUR</small><h1>COVE <b>PUTT</b></h1><section><div></div></section><p>Preparing the course…</p></main>
-<script src="Build/Studio.loader.js"></script>
+<main><small>EXTREME SERIES</small><h1>COVE <b>PUTT</b></h1><section><div></div></section><p>Preparing the course…</p></main>
+<script src="v4/Build/Studio.loader.js"></script>
 <script>
 const c=document.querySelector('canvas');
 createUnityInstance(c,{
- dataUrl:'Build/Studio.data.unityweb',frameworkUrl:'Build/Studio.framework.js.unityweb',codeUrl:'Build/Studio.wasm.unityweb',
- streamingAssetsUrl:'StreamingAssets',companyName:'PlayPerfect',productName:'Cove Putt',productVersion:'2.0',
+ dataUrl:'v4/Build/Studio.data.unityweb',frameworkUrl:'v4/Build/Studio.framework.js.unityweb',codeUrl:'v4/Build/Studio.wasm.unityweb',
+ streamingAssetsUrl:'StreamingAssets',companyName:'PlayPerfect',productName:'Cove Putt',productVersion:'4.0',
  devicePixelRatio: Math.min(devicePixelRatio,2,Math.sqrt(1600000/(innerWidth*innerHeight)))
 },f=>document.querySelector('div').style.width=(100*f)+'%').then(()=>{
  document.querySelector('main').remove();c.focus();window.ready=true
