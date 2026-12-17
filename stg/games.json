@@ -159,7 +159,7 @@
    "key": "floppydunk",
    "title": "Sky Swish",
    "poster": "sky-swish.jpg",
-   "version": "v3",
+   "version": "v4",
    "seed": "2728,10647",
    "settings": {
     "timerActive": true,
@@ -172,7 +172,7 @@
     "runTelemetry": true
    },
    "date": "2026-12-17",
-   "notes": "fd10: any touch of the rim costs the clean; you start with two balls and a shield and never hold more; hearts and shields are rarer. Same build and settings as on staging."
+   "notes": "fd11: you start with one ball and no shield, and earn them over time (two balls and one shield at most), less often as the run goes on. A clean streak pays 2, then 4 from the 3rd in a row, 6 from the 10th, 8 from the 20th, 10 from the 40th. Same build and settings as on staging."
   },
   {
    "key": "thronerock",
