@@ -4,7 +4,7 @@
    "key": "popndrop",
    "title": "Pop n Drop",
    "poster": "pop-n-drop.jpg",
-   "version": "v1",
+   "version": "v2",
    "seed": "32676,123135,1245715544,1930460401,1308530913",
    "settings": {
     "timerActive": true,
@@ -13,12 +13,12 @@
     "accruedScoreSubmittable": false,
     "forfeitSubmitsZero": false,
     "runTelemetry": true,
-    "timerValue": 140,
-    "matchDurationSeconds": 140,
+    "timerValue": 150,
+    "matchDurationSeconds": 150,
     "pauseBudgetSeconds": 900
    },
-   "date": "2026-12-15",
-   "notes": "Ofir's bubble shooter on the platform: rules 2 (five rings with humps), new start and results screens, fox cameo; zero-lag aim guide and callouts in a lane under the HUD, off the board; Classic tier, 2:00 round."
+   "date": "2026-12-17",
+   "notes": "Rules 3: 11 bigger balls across, high bounces that stay under the wall, drops that follow the side you hit, aim highlight, ice ball (6 s with the clock and the wall at half speed, up to 3 per run). Same ball art as v1, larger. Classic tier, 2:00 round; timer 150 s."
   },
   {
    "key": "fruitblade",
