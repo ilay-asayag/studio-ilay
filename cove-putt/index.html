@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>Cove Putt • Studio Ilay</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#153951">
+<link rel="stylesheet" href="./game.css"></head>
+<body><main>
+<canvas id="game" aria-label="Mini golf. Drag back anywhere on the course to aim, release to putt."></canvas>
+<svg style="position:absolute;width:0;height:0"><defs>
+<symbol id="flag" viewBox="0 0 32 32"><path d="M7 28V4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M9 4Q15 1 21 5L29 5L26 11L29 17Q24 19 18 16Q13 14 9 16Z" fill="#ff6245"/><ellipse cx="7" cy="28" rx="6" ry="2" fill="currentColor"/></symbol>
+<symbol id="map" viewBox="0 0 32 32"><path d="M3 8L11 4L21 8L29 4V24L21 28L11 24L3 28Z M11 4V24M21 8V28" stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round"/></symbol>
+<symbol id="pause" viewBox="0 0 32 32"><path d="M10 7V25M22 7V25" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></symbol>
+</defs></svg>
+<header>
+<button id="levels" aria-label="Choose a hole"><svg><use href="#flag"/></svg><span id="number">01</span><small id="par"></small></button>
+<div id="score"><div><small>STROKES</small><strong id="count">0</strong></div><div><small>TIME</small><strong id="clock">1:10</strong></div></div>
+<button class="round" id="view" aria-label="Course overview"><svg><use href="#map"/></svg></button>
+<button class="round" id="menu" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+</header>
+<div id="call" role="status"></div>
+<button id="orbit" aria-label="Drag to rotate the camera or tap to centre"><span>↔</span></button>
+<div id="lower">
+<div id="hint"><b>↓</b> Pull back to aim · Release to putt</div>
+<div id="meter" hidden><div id="bar"><i></i></div><span id="percent"></span></div>
+</div>
+<div id="modal" hidden><section id="panel" role="dialog" aria-modal="true"></section></div>
+</main><script src="./play.js" defer></script></body></html>
