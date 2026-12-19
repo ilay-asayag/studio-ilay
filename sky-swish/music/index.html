@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky Swish: street music options</title>
+<style>
+  :root { --bg:#14111b; --card:#1f1a29; --line:#332b42; --ink:#f3eefb; --dim:#a79cb8; --hot:#ff7a1a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif; }
+  main { max-width:1180px; margin:0 auto; padding:28px 18px 60px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  p.lead { color:var(--dim); margin:0 0 24px; max-width:760px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .card.rec { border-color:var(--hot); }
+  .tag { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--hot); min-height:18px; }
+  h2 { margin:0; font-size:20px; }
+  .desc { color:var(--dim); font-size:14px; margin:0; min-height:66px; }
+  .meta { font-size:13px; color:var(--dim); }
+  .btns { display:flex; gap:8px; flex-wrap:wrap; }
+  button { border:1px solid var(--line); background:#2a2337; color:var(--ink); border-radius:10px; padding:8px 12px; font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
+  button.on { background:var(--hot); border-color:var(--hot); color:#1a0d00; }
+  video { width:100%; border-radius:12px; background:#000; aspect-ratio:390/844; }
+  .note { color:var(--dim); font-size:14px; margin-top:26px; max-width:820px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sky Swish: street music options</h1>
+  <p class="lead">Three street-court grooves to replace the calm track. Each one is a seamless loop, mixed quietly under the game's own sounds.
+    <b>Play loop</b> runs the loop forever, so you can hear the join. <b>Hear the join</b> starts 5 seconds before the loop restarts.
+    The videos are the same 35 seconds of real play, with the game's sound effects at their in-game level.</p>
+  <div class="grid" id="grid"></div>
+  <p class="note">All three are instrumental, with no vocals or scratches. The music sits about 9 dB under the clean-basket sound and 3 dB under the flap.
+    The old track is shown last for comparison.</p>
+</main>
+<script>
+const OPTS = [
+  { id:'opt1_boombap', name:'1 · Boom-bap court', tag:'Recommended', bpm:94,
+    desc:'Dusty laid-back drums, warm bass and soft Rhodes chords. Steady head-nod groove that never pulls focus.' },
+  { id:'opt2_funk', name:'2 · Block-party funk', tag:'', bpm:98,
+    desc:'Live drums, bouncy bass and short funk guitar chops over a soft organ. The most energetic of the three.' },
+  { id:'opt3_jazzy', name:'3 · Jazzy neighborhood', tag:'', bpm:92,
+    desc:'Lo-fi beat with short muted-trumpet and flute phrases and a little vibraphone. The mellowest, with the most melody.' },
+  { id:'old', name:'Current track', tag:'Today', bpm:null, desc:'The calm track the game plays now, for comparison.' },
+];
+const ctx = new (window.AudioContext || window.webkitAudioContext)();
+const buffers = {}; let src = null, playing = null;
+async function buf(id) {
+  if (!buffers[id]) buffers[id] = fetch(id + '.flac').then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b));
+  return buffers[id];
+}
+function stop() { if (src) { try { src.stop(); } catch {} src = null; } playing = null; document.querySelectorAll('button.aud').forEach(b => b.classList.remove('on')); }
+async function play(id, join, btn) {
+  const key = id + (join ? ':j' : '');
+  const again = playing === key; stop(); if (again) return;
+  document.querySelectorAll('video').forEach(v => v.pause());
+  await ctx.resume(); const b = await buf(id);
+  src = ctx.createBufferSource(); src.buffer = b; src.loop = true; src.connect(ctx.destination);
+  src.start(0, join ? Math.max(0, b.duration - 5) : 0); playing = key; btn.classList.add('on');
+}
+const grid = document.getElementById('grid');
+for (const o of OPTS) {
+  const c = document.createElement('div'); c.className = 'card' + (o.tag === 'Recommended' ? ' rec' : '');
+  c.innerHTML = `<div class="tag">${o.tag}</div><h2>${o.name}</h2><p class="desc">${o.desc}</p>` +
+    (o.bpm ? `<div class="meta">${o.bpm} BPM · <span class="len"></span></div><div class="btns"><button class="aud" data-j="0">Play loop</button><button class="aud" data-j="1">Hear the join</button></div>` : '') +
+    `<video controls playsinline preload="metadata" src="vid_${o.id}.mp4"></video>`;
+  grid.appendChild(c);
+  c.querySelectorAll('button.aud').forEach(btn => btn.onclick = () => play(o.id, btn.dataset.j === '1', btn));
+  c.querySelector('video').addEventListener('play', stop);
+  if (o.bpm) buf(o.id).then(b => c.querySelector('.len').textContent = b.duration.toFixed(1) + ' s loop').catch(() => {});
+}
+</script>
+</body>
+</html>
