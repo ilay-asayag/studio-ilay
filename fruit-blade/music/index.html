@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fruit Blade: background music options</title>
+<meta name="theme-color" content="#0d0b14">
+<style>
+  :root { --bg:#0d0b14; --panel:#17141f; --line:#2a2536; --text:#f4f1fa; --dim:#a59fb3; --accent:#ffb547; --mint:#5fe0c0; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; }
+  .wrap { max-width:1080px; margin:0 auto; padding:40px 20px 56px; }
+  .kicker { color:var(--accent); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+  h1 { margin:6px 0 10px; font-size:clamp(28px,5vw,44px); letter-spacing:-.02em; line-height:1.1; }
+  .lead { color:var(--dim); max-width:720px; margin:0 0 28px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:18px; display:flex; flex-direction:column; gap:12px; }
+  .card.on { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
+  .top { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+  h2 { margin:0; font-size:22px; }
+  .bpm { color:var(--dim); font-size:14px; font-variant-numeric:tabular-nums; }
+  .pill { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#1a1206; background:var(--accent); border-radius:999px; padding:3px 9px; }
+  .desc { color:var(--dim); font-size:15px; margin:0; min-height:68px; }
+  .wave { display:flex; align-items:center; gap:2px; height:56px; cursor:pointer; }
+  .wave i { flex:1; background:#3a3350; border-radius:2px; min-height:3px; }
+  .wave i.hot { background:var(--mint); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; }
+  button, a.btn { font:inherit; font-weight:700; font-size:14px; border-radius:12px; padding:10px 12px; border:1px solid var(--line); background:transparent; color:var(--text); cursor:pointer; text-decoration:none; text-align:center; }
+  button.play { background:var(--text); color:var(--bg); border-color:var(--text); flex:1; }
+  button.play.stop { background:var(--accent); border-color:var(--accent); }
+  button:hover, a.btn:hover { border-color:#5a5070; }
+  .time { color:var(--dim); font-size:13px; font-variant-numeric:tabular-nums; }
+  h3 { margin:36px 0 10px; font-size:20px; }
+  .video { display:flex; gap:20px; flex-wrap:wrap; align-items:flex-start; }
+  video { width:min(360px,100%); border-radius:16px; border:1px solid var(--line); background:#000; }
+  .notes { flex:1; min-width:260px; color:var(--dim); font-size:15px; }
+  .notes b { color:var(--text); }
+  .vol { display:flex; align-items:center; gap:10px; color:var(--dim); font-size:14px; margin:0 0 18px; }
+  input[type=range] { accent-color:var(--accent); width:180px; }
+  footer { margin-top:40px; color:var(--dim); font-size:13px; border-top:1px solid var(--line); padding-top:16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Fruit Blade &middot; audio pass</div>
+  <h1>Background music: pick one of three</h1>
+  <p class="lead">Fruit Blade gets its own track instead of the app's lobby music. Each option is a seamless loop of 32 bars, about one minute, made for the action: 120 to 124 BPM, light taiko-style hits and shakers, plucked strings and a bright synth, no vocals. Option A is in the build for now; the one you pick replaces it.</p>
+  <div class="vol">Volume <input id="vol" type="range" min="0" max="1" step="0.01" value="0.8"> <span>Listen once quietly too: on a phone it plays under the slicing sounds.</span></div>
+  <div class="grid" id="grid"></div>
+
+  <h3>In the game</h3>
+  <div class="video">
+    <video id="cap" src="gameplay-option-a.mp4" controls playsinline preload="metadata" poster="gameplay-option-a.jpg"></video>
+    <div class="notes">
+      <p><b>Gameplay capture with option A</b>, recorded from the browser build with the real mix: music about 8 dB under the slices, and dipping a little under a bomb.</p>
+      <p><b>Try each option in the game:</b> the buttons on every card open the browser build with that track (<code>?music=a</code>, <code>b</code> or <code>c</code>). The pause button under the score opens the new pause card: CONTINUE or GIVE UP. The music fades out while paused.</p>
+      <p><b>In the app</b> the game now tells the app to stop its lobby track as soon as a match loads.</p>
+    </div>
+  </div>
+  <footer>Made with ElevenLabs Music v2.5 through Higgsfield. Prompts, source tracks and the loop tool are in the game repo under <code>Docs/audio/</code>.</footer>
+</div>
+<script>
+const OPTS = [{"key": "a", "name": "Option A", "bpm": "122", "desc": "Taiko hits, shakers and claps under koto-like plucks and pizzicato, a bouncy bass and a sparkly synth answering the riff.", "ship": true, "peaks": [0.8299999833106995, 0.8799999952316284, 0.8199999928474426, 0.8899999856948853, 0.7400000095367432, 0.8500000238418579, 0.8600000143051147, 0.8700000047683716, 0.8899999856948853, 0.800000011920929, 0.9100000262260437, 0.6600000262260437, 0.8500000238418579, 0.7900000214576721, 0.8299999833106995, 0.7400000095367432, 0.9200000166893005, 0.8799999952316284, 0.8700000047683716, 0.949999988079071, 0.9900000095367432, 0.8600000143051147, 0.8299999833106995, 0.9399999976158142, 0.8600000143051147, 0.8700000047683716, 0.9300000071525574, 0.8700000047683716, 0.9200000166893005, 0.8700000047683716, 0.8600000143051147, 0.7400000095367432, 0.7900000214576721, 0.9200000166893005, 0.8700000047683716, 0.8399999737739563, 0.8700000047683716, 0.8299999833106995, 0.8199999928474426, 0.8199999928474426, 0.9800000190734863, 0.8399999737739563, 0.9599999785423279, 0.8100000023841858, 0.7699999809265137, 0.8899999856948853, 0.8600000143051147, 0.800000011920929, 0.8700000047683716, 0.8299999833106995, 0.8799999952316284, 0.8999999761581421, 0.8899999856948853, 0.7099999785423279, 0.8500000238418579, 0.8100000023841858, 0.949999988079071, 0.800000011920929, 0.9200000166893005, 0.8500000238418579, 0.8500000238418579, 0.8299999833106995, 0.7799999713897705, 0.9200000166893005, 0.9399999976158142, 0.7799999713897705, 0.8500000238418579, 0.8399999737739563, 0.8899999856948853, 0.699999988079071, 0.949999988079071, 0.9399999976158142, 0.9100000262260437, 0.8100000023841858, 0.8399999737739563, 0.8700000047683716, 0.8399999737739563, 0.7699999809265137, 0.8500000238418579, 0.8100000023841858, 0.9100000262260437, 0.8999999761581421, 0.8700000047683716, 0.8199999928474426, 0.8999999761581421, 0.8399999737739563, 0.8500000238418579, 1.0, 0.9599999785423279, 0.7300000190734863, 0.7699999809265137, 0.8399999737739563, 0.8799999952316284, 0.8999999761581421, 0.8399999737739563, 0.8999999761581421], "len": 62.9}, {"key": "b", "name": "Option B", "bpm": "120", "desc": "Taiko on the downbeats, tambourine and snaps; plucked guitar and pizzicato with marimba accents and a funky bass.", "ship": false, "peaks": [0.7900000214576721, 0.7699999809265137, 0.8100000023841858, 0.75, 0.7599999904632568, 0.8399999737739563, 1.0, 0.7200000286102295, 0.8600000143051147, 0.8999999761581421, 0.75, 0.8600000143051147, 0.8100000023841858, 0.8100000023841858, 0.9300000071525574, 0.8299999833106995, 0.7799999713897705, 0.8700000047683716, 0.9900000095367432, 0.7099999785423279, 0.8100000023841858, 0.800000011920929, 0.7699999809265137, 0.75, 0.7699999809265137, 0.800000011920929, 0.949999988079071, 0.9200000166893005, 0.7400000095367432, 0.800000011920929, 0.800000011920929, 0.75, 0.8999999761581421, 0.8500000238418579, 0.7900000214576721, 0.7599999904632568, 0.7300000190734863, 0.7699999809265137, 1.0, 0.8199999928474426, 0.8299999833106995, 0.8399999737739563, 0.9200000166893005, 0.7699999809265137, 0.8700000047683716, 0.8500000238418579, 0.7599999904632568, 0.8100000023841858, 0.8899999856948853, 0.800000011920929, 0.8199999928474426, 0.8399999737739563, 0.8500000238418579, 0.9100000262260437, 0.8600000143051147, 0.75, 0.8500000238418579, 0.8600000143051147, 0.8899999856948853, 0.9700000286102295, 0.949999988079071, 0.8500000238418579, 0.9100000262260437, 0.8600000143051147, 0.7599999904632568, 0.7799999713897705, 0.9900000095367432, 0.7300000190734863, 0.8299999833106995, 0.9200000166893005, 0.8399999737739563, 0.8100000023841858, 0.8199999928474426, 0.7599999904632568, 0.9200000166893005, 0.8899999856948853, 0.7300000190734863, 0.8500000238418579, 0.8899999856948853, 0.7300000190734863, 0.9100000262260437, 0.8100000023841858, 0.7699999809265137, 0.7699999809265137, 0.7900000214576721, 0.8100000023841858, 0.7699999809265137, 0.800000011920929, 0.699999988079071, 0.8500000238418579, 0.8999999761581421, 0.75, 0.800000011920929, 0.8700000047683716, 0.800000011920929, 0.8999999761581421], "len": 64.0}, {"key": "c", "name": "Option C", "bpm": "124", "desc": "Taiko toms with a soft four-on-the-floor kick; bright synth arpeggios and lead doubled by plucks, synth bass.", "ship": false, "peaks": [0.949999988079071, 0.8999999761581421, 0.8500000238418579, 0.9900000095367432, 0.9399999976158142, 0.8899999856948853, 0.9900000095367432, 0.8899999856948853, 0.9800000190734863, 0.9599999785423279, 0.800000011920929, 0.8899999856948853, 0.9599999785423279, 0.8199999928474426, 0.9800000190734863, 0.9900000095367432, 0.8999999761581421, 0.9200000166893005, 0.9800000190734863, 0.8899999856948853, 0.9599999785423279, 0.9599999785423279, 0.8700000047683716, 1.0, 0.9599999785423279, 0.8999999761581421, 0.9800000190734863, 0.9200000166893005, 0.9100000262260437, 0.9200000166893005, 0.8799999952316284, 0.9100000262260437, 0.8999999761581421, 0.8899999856948853, 0.9100000262260437, 0.9700000286102295, 0.9399999976158142, 0.949999988079071, 0.8600000143051147, 0.9599999785423279, 0.46000000834465027, 0.8999999761581421, 0.949999988079071, 0.7699999809265137, 0.9300000071525574, 0.9599999785423279, 0.8100000023841858, 0.9599999785423279, 0.8999999761581421, 0.8899999856948853, 0.8999999761581421, 0.9200000166893005, 0.8999999761581421, 0.9599999785423279, 0.9399999976158142, 0.8899999856948853, 0.8899999856948853, 0.9100000262260437, 0.800000011920929, 0.8899999856948853, 0.949999988079071, 0.9200000166893005, 0.8799999952316284, 0.9300000071525574, 0.8700000047683716, 0.9800000190734863, 0.8999999761581421, 0.8999999761581421, 0.9200000166893005, 0.9900000095367432, 0.9399999976158142, 0.9700000286102295, 0.8799999952316284, 0.8899999856948853, 0.9100000262260437, 0.9300000071525574, 0.8999999761581421, 0.9800000190734863, 0.9700000286102295, 0.949999988079071, 0.9399999976158142, 0.9700000286102295, 0.8199999928474426, 0.8999999761581421, 0.9599999785423279, 0.9100000262260437, 0.9700000286102295, 0.9700000286102295, 0.8799999952316284, 0.9900000095367432, 0.9399999976158142, 0.9700000286102295, 0.9200000166893005, 0.8899999856948853, 0.8500000238418579, 0.9599999785423279], "len": 61.9}];
+const ctx = new (window.AudioContext || window.webkitAudioContext)();
+const master = ctx.createGain(); master.gain.value = 0.8; master.connect(ctx.destination);
+document.getElementById('vol').oninput = e => master.gain.value = +e.target.value;
+const bufs = {}; let cur = null;   // {key, src, t0, off}
+async function buf(k) { if (!bufs[k]) bufs[k] = fetch('option-' + k + '.flac').then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b)); return bufs[k]; }
+function stop() { if (!cur) return; try { cur.src.stop(); } catch (e) {} const c = document.getElementById('c-' + cur.key); c.classList.remove('on'); c.querySelector('.play').classList.remove('stop'); c.querySelector('.play').textContent = 'Play loop'; cur = null; }
+async function play(k, from) {
+  await ctx.resume(); const b = await buf(k); stop();
+  const src = ctx.createBufferSource(); src.buffer = b; src.loop = true; src.connect(master);
+  const off = Math.max(0, Math.min(b.duration - 0.01, from || 0)); src.start(0, off);
+  cur = { key: k, src, t0: ctx.currentTime, off, dur: b.duration };
+  const c = document.getElementById('c-' + k); c.classList.add('on'); const p = c.querySelector('.play'); p.classList.add('stop'); p.textContent = 'Stop';
+  document.getElementById('cap').pause();
+}
+function fmt(s) { s = Math.max(0, s); return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); }
+const grid = document.getElementById('grid');
+for (const o of OPTS) {
+  const el = document.createElement('div'); el.className = 'card'; el.id = 'c-' + o.key;
+  el.innerHTML = `<div class="top"><h2>${o.name}</h2>${o.ship ? '<span class="pill">In the build now</span>' : ''}<span class="bpm">${o.bpm} BPM &middot; ${fmt(o.len)} loop</span></div>
+    <p class="desc">${o.desc}</p>
+    <div class="wave">${o.peaks.map(v => `<i style="height:${Math.max(6, v * 100)}%"></i>`).join('')}</div>
+    <div class="row"><button class="play">Play loop</button><button class="seam" title="Starts 6 seconds before the end, so you hear the jump back to the start">Hear the loop point</button></div>
+    <div class="row"><a class="btn" href="../?music=${o.key}" target="_blank" rel="noopener" style="flex:1">Play the game with ${o.name}</a><span class="time"></span></div>`;
+  el.querySelector('.play').onclick = () => cur && cur.key === o.key ? stop() : play(o.key, 0);
+  el.querySelector('.seam').onclick = () => play(o.key, o.len - 6);
+  el.querySelector('.wave').onclick = e => { const r = e.currentTarget.getBoundingClientRect(); play(o.key, (e.clientX - r.left) / r.width * o.len); };
+  grid.appendChild(el);
+}
+document.getElementById('cap').onplay = stop;
+(function tick() {
+  if (cur) {
+    const pos = (cur.off + ctx.currentTime - cur.t0) % cur.dur, c = document.getElementById('c-' + cur.key);
+    c.querySelectorAll('.wave i').forEach((i, j) => i.classList.toggle('hot', j / 96 < pos / cur.dur));
+    c.querySelector('.time').textContent = fmt(pos) + ' / ' + fmt(cur.dur);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

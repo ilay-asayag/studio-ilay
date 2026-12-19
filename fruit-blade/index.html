@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#071C1D">
+  <title>Fruit Blade</title>
+  <meta property="og:title" content="Fruit Blade">
+  <meta property="og:description" content="Slice the fruit, dodge the bombs. 90 seconds.">
+  <meta property="og:image" content="TemplateData/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="TemplateData/favicon.png">
+  <link rel="apple-touch-icon" href="TemplateData/apple-touch-icon.png">
+  <style>
+    html,body{margin:0;width:100%;height:100%;background:#071C1D;overflow:hidden;overscroll-behavior:none;touch-action:none;
+      -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;font-family:-apple-system,system-ui,sans-serif}
+    #stage{position:fixed;inset:0;display:flex;justify-content:center;align-items:center}
+    #unity-canvas{display:block;width:100%;height:100%;background:#071C1D;touch-action:none}
+    #loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#071C1D;color:#BFF3FF;z-index:5}
+    #loading img{width:min(60vw,260px)}
+    #bar{width:min(60vw,240px);height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
+    #fill{height:100%;width:0;background:#FFD25A;transition:width .15s}
+    #panel{display:none}
+    /* Desktop: the phone column in the middle, the QA switches beside it */
+    @media (min-width:900px) and (pointer:fine){
+      #stage{right:300px}
+      #unity-canvas{height:100%;width:auto;aspect-ratio:390/844;max-width:100%}
+      #panel{display:block;position:fixed;top:0;right:0;bottom:0;width:300px;box-sizing:border-box;padding:22px 20px;overflow:auto;
+        background:#0B2A2B;color:#DDE6F0;font-size:13px;line-height:1.45;border-left:1px solid rgba(255,255,255,.08)}
+      #panel h1{margin:0 0 4px;font-size:20px;color:#FFD25A;letter-spacing:.5px}
+      #panel h2{margin:18px 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#7FB9BA}
+      #panel a{display:block;color:#BFF3FF;text-decoration:none;padding:5px 8px;margin:2px -8px;border-radius:6px}
+      #panel a:hover{background:rgba(255,255,255,.07)}
+      #panel code{color:#FFD25A}
+      #panel p{margin:4px 0;color:#9FB7B8}
+    }
+  </style>
+</head>
+<body>
+  <div id="stage"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
+  <div id="loading"><img alt="Fruit Blade"><div id="bar"><div id="fill"></div></div></div>
+  <aside id="panel">
+    <h1>Fruit Blade</h1>
+    <p>Version 1.0. Switches apply to this page only; hosted (AIO) runs ignore them.</p>
+    <h2>Play</h2>
+    <a href="?">Normal (start window)</a>
+    <a href="?go=1">Start at once <code>go=1</code></a>
+    <a href="?v=2">Version 2: slow-mo button <code>v=2</code></a>
+    <h2>Skins</h2>
+    <p>Press 0 or 1 to switch during play.</p>
+    <a href="?skin=cove">0 · Sunset Cove</a>
+    <a href="?skin=soda">1 · Soda Pop Club</a>
+    <h2>Seed and difficulty</h2>
+    <a href="?seed=preview">Preview seed <code>seed=preview</code></a>
+    <a href="?seed=7">One-number seed <code>seed=7</code></a>
+    <a href="?diff=0.2">Easy board <code>diff=0.2</code></a>
+    <a href="?diff=0.9">Hard board <code>diff=0.9</code></a>
+    <h2>Scripted players (scores never saved)</h2>
+    <a href="?bot=1">Reference player <code>bot=1</code></a>
+    <a href="?skill=0">Sharp player <code>skill=0</code></a>
+    <a href="?skill=1">Average player <code>skill=1</code></a>
+    <a href="?skill=2">Casual player <code>skill=2</code></a>
+    <a href="?bot=1&amp;ffto=frenzy&amp;hold=1">Jump to the first Frenzy <code>ffto=frenzy</code></a>
+    <a href="?bot=1&amp;ffto=mango&amp;hold=1">Jump to the first giant mango <code>ffto=mango</code></a>
+    <a href="?bot=1&amp;bombat=10">Cut a bomb at 10 s <code>bombat=10</code></a>
+    <h2>Tunings (scores never saved)</h2>
+    <a href="?tuning=example">Example tuning <code>tuning=example</code></a>
+    <p>A tuning is <code>tuning/NAME.json</code> next to this page (README: knob table).</p>
+  </aside>
+  <script>
+    (function () {
+      var requested = (new URLSearchParams(location.search).get("skin") || "").toLowerCase();
+      var skin = requested === "soda" ? "soda" : "cove";
+      var art = skin === "soda" ? "TemplateData/Soda/" : "TemplateData/";
+      document.querySelector("#loading img").src = art + "logo.png";
+      document.querySelector('link[rel="icon"]').href = art + "favicon.png";
+      document.querySelector('link[rel="apple-touch-icon"]').href = art + "apple-touch-icon.png";
+      document.querySelector('meta[property="og:image"]').content = art + "share.jpg";
+      var panel = skin === "soda" ? "#202039" : "#0D3A3B";
+      document.querySelector("#loading").style.background = panel;
+      document.querySelector("#panel").style.background = panel;
+      document.querySelector("#panel").querySelectorAll("a").forEach(function (link) {
+        var url = new URL(link.href);
+        if (!url.searchParams.has("skin")) url.searchParams.set("skin", skin);
+        link.href = url.href;
+      });
+      var canvas = document.querySelector("#unity-canvas");
+      var buildUrl = "Build";
+      var config = {
+        dataUrl: buildUrl + "/StandaloneWeb.data.unityweb",
+        frameworkUrl: buildUrl + "/StandaloneWeb.framework.js.unityweb",
+        codeUrl: buildUrl + "/StandaloneWeb.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "PlayPerfect",
+        productName: "Fruit Blade",
+        productVersion: "1.0",
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)   // sharp on phones, capped for frame rate
+      };
+      var fill = document.querySelector("#fill");
+      var script = document.createElement("script");
+      script.src = buildUrl + "/StandaloneWeb.loader.js";
+      script.onload = function () {
+        createUnityInstance(canvas, config, function (p) { fill.style.width = (100 * p) + "%"; })
+          .then(function (unityInstance) {
+            window.unityInstance = unityInstance;
+            document.querySelector("#loading").style.display = "none";
+          })
+          .catch(function (message) { alert(message); });
+      };
+      document.body.appendChild(script);
+    })();
+  </script>
+  <!-- Studio leaderboard: shows the board and saves scores the game posts as "studio-score" (StudioScore.jslib). -->
+</body>
+</html>

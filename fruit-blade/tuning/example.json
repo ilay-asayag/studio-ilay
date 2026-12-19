@@ -1,0 +1,6 @@
+{
+  "ClockSeconds": 60,
+  "BombChanceEasy": 80,
+  "BombChanceHard": 160,
+  "MultStepTenths": 2
+}
