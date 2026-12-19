@@ -24,7 +24,7 @@
    "key": "fruitblade",
    "title": "Fruit Blade",
    "poster": "fruit-blade.jpg",
-   "version": "v3",
+   "version": "v4",
    "seed": "0,404656220,480697592,407130548,663613298",
    "settings": {
     "timerActive": true,
@@ -37,8 +37,8 @@
     "matchDurationSeconds": 100,
     "pauseBudgetSeconds": 900
    },
-   "date": "2026-12-15",
-   "notes": "Fixes the magenta countdown and START (font shader was missing). Dor's Sunset Cove, rules 7."
+   "date": "2026-12-19",
+   "notes": "Own background music (lobby track stops at load) and a pause screen: CONTINUE, or GIVE UP through the platform confirm. Rules 7, no gameplay change."
   },
   {
    "key": "nebularush",
@@ -159,7 +159,7 @@
    "key": "floppydunk",
    "title": "Sky Swish",
    "poster": "sky-swish.jpg",
-   "version": "v4",
+   "version": "v5",
    "seed": "2728,10647",
    "settings": {
     "timerActive": true,
@@ -172,7 +172,7 @@
     "runTelemetry": true
    },
    "date": "2026-12-17",
-   "notes": "fd11: you start with one ball and no shield, and earn them over time (two balls and one shield at most), less often as the run goes on. A clean streak pays 2, then 4 from the 3rd in a row, 6 from the 10th, 8 from the 20th, 10 from the 40th. Same build and settings as on staging."
+   "notes": "v5: street music (block-party funk loop). fd11: you start with one ball and no shield, and earn them over time (two balls and one shield at most), less often as the run goes on. A clean streak pays 2, then 4 from the 3rd in a row, 6 from the 10th, 8 from the 20th, 10 from the 40th. Same build and settings as on staging."
   },
   {
    "key": "thronerock",
