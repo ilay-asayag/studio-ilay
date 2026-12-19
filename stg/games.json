@@ -4,7 +4,7 @@
    "key": "popndrop",
    "title": "Pop n Drop",
    "poster": "pop-n-drop.jpg",
-   "version": "v2",
+   "version": "v3",
    "seed": "32676,123135,1245715544,1930460401,1308530913",
    "settings": {
     "timerActive": true,
@@ -17,8 +17,8 @@
     "matchDurationSeconds": 150,
     "pauseBudgetSeconds": 900
    },
-   "date": "2026-12-17",
-   "notes": "Rules 3: 13 balls across, high bounces that stay under the wall, drops that follow the side you hit, ice ball (6 s with the clock and the wall at half speed, up to 3 per run) that freezes the balls one by one. No aim highlight. Same ball art as v1, larger. Classic tier, 2:00 round; timer 150 s."
+   "date": "2026-12-19",
+   "notes": "Light background music (a 55 s loop under the effects; the lobby track stops at load; pauses on the pause screen; follows the app music switch). Give Up on the pause popup now ends the match with one final score. Same rules 3, seeds and effects as v2."
   },
   {
    "key": "fruitblade",
