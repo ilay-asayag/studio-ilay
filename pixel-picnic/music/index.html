@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Picnic - Lucky Lounge adaptive music</title>
+<style>
+  :root { --bg:#fbf4e6; --card:#fffaf0; --line:#ead9bf; --text:#3b2a1e; --mute:#8a6f58; --accent:#e0603f; }
+  * { box-sizing:border-box; min-width:0; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:980px; margin:0 auto; padding:28px 18px 60px; }
+  h1 { font-size:26px; margin:0 0 6px; } h2 { font-size:19px; margin:30px 0 10px; }
+  p { color:var(--mute); margin:6px 0 12px; } a { color:#b4472c; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:10px; }
+  .card.playing { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; }
+  .row { display:flex; flex-wrap:wrap; gap:6px; }
+  button { font:inherit; font-size:15px; color:var(--text); background:#fff; border:1px solid var(--line); border-radius:10px; padding:9px 13px; min-height:44px; cursor:pointer; }
+  button:disabled { opacity:.4; cursor:default; } button:focus-visible { outline:3px solid var(--text); outline-offset:2px; }
+  button.play { background:var(--accent); color:#fff; font-weight:700; border:0; min-width:96px; }
+  button.st.on { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; }
+  .label { font-size:12px; color:var(--mute); text-transform:uppercase; letter-spacing:.06em; margin-top:4px; }
+  .meter { display:grid; grid-template-columns:70px 1fr 40px; gap:6px 8px; align-items:center; font-size:13px; color:var(--mute); }
+  .bar { height:8px; background:var(--line); border-radius:4px; overflow:hidden; } .bar i { display:block; height:100%; width:0; background:var(--accent); }
+  .clock { font-size:13px; color:var(--mute); font-variant-numeric:tabular-nums; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; font-variant-numeric:tabular-nums; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; } th { color:var(--mute); font-weight:600; }
+  .scroll { overflow-x:auto; }
+  .note { font-size:13.5px; color:var(--mute); border-left:3px solid var(--line); padding:4px 10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pixel Picnic: Lucky Lounge, adaptive</h1>
+  <p>The disco-lounge track (C major, 104 BPM) as Pixel Picnic's music, reacting to the picnic. Tap Play, then the states and the sounds. The buttons drive the game's real clips with the same rules the game uses: changes wait for the next bar line and fade over a bar, the groove is four 4-bar phrases in a shuffled order, and every tonal sound is a note of the key.</p>
+  <p class="meta">Phone speaker or earbuds at low volume is the real test. The game build with this music: <a href="../">../</a> (when deployed).</p>
+
+  <div class="card" id="card">
+    <div class="row"><button class="play" id="play">Play</button></div>
+    <div class="label">Game state</div>
+    <div class="row">
+      <button class="st" data-st="groove">Groove</button>
+      <button class="st" data-st="tension">Spots nearly full</button>
+      <button class="st" data-st="fever">Ant frenzy</button>
+      <button class="st" data-st="slow">Quiet (slower)</button>
+      <button class="st" data-st="results">Results</button>
+    </div>
+    <div class="label">Sounds</div>
+    <div class="row">
+      <button class="cue" data-cue="chain">Clean streak (6 boxes)</button>
+      <button class="cue" data-cue="box">Box, streak broken</button>
+      <button class="cue" data-cue="clear">Picnic cleared</button>
+      <button class="cue" data-cue="finish">Finish cue</button>
+    </div>
+    <div class="meter">
+      <span>Groove</span><span class="bar"><i id="m0"></i></span><span id="v0">-</span>
+      <span>Tension</span><span class="bar"><i id="m1"></i></span><span id="v1">-</span>
+      <span>Fever</span><span class="bar"><i id="m2"></i></span><span id="v2">-</span>
+    </div>
+    <div class="clock" id="clk">Stopped</div>
+  </div>
+
+  <h2>What each game state does</h2>
+  <div class="scroll"><table>
+    <tr><th>State</th><th>Game signal</th><th>Music</th></tr>
+    <tr><td>Groove</td><td>The match, and the app's start screen</td><td>Groove phrases 1 to 4 in a new order each round of four, never the same phrase twice in a row.</td></tr>
+    <tr><td>Spots nearly full</td><td>One spot or none free (off again when three are free), or the last 30 s of a timed round</td><td>Adds the tension layer from the next bar line: shaker, a tremolo vibraphone arpeggio, a glockenspiel run.</td></tr>
+    <tr><td>Ant frenzy</td><td>The golden crumb (three ants at a time), held at least two bars</td><td>Adds tension and fever from the next beat (disco bass, string stabs, claps, bells) and lifts the bed one semitone (about 6% faster). The music dips about 4 dB under the crumb's run.</td></tr>
+    <tr><td>Quiet</td><td>No ant walking for 1.5 s after the first pick (every colony waiting, or the player thinking)</td><td>The whole bed glides two semitones down (about 11% slower) and 3 dB quieter over 0.3 s, and back as soon as ants walk again.</td></tr>
+    <tr><td>Results</td><td>The results card</td><td>Groove alone at 70%, and one neutral finish cue for every result.</td></tr>
+    <tr><td>Pause</td><td>The pause screen or an app interruption</td><td>Fades out in 0.25 s and stops; on resume it starts the phrase it was in again.</td></tr>
+  </table></div>
+
+  <h2>Sounds in the key</h2>
+  <p>Every tonal sound is on C major pentatonic (C D E G A), so it cannot clash with the chords, and it moves with the music when the frenzy lifts it or the quiet state drops it. The box chime is a glass bell that climbs one step per clean box in a row, from C5 up to the octave; a box that breaks the streak plays the root again. The golden crumb run and the "picnic cleared" fanfare land on G, the fifth. The end of every match, won or not, plays the same soft finish cue (G then C), because in a cash skill game a loss must never sound like a win.</p>
+
+  <h2>Loudness</h2>
+  <div class="scroll"><table id="loud"></table></div>
+  <p class="note">At game volume (loudest 50 ms): box chime −13.8 dB on a clean box and −16.5 dB when the streak breaks, golden crumb −17.1 dB, finish cue −15.5 dB, fanfare −15.8 dB. The music bed (median 50 ms) is −22.3 dB for the groove and −20.9 dB for the full stack, so the chime sits about 8 dB over the music, inside the 6 to 10 dB target.</p>
+  <p class="note">Nobody has listened to this in the game yet, and it is not yet checked on a phone. The numbers are measured; the feel is for you to judge.</p>
+</main>
+<script>
+{
+const SR = 44100, LEVEL = 0.4, RESULTS_LEVEL = 0.7, DUCK = 0.63, SLOW_GAIN = 0.708, PENT = [0, 2, 4, 7, 9];
+const VOL = { box: 0.75, boxRoot: 0.55, clean: 0.45, frenzy: 0.85, win: 0.9, finish: 0.7 };
+let ctx = null, eng = null, LV = null; const cache = {};
+const stepSemis = s => { const o = Math.floor(s / 5); return PENT[s - 5 * o] + 12 * o; };
+async function getCtx() { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state !== 'running') await ctx.resume(); return ctx; }
+function load(url) { if (!cache[url]) cache[url] = fetch(url).then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => ctx.decodeAudioData(b, ok, no))); return cache[url]; }
+async function loadAll() {
+  const g = await Promise.all([0, 1, 2, 3].map(i => load('clips/groove' + i + '.flac')));
+  const [t, f] = await Promise.all([load('clips/tension.flac'), load('clips/fever.flac')]);
+  const fx = {}; for (const n of ['box', 'clean', 'frenzy', 'win', 'finish']) fx[n] = await load('fx/' + n + '.wav');
+  return { grooves: g, layers: [null, t, f], fx };
+}
+class Bag { constructor() { this.o = [0, 1, 2, 3]; this.at = 4; this.last = -1; }
+  next() { if (this.at >= 4) { for (let i = 3; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [this.o[i], this.o[j]] = [this.o[j], this.o[i]]; } if (this.o[0] === this.last) [this.o[0], this.o[3]] = [this.o[3], this.o[0]]; this.at = 0; } return this.last = this.o[this.at++]; } }
+class Engine {
+  constructor(clips) {
+    this.clips = clips; this.P = LV.phrase_samples; this.bar = this.P / 4; this.beat = this.P / 16;
+    this.master = ctx.createGain(); this.master.gain.value = 0; this.master.connect(ctx.destination);
+    this.lg = [0, 1, 2].map(() => { const g = ctx.createGain(); g.gain.value = 0; g.connect(this.master); return g; });
+    this.gain = [1, 0, 0]; this.from = [1, 0, 0]; this.to = [1, 0, 0]; this.at = [0, 0, 0]; this.len = [0, 0, 0];
+    this.st = { tension: false, fever: false, slow: false, results: false };
+    this.semis = 0; this.semisT = 0; this.sg = 1; this.sgT = 1; this.fade = 0; this.duck = 1; this.duckHold = 0;
+    this.bag = new Bag(); this.srcs = []; this.streak = 0;
+    this.done = 0; this.queued = false; this.cur = this.bag.next();
+    const now = ctx.currentTime; this.pos = -0.1 * SR; this.lastT = now; this.lastW = performance.now();
+    this.schedule(this.cur, now + 0.1);
+    this.timer = setInterval(() => this.tick(), 20);
+  }
+  get pitch() { return Math.pow(2, this.semis / 12); }
+  clock() { return this.done * this.P + Math.max(0, this.pos); }
+  schedule(phrase, t) {
+    [this.clips.grooves[phrase], this.clips.layers[1], this.clips.layers[2]].forEach((b, l) => { const s = ctx.createBufferSource(); s.buffer = b; s.playbackRate.value = this.pitch; s.connect(this.lg[l]); s.start(t); s.onended = () => { this.srcs = this.srcs.filter(x => x !== s); }; this.srcs.push(s); });
+  }
+  mix() { const s = this.st; if (s.results) return { g: [1, 0, 0], semis: 0, gain: 1 };
+    return { g: [1, s.tension || s.fever ? 1 : 0, s.fever ? 1 : 0], semis: (s.fever ? 1 : 0) + (s.slow ? -2 : 0), gain: s.slow ? SLOW_GAIN : 1 }; }
+  apply(feverIn) {
+    const m = this.mix(), clock = this.clock();
+    for (let l = 0; l < 3; l++) { if (m.g[l] === this.to[l]) continue; this.from[l] = this.gain[l]; this.to[l] = m.g[l];
+      const fast = feverIn && l > 0, q = fast ? this.beat : this.bar; this.at[l] = Math.ceil(clock / q) * q; this.len[l] = fast ? this.bar / 2 : this.bar; }
+    this.semisT = m.semis; this.sgT = m.gain;
+  }
+  set(k, v) { const feverIn = k === 'fever' && v && !this.st.fever; this.st[k] = v; if (k !== 'results' && v) this.st.results = false; this.apply(feverIn); }
+  tick() {
+    const nowW = performance.now(), dt = Math.min(0.1, (nowW - this.lastW) / 1000); this.lastW = nowW;
+    this.fade = this.stopping ? Math.max(0, this.fade - dt / 0.25) : Math.min(1, this.fade + dt / 0.5);
+    if (this.duckHold > 0) { this.duckHold -= dt; this.duck = Math.max(DUCK, this.duck - dt * (1 - DUCK) / 0.02); } else this.duck = Math.min(1, this.duck + dt * (1 - DUCK) / 0.5);
+    this.sg += Math.sign(this.sgT - this.sg) * Math.min(Math.abs(this.sgT - this.sg), dt * (1 - SLOW_GAIN) / 0.3);
+    const now = ctx.currentTime, rate = SR * this.pitch;
+    if (now > this.lastT) this.pos += (now - this.lastT) * rate; this.lastT = now;
+    if (this.queued && now >= this.nextT) { this.pos = (now - this.nextT) * rate; this.done++; this.cur = this.next; this.queued = false; }
+    const remain = (this.P - this.pos) / rate;
+    if (!this.queued && remain < 0.3) { this.next = this.bag.next(); this.nextT = now + Math.max(0, remain); this.queued = true; this.schedule(this.next, this.nextT); }
+    else if (!this.queued) { const d = this.semisT - this.semis; this.semis += Math.sign(d) * Math.min(Math.abs(d), dt * 2 / 0.3); }
+    const clock = this.clock(), p = this.pitch;
+    for (let l = 0; l < 3; l++) { const k = this.len[l] <= 0 ? (clock >= this.at[l] ? 1 : 0) : Math.min(1, Math.max(0, (clock - this.at[l]) / this.len[l]));
+      this.gain[l] = this.from[l] + (this.to[l] - this.from[l]) * k; this.lg[l].gain.setTargetAtTime(this.gain[l], now, 0.01); }
+    for (const s of this.srcs) s.playbackRate.setTargetAtTime(p, now, 0.005);
+    this.master.gain.setTargetAtTime(LEVEL * this.fade * this.duck * this.sg * (this.st.results ? RESULTS_LEVEL : 1), now, 0.005);
+    if (this.stopping && this.fade <= 0) this.dispose();
+    draw();
+  }
+  // a tonal sound, moved by semitones over the note it was made on, plus the music's lift or drop (as PixelPicnicAudio.PlayInKey)
+  fx(name, vol, semis) {
+    const shift = (semis || 0) + Math.round(this.semisT);
+    if (vol >= 0.6 && (name === 'frenzy' || name === 'win')) this.duckHold = 0.22;
+    const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = this.clips.fx[name]; s.playbackRate.value = Math.pow(2, shift / 12); g.gain.value = vol; s.connect(g); g.connect(ctx.destination); s.start();
+  }
+  stop() { this.stopping = true; }
+  dispose() { clearInterval(this.timer); for (const s of this.srcs) try { s.stop(); } catch (e) {} this.master.disconnect(); if (eng === this) eng = null; draw(); }
+}
+function draw() {
+  const on = eng && !eng.stopping, c = document.getElementById('card');
+  c.classList.toggle('playing', !!on);
+  document.getElementById('play').textContent = on ? 'Stop' : 'Play';
+  c.querySelectorAll('.st').forEach(b => { const k = b.dataset.st; b.classList.toggle('on', !!on && (k === 'groove' ? !eng.st.tension && !eng.st.fever && !eng.st.slow && !eng.st.results : eng.st[k])); });
+  c.querySelectorAll('.st,.cue').forEach(b => b.disabled = !on);
+  for (let l = 0; l < 3; l++) { document.getElementById('m' + l).style.width = on ? (eng.gain[l] * 100).toFixed(0) + '%' : '0'; document.getElementById('v' + l).textContent = on ? eng.gain[l].toFixed(2) : '-'; }
+  const clk = document.getElementById('clk');
+  if (on) { const bar = Math.floor(Math.max(0, eng.pos) / eng.bar) + 1; clk.textContent = `Phrase ${eng.cur + 1} of 4 · bar ${Math.min(4, bar)} · pitch ${eng.semis >= 0 ? '+' : ''}${eng.semis.toFixed(2)} st · clean streak ${eng.streak}`; }
+  else clk.textContent = 'Stopped';
+}
+async function onClick(e) {
+  const b = e.target.closest('button'); if (!b) return; await getCtx();
+  if (b.id === 'play') { if (eng && !eng.stopping) { eng.stop(); return; } if (eng) eng.dispose(); b.textContent = 'Loading'; eng = new Engine(await loadAll()); draw(); return; }
+  if (!eng) return;
+  if (b.classList.contains('st')) {
+    const k = b.dataset.st;
+    if (k === 'groove') { for (const s of ['tension', 'fever', 'slow', 'results']) eng.st[s] = false; eng.apply(false); }
+    else if (k === 'results') { const on = !eng.st.results; eng.set('results', on); if (on) { eng.st.tension = eng.st.fever = eng.st.slow = false; eng.apply(false); eng.fx('finish', VOL.finish, 0); } }
+    else { const on = !eng.st[k]; eng.set(k, on); if (k === 'fever' && on) eng.fx('frenzy', VOL.frenzy, 0); }
+    draw(); return;
+  }
+  const cue = b.dataset.cue;
+  if (cue === 'chain') { for (let i = 0; i < 6; i++) setTimeout(() => { if (!eng) return; eng.streak = i + 1; eng.fx('box', VOL.box, stepSemis(Math.min(5, i))); if (i >= 1) eng.fx('clean', VOL.clean, 0); }, i * 650); }
+  if (cue === 'box') { eng.streak = 0; eng.fx('box', VOL.boxRoot, 0); }
+  if (cue === 'clear') eng.fx('win', VOL.win, 0);
+  if (cue === 'finish') eng.fx('finish', VOL.finish, 0);
+  draw();
+}
+function loudTable() {
+  const c = LV.clips, s = LV.stack, f = v => v.toFixed(1);
+  const l = [0, 1, 2, 3].map(i => c['groove' + i][0]), p = [0, 1, 2, 3].map(i => c['groove' + i][1]);
+  document.getElementById('loud').innerHTML = '<tr><th>Clip</th><th>LUFS</th><th>True peak (dBTP)</th></tr>' +
+    `<tr><td>Groove phrases 1 to 4</td><td>${f(Math.min(...l))} to ${f(Math.max(...l))}</td><td>${f(Math.max(...p))}</td></tr>` +
+    `<tr><td>Tension layer</td><td>${f(c.tension[0])}</td><td>${f(c.tension[1])}</td></tr>` +
+    `<tr><td>Fever layer</td><td>${f(c.fever[0])}</td><td>${f(c.fever[1])}</td></tr>` +
+    `<tr><td>Groove and tension</td><td>${f(s.groove_tension[0])}</td><td>${f(s.groove_tension[1])}</td></tr>` +
+    `<tr><td>All three</td><td>${f(s.all[0])}</td><td>${f(s.all[1])}</td></tr>` +
+    `<tr><td>In the game at 0.4 (groove / all three)</td><td>${f(s.groove[0] - 8)} / ${f(s.all[0] - 8)}</td><td>${f(s.all[1] - 8)}</td></tr>`;
+}
+fetch('levels.json').then(r => r.json()).then(j => { LV = j; loudTable(); draw(); });
+document.addEventListener('click', onClick);
+}
+</script>
+</body>
+</html>

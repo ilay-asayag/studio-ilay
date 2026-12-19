@@ -1,0 +1,53 @@
+{
+ "name": "Lucky Lounge",
+ "key": "C major",
+ "bpm": 103.999,
+ "bar_s": 2.30772,
+ "phrase_samples": 407082,
+ "tail_samples": 3528,
+ "source": "C1",
+ "first_bar": 4,
+ "beat0_s": 2.3125,
+ "clips": {
+  "groove0": [
+   -16.0,
+   -1.6
+  ],
+  "groove1": [
+   -15.9,
+   -1.6
+  ],
+  "groove2": [
+   -16.1,
+   -1.6
+  ],
+  "groove3": [
+   -16.1,
+   -1.6
+  ],
+  "tension": [
+   -21.0,
+   -4.2
+  ],
+  "fever": [
+   -20.0,
+   -2.8
+  ]
+ },
+ "stack": {
+  "groove": [
+   -16.0,
+   -1.6
+  ],
+  "groove_tension": [
+   -14.8,
+   -0.0
+  ],
+  "all": [
+   -14.0,
+   1.2
+  ]
+ },
+ "ogg_bytes": 756970,
+ "seconds_total": 55.87
+}
