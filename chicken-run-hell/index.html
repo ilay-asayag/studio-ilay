@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Chicken Run: Hell Fire (test page)</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;touch-action:none;background:radial-gradient(ellipse at 50% 110%,#5a1406 0%,#1c0604 55%,#0b0202 100%);font-family:system-ui,sans-serif;color:#ffd9b0}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:28px}
+#side{display:none;width:300px;text-align:center}
+#side img{width:100%}
+#side p{font-size:14px;line-height:1.5;opacity:.85}
+#frame{height:100vh;height:100dvh;width:min(100vw,calc(100dvh * 0.4615));position:relative;background:#120403}
+#g{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+#again{position:absolute;left:50%;top:2.5%;transform:translateX(-50%);display:none;padding:14px 26px;border:0;border-radius:14px;font:800 18px system-ui;color:#3a0a02;background:linear-gradient(#ffd35a,#ff7a1a);box-shadow:0 4px 0 #8a2205,0 8px 24px #000a;cursor:pointer}
+@media (min-width:900px){#side{display:block}#frame{height:94vh;width:calc(94vh * 0.4615);border-radius:28px;overflow:hidden;box-shadow:0 0 0 6px #2a0b06,0 20px 60px #000c,0 0 80px #ff4a1c33}}
+</style></head>
+<body><div id="wrap">
+<div id="side"><img src="logo.png" alt="Chicken Run Hell Fire"><p>A look-only game mode for Chicken Run v2 (Guy's playtest build). Same rules, scoring and seeds, new world: lava river, burning logs, demon hot rods, the Inferno fire truck and the Hell Express.</p><p>Desktop: arrow keys or click. Phone: tap and swipe.</p></div>
+<div id="frame"><iframe id="g" allow="autoplay"></iframe><button id="again">PLAY AGAIN</button></div>
+</div>
+<script>
+// Plays the platform's side of the hosted lifecycle (pp-shim launcher mode): game.ready -> lifecycle.load -> lifecycle.start.
+// Every run gets a fresh random five-part seed with the staging Chicken Run settings.
+var g = document.getElementById('g'), again = document.getElementById('again'), st = {};
+function deliver(m){ g.contentWindow.postMessage({source:'pp-launcher', type:'deliver', payload: JSON.stringify(m)}, '*'); }
+function req(method, id, p){ deliver({v:1, kind:'request', method:method, id:id, payload: p == null ? null : JSON.stringify(p)}); }
+function part(){ return String(1000 + Math.floor(Math.random() * 9000)); }
+function snapshot(){
+  var launch = JSON.stringify({Seed:[part(),part(),part(),part(),part()], seedVersion:1, Version:1});
+  return {Tournament:{EntryFee:1, PrizePool:2, OpponentCount:1, TournamentId:'studio-hell-' + Date.now()}, LaunchConfig: launch,
+    Platform:{safeArea:{l:0,r:0,t:0.03,b:0.02}, sfx:true, music:true, haptics:true},
+    GameConfig:{settings: JSON.stringify({timerActive:true,timerValue:300,pauseBudgetSeconds:300,startCountdownSeconds:1.5,resumeCountdownSeconds:3,accruedScoreSubmittable:true,forfeitSubmitsZero:false,ftuePercentileMinScore:10,runTelemetry:false})}};
+}
+function start(){ st = {}; again.style.display = 'none'; g.src = 'game/index.html?r=' + Date.now(); }
+window.addEventListener('message', function(e){
+  var d = e.data; if (!d || d.source !== 'pp-shim' || d.type !== 'envelope') return;
+  var m; try { m = JSON.parse(d.payload); } catch (x) { return; }
+  if (m.kind === 'notification' && m.method === 'game.ready' && !st.loaded) { st.loaded = 1; req('lifecycle.load', 'L1', snapshot()); }
+  if (m.kind === 'response' && m.id === 'L1' && !m.error_code) req('lifecycle.start', 'S1', null);
+  if (m.kind === 'request' && m.id) deliver({v:1, kind:'response', id:m.id, payload:null});
+  if (m.method === 'score.settle' || m.method === 'score.final' || m.method === 'game.ended') setTimeout(function(){ again.style.display = 'block'; }, 2200);
+});
+again.onclick = start;
+start();
+</script></body></html>
