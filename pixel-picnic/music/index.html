@@ -32,15 +32,15 @@
 <main>
   <h1>Pixel Picnic: Lucky Lounge, adaptive</h1>
   <p>The disco-lounge track (C major, 104 BPM) as Pixel Picnic's music, reacting to the picnic. Tap Play, then the states and the sounds. The buttons drive the game's real clips with the same rules the game uses: changes wait for the next bar line and fade over a bar, the groove is four 4-bar phrases in a shuffled order, and every tonal sound is a note of the key.</p>
-  <p class="meta">Phone speaker or earbuds at low volume is the real test. The game build with this music: <a href="../">../</a> (when deployed).</p>
+  <p class="meta">Phone speaker or earbuds at low volume is the real test. Play it in the game: <a href="../">Pixel Picnic</a>.</p>
 
   <div class="card" id="card">
     <div class="row"><button class="play" id="play">Play</button></div>
     <div class="label">Game state</div>
     <div class="row">
       <button class="st" data-st="groove">Groove</button>
-      <button class="st" data-st="tension">Spots nearly full</button>
-      <button class="st" data-st="fever">Ant frenzy</button>
+      <button class="st" data-st="tension">Spots stalling</button>
+      <button class="st" data-st="fever">Streak x8</button>
       <button class="st" data-st="slow">Quiet (slower)</button>
       <button class="st" data-st="results">Results</button>
     </div>
@@ -63,15 +63,15 @@
   <div class="scroll"><table>
     <tr><th>State</th><th>Game signal</th><th>Music</th></tr>
     <tr><td>Groove</td><td>The match, and the app's start screen</td><td>Groove phrases 1 to 4 in a new order each round of four, never the same phrase twice in a row.</td></tr>
-    <tr><td>Spots nearly full</td><td>One spot or none free (off again when three are free), or the last 30 s of a timed round</td><td>Adds the tension layer from the next bar line: shaker, a tremolo vibraphone arpeggio, a glockenspiel run.</td></tr>
-    <tr><td>Ant frenzy</td><td>The golden crumb (three ants at a time), held at least two bars</td><td>Adds tension and fever from the next beat (disco bass, string stabs, claps, bells) and lifts the bed one semitone (about 6% faster). The music dips about 4 dB under the crumb's run.</td></tr>
+    <tr><td>Spots stalling</td><td>Half the spots or more stalled, a colony waiting with no matching pixel in reach (off again at one or none), or the last 30 s of a timed round. Measured on every level: about 12% of play for a careful player, about a third for a greedy one, more than half when a player is losing.</td><td>Adds the tension layer from the next bar line: shaker, a tremolo vibraphone arpeggio, a glockenspiel run.</td></tr>
+    <tr><td>Streak x8</td><td>The clean streak climbing to its top multiplier, x8: one phrase (four bars). Holding x8 does not keep it on, so it stays a rare, earned moment. The golden crumb's ant frenzy triggers it too (no shipped level has a crumb today).</td><td>Adds tension and fever from the next beat (disco bass, string stabs, claps, bells) and lifts the bed one semitone (about 6% faster). The music dips about 4 dB under the crumb's run.</td></tr>
     <tr><td>Quiet</td><td>No ant walking for 1.5 s after the first pick (every colony waiting, or the player thinking)</td><td>The whole bed glides two semitones down (about 11% slower) and 3 dB quieter over 0.3 s, and back as soon as ants walk again.</td></tr>
     <tr><td>Results</td><td>The results card</td><td>Groove alone at 70%, and one neutral finish cue for every result.</td></tr>
     <tr><td>Pause</td><td>The pause screen or an app interruption</td><td>Fades out in 0.25 s and stops; on resume it starts the phrase it was in again.</td></tr>
   </table></div>
 
   <h2>Sounds in the key</h2>
-  <p>Every tonal sound is on C major pentatonic (C D E G A), so it cannot clash with the chords, and it moves with the music when the frenzy lifts it or the quiet state drops it. The box chime is a glass bell that climbs one step per clean box in a row, from C5 up to the octave; a box that breaks the streak plays the root again. The golden crumb run and the "picnic cleared" fanfare land on G, the fifth. The end of every match, won or not, plays the same soft finish cue (G then C), because in a cash skill game a loss must never sound like a win.</p>
+  <p>Every tonal sound is on C major pentatonic (C D E G A), so it cannot clash with the chords, and it moves with the music when the x8 streak lifts it or the quiet state drops it. The box chime is a glass bell that climbs one step per clean box in a row, from C5 up to the octave; a box that breaks the streak plays the root again. The golden crumb run and the "picnic cleared" fanfare land on G, the fifth; the x8 chime lands on the octave, C6. The end of every match, won or not, plays the same soft finish cue (G then C), because in a cash skill game a loss must never sound like a win.</p>
 
   <h2>Loudness</h2>
   <div class="scroll"><table id="loud"></table></div>
@@ -169,7 +169,7 @@ async function onClick(e) {
     const k = b.dataset.st;
     if (k === 'groove') { for (const s of ['tension', 'fever', 'slow', 'results']) eng.st[s] = false; eng.apply(false); }
     else if (k === 'results') { const on = !eng.st.results; eng.set('results', on); if (on) { eng.st.tension = eng.st.fever = eng.st.slow = false; eng.apply(false); eng.fx('finish', VOL.finish, 0); } }
-    else { const on = !eng.st[k]; eng.set(k, on); if (k === 'fever' && on) eng.fx('frenzy', VOL.frenzy, 0); }
+    else { const on = !eng.st[k]; eng.set(k, on); if (k === 'fever' && on) { eng.fx('box', VOL.box, stepSemis(5)); eng.fx('clean', VOL.clean, 0); } }
     draw(); return;
   }
   const cue = b.dataset.cue;
