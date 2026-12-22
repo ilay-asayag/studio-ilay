@@ -2,9 +2,9 @@
  "games": [
   {
    "key": "popndrop",
-   "title": "Pop n Drop",
+   "title": "Mega Pop",
    "poster": "pop-n-drop.jpg",
-   "version": "v3",
+   "version": "v4",
    "seed": "32676,123135,1245715544,1930460401,1308530913",
    "settings": {
     "timerActive": true,
@@ -17,8 +17,8 @@
     "matchDurationSeconds": 150,
     "pauseBudgetSeconds": 900
    },
-   "date": "2026-12-19",
-   "notes": "Light background music (a 55 s loop under the effects; the lobby track stops at load; pauses on the pause screen; follows the app music switch). Give Up on the pause popup now ends the match with one final score. Same rules 3, seeds and effects as v2."
+   "date": "2026-12-22",
+   "notes": "New name and logo: Pop n Drop is now Mega Pop. Adaptive music (Pixel Jackpot). Same rules 3, seeds, scoring and effects as v3."
   },
   {
    "key": "fruitblade",
