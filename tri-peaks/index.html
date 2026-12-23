@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no, viewport-fit=cover">
-<title>TriPeaks Smash</title>
+<title>TriPeaks</title>
 <style>html,body{margin:0;height:100%;background:#05010d;overflow:hidden;touch-action:none}
 #unity-canvas{display:block;margin:0 auto;height:100vh;height:100dvh;width:min(100vw,calc(100dvh * 0.5625));background:#0a0420;outline:none}</style>
 </head><body>
+<script>/* Smash opens first; ?skin=casual opens the Throne look */(function(){var u=new URL(location.href);if(!u.searchParams.get('skin')){u.searchParams.set('skin','smash');history.replaceState(null,'',u);}})();</script>
 <canvas id="unity-canvas" tabindex="-1"></canvas>
-<script src="Build/StandaloneWeb-smash.loader.js?v=08cc59d"></script>
+<script src="Build/StandaloneWeb.loader.js?v=13f573e"></script>
 <script>
 createUnityInstance(document.querySelector('#unity-canvas'), {
-  dataUrl: 'Build/StandaloneWeb-smash.data.unityweb?v=08cc59d', frameworkUrl: 'Build/StandaloneWeb-smash.framework.js.unityweb?v=08cc59d', codeUrl: 'Build/StandaloneWeb-smash.wasm.unityweb?v=08cc59d',
-  streamingAssetsUrl: 'StreamingAssets', companyName: 'PlayPerfect', productName: 'TriPeaks Smash', productVersion: '1.0'
+  dataUrl: 'Build/StandaloneWeb.data.unityweb?v=13f573e', frameworkUrl: 'Build/StandaloneWeb.framework.js.unityweb?v=13f573e', codeUrl: 'Build/StandaloneWeb.wasm.unityweb?v=13f573e',
+  streamingAssetsUrl: 'StreamingAssets', companyName: 'PlayPerfect', productName: 'TriPeaks Throne Casual', productVersion: '1.0'
 }).catch(function (m) { console.error(m); });
 </script></body></html>
