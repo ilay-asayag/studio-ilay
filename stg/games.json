@@ -22,9 +22,9 @@
   },
   {
    "key": "fruitblade",
-   "title": "Fruit Blade",
-   "poster": "fruit-blade.jpg",
-   "version": "v5",
+   "title": "Sashimi Master",
+   "poster": "sashimi-master.jpg",
+   "version": "v6",
    "seed": "0,404656220,480697592,407130548,663613298",
    "settings": {
     "timerActive": true,
@@ -37,8 +37,8 @@
     "matchDurationSeconds": 100,
     "pauseBudgetSeconds": 900
    },
-   "date": "2026-12-19",
-   "notes": "Own background music (lobby track stops at load) and a pause screen: CONTINUE, or GIVE UP through the platform confirm. Rules 7, no gameplay change."
+   "date": "2026-12-24",
+   "notes": "Performance: pops keep one font size, specials load with the look, so no font texture rebuilds mid-match. Roll halves hang on screen for the second cut, the big tuna needs full strokes, a red danger look and a blast on the blowfish, a slash burst on every cut, a bigger bomb, distinct haptics, new pufferfish colours. Rules 13."
   },
   {
    "key": "nebularush",
