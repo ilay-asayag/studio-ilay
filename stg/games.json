@@ -24,7 +24,7 @@
    "key": "fruitblade",
    "title": "Fruit Blade",
    "poster": "fruit-blade.jpg",
-   "version": "v4",
+   "version": "v5",
    "seed": "0,404656220,480697592,407130548,663613298",
    "settings": {
     "timerActive": true,
