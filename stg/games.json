@@ -24,7 +24,7 @@
    "key": "fruitblade",
    "title": "Sashimi Master",
    "poster": "sashimi-master.jpg",
-   "version": "v7",
+   "version": "v8",
    "seed": "0,404656220,480697592,407130548,663613298",
    "settings": {
     "timerActive": true,
@@ -38,7 +38,7 @@
     "pauseBudgetSeconds": 900
    },
    "date": "2026-12-27",
-   "notes": "Guy's final Sashimi: a live combo count at the blade, the bomb cooks before it blows, a longer freeze with an extra sushi group, a warning triangle before bombs and blowfish, sushi bursts, no swordfish, no lives. Rules 27."
+   "notes": "Guy's final Sashimi: a live combo count at the blade, the bomb cooks before it blows, a longer freeze with an extra sushi group, a warning triangle before bombs and blowfish, sushi bursts, no swordfish, no lives. A cut blowfish now costs 10 points, as its sign says (99 before). Rules 28."
   },
   {
    "key": "nebularush",
