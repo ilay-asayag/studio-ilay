@@ -4,7 +4,7 @@
    "key": "popndrop",
    "title": "Mega Pop",
    "poster": "pop-n-drop.jpg",
-   "version": "v4",
+   "version": "v5",
    "seed": "32676,123135,1245715544,1930460401,1308530913",
    "settings": {
     "timerActive": true,
