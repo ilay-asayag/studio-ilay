@@ -691,6 +691,25 @@
    "seed": "3047,13611,108363,29799,55141"
   },
   {
+   "key": "horderush",
+   "title": "Horde Rush",
+   "poster": "stg/horderush.jpg",
+   "version": "v1",
+   "settings": {
+    "timerActive": true,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3,
+    "accruedScoreSubmittable": false,
+    "forfeitSubmitsZero": false,
+    "runTelemetry": true,
+    "timerValue": 150,
+    "pauseBudgetSeconds": 900
+   },
+   "date": "2026-12-29",
+   "notes": "New: lead a squad through a ruined city, shoot the gates to grow it, survive the night and beat the Giant.",
+   "seed": "2,906075,497445,665669,156323"
+  },
+  {
    "key": "chickenRunHell",
    "title": "Crazy Cross Hell Fire",
    "poster": "stg/chickenRunHell.jpg",
