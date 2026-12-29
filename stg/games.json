@@ -694,7 +694,7 @@
    "key": "horderush",
    "title": "Horde Rush",
    "poster": "stg/horderush.jpg",
-   "version": "v1",
+   "version": "v2",
    "settings": {
     "timerActive": true,
     "startCountdownSeconds": 15,
@@ -702,11 +702,11 @@
     "accruedScoreSubmittable": false,
     "forfeitSubmitsZero": false,
     "runTelemetry": true,
-    "timerValue": 150,
+    "timerValue": 200,
     "pauseBudgetSeconds": 900
    },
    "date": "2026-12-29",
-   "notes": "New: lead a squad through a ruined city, shoot the gates to grow it, survive the night and beat the Giant.",
+   "notes": "Rules 3: guns, chests and meteors, up to hundreds of fighters, steel gates with painted numbers. Zombies attack as a herd, not in one line.",
    "seed": "2,906075,497445,665669,156323"
   },
   {
