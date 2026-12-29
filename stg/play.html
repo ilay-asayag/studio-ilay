@@ -50,7 +50,7 @@ fetch('games.json', { cache: 'no-store' }).then(r => r.json()).then(all => {
     if (m.kind === 'notification') {
       if (m.method === 'game.ready' && !ready) { ready = true;
         request('lifecycle.load', { tournament: { entryFee: 0, prizePool: 0, opponentCount: 1, tournamentId: 'studio-preview' },
-          launchConfig: seed ? JSON.stringify({ Seed: seed.split(','), Version: 1 }) : '',
+          launchConfig: G.launch && !Q.get('seed') ? JSON.stringify(G.launch) : seed ? JSON.stringify({ Seed: seed.split(','), Version: 1 }) : '',
           platform: { locale: 'en', sfx: true, music: true, haptics: true, env: 'dev' }, gameConfig: { settings } }); }
       else if (m.method === 'game.match-started') { if (hostTimer > 0) timer = setTimeout(endQuery, hostTimer * 1000); }
       else if (m.method === 'score.final') { finalScore = scoreOf(m.payload); clearTimeout(timer); setTimeout(endQuery, 300); }

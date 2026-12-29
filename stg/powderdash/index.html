@@ -50,6 +50,91 @@
 <!-- Touch input timing: 'defer' re-dispatches touches at the start of the next frame; 'direct' changes nothing. -->
 <script src="TemplateData/pp-input.js"></script>
 <script src="TemplateData/pp-shim.js"></script>
+<!-- Staging measurement: the app only receives page warnings and errors, so the game's frame pacing summary (one line
+     every ~15 s, written with console.log) is passed to the app log here. The last line is also kept for the next launch. -->
+<script>
+(function () {
+    var KEY = 'pd.pacing.last', shim = window.PlayPerfectShim, log = console.log;
+    if (!shim || !shim.hostLog) return;
+    try {
+        var last = localStorage.getItem(KEY);
+        if (last) { localStorage.removeItem(KEY); shim.hostLog('info', 'last line of the previous session: ' + last); }
+    } catch (e) { }
+    console.log = function (first) {
+        try {
+            var s = String(first);
+            if (s.indexOf('[PowderDash][pacing]') >= 0) {
+                s = s.split('\n')[0].slice(0, 800);
+                shim.hostLog('info', s);
+                localStorage.setItem(KEY, s);
+            }
+        } catch (e) { }
+        return log.apply(console, arguments);
+    };
+})();
+</script>
+<!-- Edge smoothing. Roofs, trees, lanterns and ice are all hard edges, and without it every one of them crawls as the course
+     moves. Unity asks for a canvas without it whatever the template says, so the request is changed here. -->
+<script>
+(function () {
+    var open = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, attributes) {
+        if (/^webgl/.test(type)) attributes = Object.assign({}, attributes, { antialias: true });
+        return open.call(this, type, attributes);
+    };
+})();
+</script>
+<!-- Resolution follows the phone. It starts at the template's 2x. If the run cannot hold its pace there, the canvas goes down
+     a step, and comes back if that did not help (a phone in low power mode is capped at 30 whatever the game does). -->
+<script>
+(function () {
+    var STEPS = [2, 1.7, 1.45], KEY = 'pd.resolution', SECONDS = 2.5, SLOW = 53;
+    var module, running = false, step = 0, before = 0, settled = false, slow = 0, frames = 0, since = 0, last = 0;
+    // A step down is remembered for a day, so the next runs start at a size this phone can hold.
+    try { var saved = (localStorage.getItem(KEY) || '').split(':'); if (Date.now() - saved[1] < 864e5 && STEPS[+saved[0]]) step = +saved[0]; } catch (e) { }
+    function apply(next, why) {
+        step = next;
+        if (module) module.devicePixelRatio = Math.min(window.devicePixelRatio || 1, STEPS[step]);
+        try { localStorage.setItem(KEY, step + ':' + Date.now()); } catch (e) { }
+        if (why) console.log('[PowderDash][pacing] resolution ' + STEPS[step] + 'x, ' + why);
+    }
+    function judge(fps) {
+        if (before) {
+            // First full window after a step down: keep it only if it paid off.
+            if (fps < before * 1.07) { settled = true; apply(step - 1, 'back, no gain at ' + fps.toFixed(0) + ' fps'); }
+            before = 0; slow = 0;
+            return;
+        }
+        slow = fps < SLOW ? slow + 1 : 0;
+        if (slow < 2 || settled || step === STEPS.length - 1) return;
+        before = fps; apply(step + 1, 'was ' + fps.toFixed(0) + ' fps');
+        since = 0;
+    }
+    function tick(now) {
+        requestAnimationFrame(tick);
+        // A hidden page, a pause or the frames right after a change are not the game's pace.
+        if (!running || document.hidden || now - last > 250) { last = now; since = 0; return; }
+        last = now;
+        if (!since) { since = now + 400; frames = 0; return; }
+        if (now < since) return;
+        frames++;
+        if (now - since < SECONDS * 1000) return;
+        var fps = (frames - 1) * 1000 / (now - since);
+        since = now; frames = 1;
+        judge(fps);
+    }
+    var log = console.log;
+    console.log = function (first) {
+        if (typeof first === 'string' && first.indexOf('[PowderDash][pacing]') === 0) running = first.indexOf('"phase":"running"') > 0 || (running && first.indexOf('resolution') > 0);
+        return log.apply(console, arguments);
+    };
+    var shim = window.PlayPerfectShim, attach = shim && shim.setUnityInstance;
+    if (attach) shim.setUnityInstance = function (game) {
+        module = game.Module; apply(step); requestAnimationFrame(tick);
+        return attach.apply(shim, arguments);
+    };
+})();
+</script>
 <script src="Build/powderdash.loader.js"></script>
 <script>
     var canvas = document.querySelector("#unity-canvas");

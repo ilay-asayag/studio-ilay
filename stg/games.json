@@ -1,11 +1,87 @@
 {
  "games": [
   {
+   "key": "floppydunk",
+   "title": "Sky Swish",
+   "poster": "stg/floppydunk.jpg",
+   "version": "v6",
+   "settings": {
+    "timerActive": true,
+    "timerValue": 720,
+    "pauseBudgetSeconds": 420,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3,
+    "accruedScoreSubmittable": false,
+    "forfeitSubmitsZero": false,
+    "runTelemetry": true
+   },
+   "date": "2026-12-28",
+   "notes": "Fits every phone and iPad. Street music, you start with one ball and earn more.",
+   "seed": "2728,10647"
+  },
+  {
+   "key": "fruitblade",
+   "title": "Sashimi Master",
+   "poster": "stg/fruitblade.jpg",
+   "version": "v11",
+   "settings": {
+    "timerActive": true,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3,
+    "accruedScoreSubmittable": false,
+    "forfeitSubmitsZero": false,
+    "runTelemetry": true,
+    "timerValue": 100,
+    "pauseBudgetSeconds": 900,
+    "matchDurationSeconds": 100
+   },
+   "date": "2026-12-29",
+   "notes": "Rules 35: the seed picks easy, medium or hard (bombs and hang time). Medium plays exactly as before. Try ?seed=1,765008,281518,148118,51208 for easy and 3,... for hard.",
+   "seed": "2,765008,281518,148118,51208"
+  },
+  {
+   "key": "knifestorm",
+   "title": "Knife Storm",
+   "poster": "stg/knifestorm.jpg",
+   "version": "v13",
+   "settings": {
+    "timerActive": true,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3,
+    "accruedScoreSubmittable": false,
+    "forfeitSubmitsZero": false,
+    "runTelemetry": true,
+    "matchDurationSeconds": 0,
+    "pauseBudgetSeconds": 840
+   },
+   "date": "2026-12-28",
+   "notes": "Rules 9: Guy's five-wheel version, with V and X badges on the wheel icons.",
+   "seed": "690386,512700,406151,201335,637441"
+  },
+  {
+   "key": "nebularush",
+   "title": "Nebula Rush",
+   "poster": "stg/nebularush.jpg",
+   "version": "v8",
+   "settings": {
+    "timerActive": true,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3,
+    "accruedScoreSubmittable": false,
+    "forfeitSubmitsZero": false,
+    "runTelemetry": true,
+    "timerValue": 600,
+    "pauseBudgetSeconds": 840
+   },
+   "date": "2026-12-29",
+   "notes": "Rules 7: Guy's final version, new bosses and stacking boosters, clearer texts, VICTORY! card.",
+   "seed": "600233,330021,484867,939975,796807"
+  },
+  {
    "key": "popndrop",
    "title": "Mega Pop",
-   "poster": "pop-n-drop.jpg",
+   "poster": "stg/popndrop.jpg",
    "version": "v5",
-   "seed": "32676,123135,1245715544,1930460401,1308530913",
    "settings": {
     "timerActive": true,
     "startCountdownSeconds": 15,
@@ -17,15 +93,15 @@
     "matchDurationSeconds": 150,
     "pauseBudgetSeconds": 900
    },
-   "date": "2026-12-22",
-   "notes": "New name and logo: Pop n Drop is now Mega Pop. Adaptive music (Pixel Jackpot). Same rules 3, seeds, scoring and effects as v3."
+   "date": "2026-12-28",
+   "notes": "Fits every screen, larger score. Adaptive music.",
+   "seed": "32676,123135,1245715544,1930460401,1308530913"
   },
   {
-   "key": "fruitblade",
-   "title": "Sashimi Master",
-   "poster": "sashimi-master.jpg",
-   "version": "v10",
-   "seed": "0,404656220,480697592,407130548,663613298",
+   "key": "pixelpicnic",
+   "title": "Pixel Picnic",
+   "poster": "stg/pixelpicnic.jpg",
+   "version": "v11",
    "settings": {
     "timerActive": true,
     "startCountdownSeconds": 15,
@@ -33,19 +109,57 @@
     "accruedScoreSubmittable": false,
     "forfeitSubmitsZero": false,
     "runTelemetry": true,
-    "timerValue": 100,
-    "matchDurationSeconds": 100,
+    "timerValue": 470,
+    "pauseBudgetSeconds": 690
+   },
+   "date": "2026-12-28",
+   "notes": "Fits every phone and iPad. Shown boxes keep their colour, every level scores alike.",
+   "seed": "4,4,1,1,1"
+  },
+  {
+   "key": "powderdash",
+   "title": "Powder Dash",
+   "poster": "stg/powderdash.jpg",
+   "version": "v16",
+   "settings": {
+    "timerActive": true,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3,
+    "accruedScoreSubmittable": false,
+    "forfeitSubmitsZero": false,
+    "runTelemetry": true,
+    "matchDurationSeconds": 0,
+    "pauseBudgetSeconds": 840
+   },
+   "date": "2026-12-28",
+   "notes": "Rides come in a different order on every seed. Fits every phone and iPad.",
+   "seed": "3052,10971,107781"
+  },
+  {
+   "key": "ironpack",
+   "title": "Iron Pack",
+   "poster": "stg/ironpack.jpg",
+   "version": "v7",
+   "settings": {
+    "timerActive": true,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3,
+    "accruedScoreSubmittable": false,
+    "forfeitSubmitsZero": false,
+    "runTelemetry": true,
+    "timerValue": 190,
+    "matchDurationSeconds": 190,
     "pauseBudgetSeconds": 900
    },
    "date": "2026-12-28",
-   "notes": "Guy's final Sashimi: a live combo count at the blade, the bomb cooks before it blows, a longer freeze with an extra sushi group, a warning triangle before bombs and blowfish, sushi bursts, no swordfish, no lives. A cut blowfish now costs 10 points, as its sign says (99 before). The top bar fits every phone and iPad and stays put when the round ends, and the pause pop-up has END GAME. Rules 28."
+   "notes": "The score and buttons sit clear of the notch and Dynamic Island.",
+   "seed": "4922,12841,109651,30881,54871"
   },
   {
-   "key": "nebularush",
-   "title": "Nebula Rush",
-   "poster": "nebula-rush.jpg",
-   "version": "v3",
-   "seed": "1013,8932,105742,26972,50962",
+   "key": "skydunes",
+   "title": "Sky Dunes",
+   "poster": "stg/skydunes.jpg",
+   "version": "v5",
    "settings": {
     "timerActive": true,
     "startCountdownSeconds": 15,
@@ -53,11 +167,547 @@
     "accruedScoreSubmittable": false,
     "forfeitSubmitsZero": false,
     "runTelemetry": true,
-    "timerValue": 600,
+    "timerValue": 480,
+    "pauseBudgetSeconds": 660
+   },
+   "date": "2026-12-28",
+   "notes": "Fits every phone and iPad, pause screen, fixed pop-up text.",
+   "seed": "2715,10634,107444"
+  },
+  {
+   "key": "thronerock",
+   "title": "Throne Rock",
+   "poster": "stg/thronerock.jpg",
+   "version": "v6",
+   "settings": {
+    "timerActive": true,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3,
+    "accruedScoreSubmittable": false,
+    "forfeitSubmitsZero": false,
+    "runTelemetry": true,
+    "timerValue": 80,
+    "pauseBudgetSeconds": 900
+   },
+   "date": "2026-12-28",
+   "notes": "Fits every phone and iPad.",
+   "seed": "6069,13988,110798,1305778,15491932"
+  },
+  {
+   "key": "solitairewins",
+   "title": "Solitaire",
+   "poster": "stg/solitairewins.jpg",
+   "version": "v3",
+   "settings": {
+    "timerActive": true,
+    "timerValue": 300,
+    "pauseBudgetSeconds": 900
+   },
+   "date": "2026-12-28",
+   "notes": "Solitaire Smash rules and touch, with the squirrel and the new cards.",
+   "launch": [
+    28,
+    3,
+    49,
+    31,
+    39,
+    26,
+    33,
+    27,
+    16,
+    5,
+    8,
+    21,
+    20,
+    29,
+    34,
+    6,
+    50,
+    15,
+    18,
+    10,
+    45,
+    25,
+    30,
+    47,
+    12,
+    35,
+    51,
+    4,
+    0,
+    48,
+    17,
+    38,
+    40,
+    41,
+    1,
+    44,
+    42,
+    14,
+    24,
+    9,
+    46,
+    19,
+    32,
+    43,
+    2,
+    22,
+    13,
+    7,
+    11,
+    37,
+    23,
+    36
+   ]
+  },
+  {
+   "key": "spidersolitaire",
+   "title": "Spider Throne",
+   "poster": "stg/spidersolitaire.jpg",
+   "version": "v6",
+   "settings": {
+    "timerActive": true,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3,
+    "accruedScoreSubmittable": false,
+    "forfeitSubmitsZero": false,
+    "runTelemetry": true,
+    "matchDurationSeconds": 0,
     "pauseBudgetSeconds": 840
    },
-   "date": "2026-12-15",
-   "notes": "Guy's PR #8 (rules 6): no clock, 9 waves per stage, endless Alien Invasion after boss 3. Host timer 600."
+   "date": "2026-12-28",
+   "notes": "New card faces, fits every phone and iPad.",
+   "seed": "3,669,700670,900670"
+  },
+  {
+   "key": "tripeaks",
+   "title": "TriPeaks Throne",
+   "poster": "stg/tripeaks.jpg",
+   "version": "v7",
+   "settings": {
+    "timerActive": true,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3,
+    "accruedScoreSubmittable": false,
+    "forfeitSubmitsZero": false,
+    "runTelemetry": true,
+    "matchDurationSeconds": 0,
+    "pauseBudgetSeconds": 840
+   },
+   "date": "2026-12-28",
+   "notes": "New card faces, fits every phone and iPad.",
+   "seed": "3,1099,701100,901100"
+  },
+  {
+   "key": "twentyone",
+   "title": "21 Throne",
+   "poster": "stg/twentyone.jpg",
+   "version": "v7",
+   "settings": {
+    "timerActive": true,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3,
+    "accruedScoreSubmittable": false,
+    "forfeitSubmitsZero": false,
+    "runTelemetry": true,
+    "matchDurationSeconds": 0,
+    "pauseBudgetSeconds": 840
+   },
+   "date": "2026-12-28",
+   "notes": "New card faces, fits every phone and iPad.",
+   "seed": "3,1002,701003,901003"
+  },
+  {
+   "key": "bingobillions",
+   "title": "Bingo",
+   "poster": "stg/bingobillions.jpg",
+   "version": "v4",
+   "settings": {
+    "timerActive": true,
+    "timerValue": 90,
+    "pauseBudgetSeconds": 900,
+    "startCountdownSeconds": 15,
+    "accruedScoreSubmittable": false,
+    "forfeitSubmitsZero": false,
+    "GameDuration": 90,
+    "LastCallSeconds": 10,
+    "BallsConfiguration": {
+     "Interval": 2.75,
+     "VisibleBallsAmount": 5
+    },
+    "BoostersConfiguration": {
+     "BoosterMaxPoints": 350,
+     "BoosterMinPoints": 70,
+     "PointsToReachBooster": 700
+    },
+    "ScoreConfiguration": {
+     "TapBallInTimeMax": 200,
+     "TapBallInTimeMin": 100,
+     "DaubBallPenalty": -50,
+     "TapBingo": 1000,
+     "DaubBingoPenalty": -100,
+     "BingoComboNewLogic": 50,
+     "FullHouse": 10000
+    },
+    "IsAutoBingo": false,
+    "ftuePercentileMinScore": 100
+   },
+   "date": "2026-12-29",
+   "notes": "Pause now works in a new player's first round.",
+   "launch": {
+    "Mode": 0,
+    "Board": [
+     13,
+     14,
+     12,
+     2,
+     15,
+     25,
+     21,
+     17,
+     19,
+     20,
+     37,
+     35,
+     32,
+     41,
+     34,
+     56,
+     50,
+     52,
+     49,
+     55,
+     69,
+     67,
+     73,
+     62,
+     65
+    ],
+    "BallsGenerated": [
+     {
+      "BallGeneratedIndex": 73,
+      "WhenInSeconds": 0
+     },
+     {
+      "BallGeneratedIndex": 21,
+      "WhenInSeconds": 3
+     },
+     {
+      "BallGeneratedIndex": 33,
+      "WhenInSeconds": 6
+     },
+     {
+      "BallGeneratedIndex": 34,
+      "WhenInSeconds": 9
+     },
+     {
+      "BallGeneratedIndex": 23,
+      "WhenInSeconds": 12
+     },
+     {
+      "BallGeneratedIndex": 37,
+      "WhenInSeconds": 15
+     },
+     {
+      "BallGeneratedIndex": 68,
+      "WhenInSeconds": 18
+     },
+     {
+      "BallGeneratedIndex": 51,
+      "WhenInSeconds": 21
+     },
+     {
+      "BallGeneratedIndex": 59,
+      "WhenInSeconds": 24
+     },
+     {
+      "BallGeneratedIndex": 46,
+      "WhenInSeconds": 27
+     },
+     {
+      "BallGeneratedIndex": 56,
+      "WhenInSeconds": 30
+     },
+     {
+      "BallGeneratedIndex": 69,
+      "WhenInSeconds": 33
+     },
+     {
+      "BallGeneratedIndex": 25,
+      "WhenInSeconds": 36
+     },
+     {
+      "BallGeneratedIndex": 75,
+      "WhenInSeconds": 39
+     },
+     {
+      "BallGeneratedIndex": 12,
+      "WhenInSeconds": 42
+     },
+     {
+      "BallGeneratedIndex": 50,
+      "WhenInSeconds": 45
+     },
+     {
+      "BallGeneratedIndex": 71,
+      "WhenInSeconds": 48
+     },
+     {
+      "BallGeneratedIndex": 19,
+      "WhenInSeconds": 51
+     },
+     {
+      "BallGeneratedIndex": 14,
+      "WhenInSeconds": 54
+     },
+     {
+      "BallGeneratedIndex": 17,
+      "WhenInSeconds": 57
+     },
+     {
+      "BallGeneratedIndex": 49,
+      "WhenInSeconds": 60
+     },
+     {
+      "BallGeneratedIndex": 55,
+      "WhenInSeconds": 63
+     },
+     {
+      "BallGeneratedIndex": 7,
+      "WhenInSeconds": 66
+     },
+     {
+      "BallGeneratedIndex": 13,
+      "WhenInSeconds": 69
+     },
+     {
+      "BallGeneratedIndex": 2,
+      "WhenInSeconds": 72
+     },
+     {
+      "BallGeneratedIndex": 15,
+      "WhenInSeconds": 75
+     },
+     {
+      "BallGeneratedIndex": 41,
+      "WhenInSeconds": 78
+     },
+     {
+      "BallGeneratedIndex": 67,
+      "WhenInSeconds": 81
+     },
+     {
+      "BallGeneratedIndex": 64,
+      "WhenInSeconds": 84
+     },
+     {
+      "BallGeneratedIndex": 74,
+      "WhenInSeconds": 87
+     },
+     {
+      "BallGeneratedIndex": 62,
+      "WhenInSeconds": 90
+     },
+     {
+      "BallGeneratedIndex": 65,
+      "WhenInSeconds": 93
+     },
+     {
+      "BallGeneratedIndex": 20,
+      "WhenInSeconds": 96
+     },
+     {
+      "BallGeneratedIndex": 35,
+      "WhenInSeconds": 99
+     },
+     {
+      "BallGeneratedIndex": 52,
+      "WhenInSeconds": 102
+     },
+     {
+      "BallGeneratedIndex": 4,
+      "WhenInSeconds": 105
+     },
+     {
+      "BallGeneratedIndex": 47,
+      "WhenInSeconds": 108
+     },
+     {
+      "BallGeneratedIndex": 18,
+      "WhenInSeconds": 111
+     },
+     {
+      "BallGeneratedIndex": 5,
+      "WhenInSeconds": 114
+     },
+     {
+      "BallGeneratedIndex": 28,
+      "WhenInSeconds": 117
+     },
+     {
+      "BallGeneratedIndex": 27,
+      "WhenInSeconds": 120
+     },
+     {
+      "BallGeneratedIndex": 40,
+      "WhenInSeconds": 123
+     },
+     {
+      "BallGeneratedIndex": 39,
+      "WhenInSeconds": 126
+     },
+     {
+      "BallGeneratedIndex": 72,
+      "WhenInSeconds": 129
+     },
+     {
+      "BallGeneratedIndex": 6,
+      "WhenInSeconds": 132
+     }
+    ],
+    "BoostersGenerated": [
+     {
+      "Booster": {
+       "Id": "b0",
+       "BoosterType": 1,
+       "Duration": 0
+      }
+     },
+     {
+      "Booster": {
+       "Id": "b1",
+       "BoosterType": 2,
+       "Duration": 10
+      }
+     },
+     {
+      "Booster": {
+       "Id": "b2",
+       "BoosterType": 3,
+       "Duration": 0,
+       "Seed": "1002"
+      }
+     },
+     {
+      "Booster": {
+       "Id": "b3",
+       "BoosterType": 1,
+       "Duration": 0
+      }
+     },
+     {
+      "Booster": {
+       "Id": "b4",
+       "BoosterType": 2,
+       "Duration": 10
+      }
+     },
+     {
+      "Booster": {
+       "Id": "b5",
+       "BoosterType": 3,
+       "Duration": 0,
+       "Seed": "1005"
+      }
+     },
+     {
+      "Booster": {
+       "Id": "b6",
+       "BoosterType": 1,
+       "Duration": 0
+      }
+     },
+     {
+      "Booster": {
+       "Id": "b7",
+       "BoosterType": 2,
+       "Duration": 10
+      }
+     },
+     {
+      "Booster": {
+       "Id": "b8",
+       "BoosterType": 3,
+       "Duration": 0,
+       "Seed": "1008"
+      }
+     },
+     {
+      "Booster": {
+       "Id": "b9",
+       "BoosterType": 1,
+       "Duration": 0
+      }
+     }
+    ],
+    "Seed": [
+     "12345"
+    ],
+    "Version": 1
+   }
+  },
+  {
+   "key": "bingoonspeeds",
+   "title": "Bingo Flash",
+   "poster": "stg/bingoonspeeds.jpg",
+   "version": "v4",
+   "settings": {
+    "timerActive": true,
+    "timerValue": 90,
+    "matchDurationSeconds": 90,
+    "pauseBudgetSeconds": 900,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3
+   },
+   "date": "2026-12-29",
+   "notes": "Pause now works in a new player's first round.",
+   "launch": {
+    "Seed": [
+     "0",
+     "1",
+     "700002",
+     "900002"
+    ],
+    "Version": 1
+   }
+  },
+  {
+   "key": "coveputt",
+   "title": "Cove Putt",
+   "poster": "stg/coveputt.jpg",
+   "version": "v2",
+   "settings": {
+    "timerActive": true,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3,
+    "accruedScoreSubmittable": false,
+    "forfeitSubmitsZero": false,
+    "runTelemetry": true,
+    "matchDurationSeconds": 0,
+    "pauseBudgetSeconds": 840
+   },
+   "date": "2026-12-28",
+   "notes": "29 mini golf courses. Fits every phone and iPad.",
+   "seed": "3047,13611,108363,29799,55141"
+  },
+  {
+   "key": "chickenRunHell",
+   "title": "Crazy Cross Hell Fire",
+   "poster": "stg/chickenRunHell.jpg",
+   "version": "v3",
+   "settings": {
+    "timerActive": true,
+    "startCountdownSeconds": 15,
+    "resumeCountdownSeconds": 3,
+    "accruedScoreSubmittable": false,
+    "forfeitSubmitsZero": false,
+    "runTelemetry": true,
+    "timerValue": 300,
+    "pauseBudgetSeconds": 900
+   },
+   "date": "2026-12-28",
+   "notes": "Score and clock clear of the notch, readable text on red buttons.",
+   "seed": "1137,1263,1688,6926,4667"
   },
   {
    "key": "chickenRun",
@@ -77,140 +727,6 @@
    },
    "date": "2026-12-15",
    "notes": "Guy's playtest cut (PRs #4+#5, rules v7): no cash-out, Mode B clock and Crazy Time, eggs, hawk. Exit pays the score."
-  },
-  {
-   "key": "pixelpicnic",
-   "title": "Pixel Picnic",
-   "poster": "pixel-picnic.jpg",
-   "version": "v3",
-   "seed": "4,4,1,1,1",
-   "settings": {
-    "timerActive": true,
-    "startCountdownSeconds": 15,
-    "resumeCountdownSeconds": 3,
-    "accruedScoreSubmittable": false,
-    "forfeitSubmitsZero": false,
-    "runTelemetry": true,
-    "timerValue": 450,
-    "pauseBudgetSeconds": 690
-   },
-   "date": "2026-12-14",
-   "notes": "16 boards (6 new from Dor's PR #6), rules 8. Opens on Triple Scoop; ?seed= picks a board."
-  },
-  {
-   "key": "powderdash",
-   "title": "Powder Dash",
-   "poster": "powder-dash.jpg",
-   "version": "v3",
-   "seed": "3052,10971,107781",
-   "settings": {
-    "timerActive": true,
-    "startCountdownSeconds": 15,
-    "resumeCountdownSeconds": 3,
-    "accruedScoreSubmittable": false,
-    "forfeitSubmitsZero": false,
-    "runTelemetry": true,
-    "matchDurationSeconds": 0,
-    "pauseBudgetSeconds": 840
-   },
-   "date": "2026-12-14",
-   "notes": "Every seed starts at 15 m/s (rules 19). Same seeds; new SolvedScore."
-  },
-  {
-   "key": "ironpack",
-   "title": "Iron Pack",
-   "poster": "iron-pack.jpg",
-   "version": "v4",
-   "seed": "4922,12841,109651,30881,54871",
-   "settings": {
-    "timerActive": true,
-    "startCountdownSeconds": 15,
-    "resumeCountdownSeconds": 3,
-    "accruedScoreSubmittable": false,
-    "forfeitSubmitsZero": false,
-    "runTelemetry": true,
-    "timerValue": 190,
-    "matchDurationSeconds": 190,
-    "pauseBudgetSeconds": 900
-   },
-   "date": "2026-12-14",
-   "notes": "Rules 4: fixes the tunnel-spoke and abyss-spoke tracks; one round, 3:00."
-  },
-  {
-   "key": "skydunes",
-   "title": "Sky Dunes",
-   "poster": "sky-dunes.jpg",
-   "version": "v3",
-   "seed": "2715,10634,107444",
-   "settings": {
-    "timerActive": true,
-    "startCountdownSeconds": 15,
-    "resumeCountdownSeconds": 3,
-    "accruedScoreSubmittable": false,
-    "forfeitSubmitsZero": false,
-    "runTelemetry": true,
-    "timerValue": 480,
-    "pauseBudgetSeconds": 660
-   },
-   "date": "2026-12-14",
-   "notes": "Styled results card 2.2-2.5 s after NIGHTFALL (score count-up, NEW BEST, stats); ASTC art, 19.8 MB."
-  },
-  {
-   "key": "floppydunk",
-   "title": "Sky Swish",
-   "poster": "sky-swish.jpg",
-   "version": "v6",
-   "seed": "2728,10647",
-   "settings": {
-    "timerActive": true,
-    "timerValue": 720,
-    "pauseBudgetSeconds": 420,
-    "startCountdownSeconds": 15,
-    "resumeCountdownSeconds": 3,
-    "accruedScoreSubmittable": false,
-    "forfeitSubmitsZero": false,
-    "runTelemetry": true
-   },
-   "date": "2026-12-17",
-   "notes": "v5: street music (block-party funk loop). fd11: you start with one ball and no shield, and earn them over time (two balls and one shield at most), less often as the run goes on. A clean streak pays 2, then 4 from the 3rd in a row, 6 from the 10th, 8 from the 20th, 10 from the 40th. Same build and settings as on staging."
-  },
-  {
-   "key": "thronerock",
-   "title": "Throne Rock",
-   "poster": "throne-rock.jpg",
-   "version": "v2",
-   "seed": "6069,13988,110798,1305778,15491932",
-   "settings": {
-    "timerActive": true,
-    "startCountdownSeconds": 15,
-    "resumeCountdownSeconds": 3,
-    "accruedScoreSubmittable": false,
-    "forfeitSubmitsZero": false,
-    "runTelemetry": true,
-    "timerValue": 80,
-    "pauseBudgetSeconds": 900
-   },
-   "date": "2026-12-14",
-   "notes": "Song intro over the real stage (countdown ring, 3-2-1 lights the lanes, notes start at GO); ENCORE / SONG COMPLETE banner and results card; no black bands."
-  },
-  {
-   "key": "knifestorm",
-   "title": "Knife Storm",
-   "poster": "spin-strike.jpg",
-   "version": "v2",
-   "seed": "11386,692221,512976,410369,369620",
-   "settings": {
-    "timerActive": true,
-    "startCountdownSeconds": 15,
-    "resumeCountdownSeconds": 3,
-    "accruedScoreSubmittable": false,
-    "forfeitSubmitsZero": false,
-    "runTelemetry": true,
-    "matchDurationSeconds": 0,
-    "pauseBudgetSeconds": 840
-   },
-   "date": "2026-12-14",
-   "notes": "New start screen on the real first wheel (TAP TO THROW, 3-2-1-GO) and a wooden results card with BEST and stats."
   }
  ]
 }
