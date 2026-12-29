@@ -139,7 +139,7 @@
    "key": "ironpack",
    "title": "Iron Pack",
    "poster": "stg/ironpack.jpg",
-   "version": "v7",
+   "version": "v8",
    "settings": {
     "timerActive": true,
     "startCountdownSeconds": 15,
@@ -151,8 +151,8 @@
     "matchDurationSeconds": 190,
     "pauseBudgetSeconds": 900
    },
-   "date": "2026-12-28",
-   "notes": "The score and buttons sit clear of the notch and Dynamic Island.",
+   "date": "2026-12-29",
+   "notes": "One Continue after a pause. The score and buttons sit clear of the notch and Dynamic Island.",
    "seed": "4922,12841,109651,30881,54871"
   },
   {
