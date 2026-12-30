@@ -1,16 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no, viewport-fit=cover">
-<title>FreeCell</title>
+<title>FreeCell Smash</title>
 <style>html,body{margin:0;height:100%;background:#160c04;overflow:hidden;touch-action:none}
 #unity-canvas{display:block;margin:0 auto;height:100vh;height:100dvh;width:min(100vw,calc(100dvh * 0.5625));background:#24140a;outline:none}</style>
 </head><body>
-<script>/* Smash opens first; ?skin=casual opens the Throne look */(function(){var u=new URL(location.href);if(!u.searchParams.get('skin')){u.searchParams.set('skin','smash');history.replaceState(null,'',u);}})();</script>
 <canvas id="unity-canvas" tabindex="-1"></canvas>
-<script src="Build/StandaloneWeb.loader.js?v=99f4cfd"></script>
+<script src="Build/StandaloneWeb.loader.js?v=dcf3ac1"></script>
 <script>
 createUnityInstance(document.querySelector('#unity-canvas'), {
-  dataUrl: 'Build/StandaloneWeb.data.unityweb?v=99f4cfd', frameworkUrl: 'Build/StandaloneWeb.framework.js.unityweb?v=99f4cfd', codeUrl: 'Build/StandaloneWeb.wasm.unityweb?v=99f4cfd',
-  streamingAssetsUrl: 'StreamingAssets', companyName: 'PlayPerfect', productName: 'FreeCell Throne Casual', productVersion: '1.0'
+  dataUrl: 'Build/StandaloneWeb.data.unityweb?v=dcf3ac1', frameworkUrl: 'Build/StandaloneWeb.framework.js.unityweb?v=dcf3ac1', codeUrl: 'Build/StandaloneWeb.wasm.unityweb?v=dcf3ac1',
+  streamingAssetsUrl: 'StreamingAssets', companyName: 'PlayPerfect', productName: 'FreeCell Smash', productVersion: '1.0'
 }).catch(function (m) { console.error(m); });
 </script></body></html>
