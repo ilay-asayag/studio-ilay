@@ -197,14 +197,14 @@
    "key": "solitairewins",
    "title": "Solitaire",
    "poster": "stg/solitairewins.jpg",
-   "version": "v3",
+   "version": "v4",
    "settings": {
     "timerActive": true,
     "timerValue": 300,
     "pauseBudgetSeconds": 900
    },
-   "date": "2026-12-28",
-   "notes": "Solitaire Smash rules and touch, with the squirrel and the new cards.",
+   "date": "2026-12-30",
+   "notes": "Solitaire Smash rules and touch. New opening: three rules with moving pictures over the table.",
    "launch": [
     28,
     3,

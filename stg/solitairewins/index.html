@@ -38,7 +38,7 @@
             document.head.appendChild(s);
         })();
     </script>
-<style id="pp-sides">html,body{background:#000 url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCACAAGADASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAECAwb/xAAVEAEBAAAAAAAAAAAAAAAAAAAAEf/EABgBAQEBAQEAAAAAAAAAAAAAAAABAwIF/8QAFREBAQAAAAAAAAAAAAAAAAAAABH/2gAMAwEAAhEDEQA/APEiUrZ4SiUoKrKiKqFUaGaCNDIDAgFUQBqiKCgKlUqCJVpUArAUqugKCKqAKqKIACAAOYlKO1EpUGis1apGqrFWiRqlSlEi0qUoRxpUpUaxatZpQjVWsVaJGqtYq0I1Ss0okapWaUI5UrNKNY1Ss0oRqrWKtEjdKxVoRulYpRI3SsUoRzpWKUaxulYq0I1Ss0oRulYq0SNUrNKEapWaUI50qUqO1pUpQapWaA1SoA1SsgNUrID/2Q==) center/100% 100% no-repeat!important}</style>
+<style id="pp-sides">html,body{background:#000 url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCACAAGADASIAAhEBAxEB/8QAGAABAQEBAQAAAAAAAAAAAAAAAAECAwb/xAAVEAEBAAAAAAAAAAAAAAAAAAAAEf/EABgBAQEBAQEAAAAAAAAAAAAAAAABAgMF/8QAFREBAQAAAAAAAAAAAAAAAAAAABH/2gAMAwEAAhEDEQA/APEiUrs8JRKUFVlRFVCqNDNBGhkBgQCqIA1RFBQFSqVBEq0qAVgKVWgKCKqAKqKIACAAOYlKNqJSoNFZq1SNVWKtEjVKlKJFpUpQjjSpSo6xatZpQjVWsVaJGqtYq0I1Ss0okapWaUI50qA6xaVAIpUBI1VrIEapUBItKgEZFEbQUBFAAFEQUCIKBGaVmlRuNUrNKEapWatBatZpQapWaUSNUrNKEf/Z) center/100% 100% no-repeat!important}</style>
 </head>
 <body>
 <div id="unity-container">
@@ -51,13 +51,13 @@
 <!-- Touch input timing: 'defer' re-dispatches touches at the start of the next frame; 'direct' changes nothing. -->
 <script src="TemplateData/pp-input.js"></script>
 <script src="TemplateData/pp-shim.js"></script>
-<script src="Build/v7-hosted.loader.js"></script>
+<script src="Build/v8-hosted.loader.js"></script>
 <script>
     var canvas = document.querySelector("#unity-canvas");
     var config = {
-        dataUrl: "Build/v7-hosted.data.unityweb",
-        frameworkUrl: "Build/v7-hosted.framework.js.unityweb",
-        codeUrl: "Build/v7-hosted.wasm.unityweb",
+        dataUrl: "Build/v8-hosted.data.unityweb",
+        frameworkUrl: "Build/v8-hosted.framework.js.unityweb",
+        codeUrl: "Build/v8-hosted.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "PlayPerfect",
         productName: "Solitaire",
