@@ -78,7 +78,7 @@
         <img class="logo" src="TemplateData/logo.png" alt="Horde Rush">
         <p><b>Drag</b> left and right (or use the <kbd>←</kbd> <kbd>→</kbd> keys). Your squad fires at whatever is straight ahead, so where you stand is what you shoot.</p>
         <p><b>Blue</b> gates help, <b>red</b> gates hurt. A gate stops your bullets while its bar fills; full, it is at its best and your fire flies past. Open the <b>chests</b> for a better gun.</p>
-        <p>Survive the <b>Night Rush</b>, then hold on: the choices turn bad, circles on the road fill before a slam, a bomber or a meteor lands. There is no timer. You play until the squad falls.</p>
+        <p>At night you hold a <b>fort</b>: shoot the horde on the left, or stand right for new fighters. <b>Boxes</b> make every door worth more. Then comes the last road, and one huge <b>horde</b> before home: the more fighters you still have, the deeper you dig and the bigger your multiplier.</p>
         <div id="sideSwitches" class="sw"></div>
         <p class="small">A Play Perfect prototype. Unity WebGL build of the platform game package.</p>
     </div>
@@ -93,15 +93,15 @@
         ["tier", "Difficulty", [["", "Medium"], ["0", "Easy"], ["2", "Hard"]]],
         ["auto", "Player", [["", "I play"], ["good", "Simulated: good"], ["average", "Simulated: average"], ["casual", "Simulated: weak"]]],
         ["seed", "Board", [["", "Random"], ["1052,8971,105781,27011,51001", "Fixed board A"], ["431,77120,9035,664210,18", "Fixed board B"], ["90210,1357,42424,8080,7", "Fixed board C"]]],
-        ["skip", "Start at", [["", "The beginning"], ["1440", "When choices turn bad"], ["1700", "Just before the night"], ["2100", "Dawn and the reward"], ["2640", "90 seconds"]]],
+        ["skip", "Start at", [["", "The beginning"], ["1800", "Just before the fort"], ["2400", "Middle of the night"], ["3030", "Dawn"], ["3660", "The last road"], ["4500", "The last horde"]]],
         ["speed", "Speed", [["", "Normal"], ["0.5", "Half"], ["2", "Double"]]],
         ["mute", "Sound", [["", "On"], ["1", "Off"]]]
     ];
-    var sliders = [["enemies", "Enemy strength", 50, 200, 5, 100, "%"], ["bad", "First pair with two bad gates", 0, 85, 5, 0, " s"], ["meteors", "Meteors", 0, 300, 10, 100, "%"], ["cap", "Harder per gate after 90 s", 0, 60, 5, 20, "%"]];
+    var sliders = [["enemies", "Enemy strength", 50, 200, 5, 100, "%"], ["doors", "Fighters at the fort doors", 0, 400, 10, 100, "%"], ["meteors", "Meteors", 0, 300, 10, 100, "%"], ["last", "Strength of the last horde", 20, 300, 10, 100, "%"]];
     function build(host) {
         host.appendChild(el("h3", {}, "Settings")); var got = {};
         picks.forEach(function (r) { var s = el("select", { "aria-label": r[1] }); r[2].forEach(function (o) { s.appendChild(el("option", { value: o[0] }, o[1])); }); s.value = params.get(r[0]) || ""; got[r[0]] = function () { return s.value; }; var l = el("label", {}, r[1] + " "); l.appendChild(s); host.appendChild(l); });
-        sliders.forEach(function (r) { var now = params.has(r[0]) ? +params.get(r[0]) : r[5], s = el("input", { type: "range", min: r[2], max: r[3], step: r[4], "aria-label": r[1] }), v = el("span", { "class": "v" }); s.value = now; function paint() { v.textContent = r[0] === "bad" && +s.value === 0 ? "by board" : s.value + r[6]; v.className = "v" + (+s.value !== r[5] ? " changed" : ""); } s.oninput = paint; paint(); got[r[0]] = function () { return +s.value === r[5] ? "" : s.value; }; var l = el("label", {}, "<span style='flex:0 0 40%'>" + r[1] + "</span>"); l.appendChild(s); l.appendChild(v); host.appendChild(l); });
+        sliders.forEach(function (r) { var now = params.has(r[0]) ? +params.get(r[0]) : r[5], s = el("input", { type: "range", min: r[2], max: r[3], step: r[4], "aria-label": r[1] }), v = el("span", { "class": "v" }); s.value = now; function paint() { v.textContent = s.value + r[6]; v.className = "v" + (+s.value !== r[5] ? " changed" : ""); } s.oninput = paint; paint(); got[r[0]] = function () { return +s.value === r[5] ? "" : s.value; }; var l = el("label", {}, "<span style='flex:0 0 40%'>" + r[1] + "</span>"); l.appendChild(s); l.appendChild(v); host.appendChild(l); });
         var row = el("div", { "class": "row" }), go = el("button", {}, "Apply & restart"), back = el("button", { "class": "ghost" }, "Reset");
         go.onclick = function () { var q = new URLSearchParams(); for (var k in got) if (got[k]()) q.set(k, got[k]()); if (q.has("auto") || q.has("skip")) q.set("play", "1"); location.href = location.pathname + (q.toString() ? "?" + q : ""); };
         back.onclick = function () { location.href = location.pathname; }; row.appendChild(go); row.appendChild(back); host.appendChild(row);
