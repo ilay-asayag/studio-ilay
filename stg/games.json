@@ -264,7 +264,7 @@
    "key": "spidersolitaire",
    "title": "Spider Throne",
    "poster": "stg/spidersolitaire.jpg",
-   "version": "v6",
+   "version": "v7",
    "settings": {
     "timerActive": true,
     "startCountdownSeconds": 15,
@@ -275,15 +275,15 @@
     "matchDurationSeconds": 0,
     "pauseBudgetSeconds": 840
    },
-   "date": "2026-12-28",
-   "notes": "New card faces, fits every phone and iPad.",
+   "date": "2026-12-30",
+   "notes": "New opening: three rules with moving pictures over the table. One Continue after a pause.",
    "seed": "3,669,700670,900670"
   },
   {
    "key": "tripeaks",
    "title": "TriPeaks Throne",
    "poster": "stg/tripeaks.jpg",
-   "version": "v7",
+   "version": "v9",
    "settings": {
     "timerActive": true,
     "startCountdownSeconds": 15,
@@ -294,15 +294,15 @@
     "matchDurationSeconds": 0,
     "pauseBudgetSeconds": 840
    },
-   "date": "2026-12-28",
-   "notes": "New card faces, fits every phone and iPad.",
+   "date": "2026-12-30",
+   "notes": "New opening: three rules with moving pictures over the table. One Continue after a pause.",
    "seed": "3,1099,701100,901100"
   },
   {
    "key": "twentyone",
    "title": "21 Throne",
    "poster": "stg/twentyone.jpg",
-   "version": "v7",
+   "version": "v9",
    "settings": {
     "timerActive": true,
     "startCountdownSeconds": 15,
@@ -313,8 +313,8 @@
     "matchDurationSeconds": 0,
     "pauseBudgetSeconds": 840
    },
-   "date": "2026-12-28",
-   "notes": "New card faces, fits every phone and iPad.",
+   "date": "2026-12-30",
+   "notes": "New opening: three rules with moving pictures over the table. One Continue after a pause.",
    "seed": "3,1002,701003,901003"
   },
   {
