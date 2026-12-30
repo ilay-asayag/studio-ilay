@@ -694,7 +694,7 @@
    "key": "horderush",
    "title": "Horde Rush",
    "poster": "stg/horderush.jpg",
-   "version": "v4",
+   "version": "v5",
    "settings": {
     "timerActive": true,
     "startCountdownSeconds": 15,
@@ -706,7 +706,7 @@
     "pauseBudgetSeconds": 900
    },
    "date": "2026-12-30",
-   "notes": "Rules 7: a harder night with giants that stay at the wall, fixed red gates, a last horde bonus of its own up to x10, and a truck from home that brings the squad in.",
+   "notes": "Rules 8: every red gate can be shot, gates fill slowly and stop your shots, the fighter count sits on the squad, crowds up to a thousand, and a last horde you shoot from afar.",
    "seed": "2,906075,497445,665669,156323"
   },
   {
