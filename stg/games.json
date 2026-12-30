@@ -694,7 +694,7 @@
    "key": "horderush",
    "title": "Horde Rush",
    "poster": "stg/horderush.jpg",
-   "version": "v2",
+   "version": "v3",
    "settings": {
     "timerActive": true,
     "startCountdownSeconds": 15,
@@ -705,8 +705,8 @@
     "timerValue": 200,
     "pauseBudgetSeconds": 900
    },
-   "date": "2026-12-29",
-   "notes": "Rules 3: guns, chests and meteors, up to hundreds of fighters, steel gates with painted numbers. Zombies attack as a herd, not in one line.",
+   "date": "2026-12-30",
+   "notes": "Rules 6: a night in the fort with doors on the right, and a last charge home through a huge horde with a multiplier up to x20.",
    "seed": "2,906075,497445,665669,156323"
   },
   {
