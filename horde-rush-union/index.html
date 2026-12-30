@@ -77,8 +77,9 @@
     <div id="side">
         <img class="logo" src="TemplateData/logo.png" alt="Horde Rush">
         <p><b>Drag</b> left and right (or use the <kbd>←</kbd> <kbd>→</kbd> keys). Your squad fires at whatever is straight ahead, so where you stand is what you shoot.</p>
-        <p><b>Blue</b> gates help, <b>red</b> gates hurt. A gate stops your bullets while its bar fills; full, it is at its best and your fire flies past. Open the <b>chests</b> for a better gun.</p>
-        <p>At night you hold a <b>fort</b>: shoot the horde on the left, or stand right for new fighters. <b>Boxes</b> make every door worth more. Then comes the last road, and one huge <b>horde</b> before home: the more fighters you still have, the deeper you dig and the bigger your multiplier.</p>
+        <p><b>Blue</b> gates help, <b>red</b> gates hurt. A gate with a <b>bar</b> grows while you shoot it. A red one without a bar never changes, so stay away from it. Open the <b>chests</b> for a better gun.</p>
+        <p>At night you hold a <b>fort</b>. On the right you save new fighters, on the left the horde and its giants break the wall, and you cannot do both. <b>Boxes</b> make every door worth more. If the last fighter falls, a <b>flare</b> brings help from home.</p>
+        <p>Then comes the last road, and one huge <b>horde</b> before home. Every row you dig adds to a bonus of its own, and every sign you pass multiplies that bonus. When you cannot go on, your people come and drive you home.</p>
         <div id="sideSwitches" class="sw"></div>
         <p class="small">A Play Perfect prototype. Unity WebGL build of the platform game package.</p>
     </div>
@@ -111,7 +112,7 @@
     }
     function show(host, r) {
         host.innerHTML = ""; var t = el("table");
-        [["Lasted", r.seconds + " s"], ["Ended by", r.endedBy], ["Biggest squad", r.biggestSquad + " at " + r.biggestSquadAt + " s"], ["Fighters added", r.soldiersAdded], ["Fighters lost", r.soldiersLost], ["Highest gun", "step " + r.highestGun + " of 7"], ["Chests opened", r.chests], ["Score", r.score.total], ["from survival", r.score.survival], ["from enemies", r.score.enemies], ["from chests", r.score.chests], ["Kills", r.kills.total], ["by kind", Object.keys(r.kills).filter(function (k) { return k !== "total" && r.kills[k]; }).map(function (k) { return k + " " + r.kills[k]; }).join(", ")], ["Gates passed", r.gates.length]]
+        [["Lasted", r.seconds + " s"], ["Ended by", r.endedBy], ["Biggest squad", r.biggestSquad + " at " + r.biggestSquadAt + " s"], ["Fighters added", r.soldiersAdded], ["Fighters lost", r.soldiersLost], ["Highest gun", "step " + r.highestGun + " of 7"], ["Chests opened", r.chests], ["Score", r.score.total], ["from survival", r.score.survival], ["from enemies", r.score.enemies], ["from chests", r.score.chests], ["from the last horde", r.score.lastHordeBase + " x" + Math.max(1, r.multiplier) + " = " + r.score.lastHorde], ["Flares used", r.flaresUsed], ["Kills", r.kills.total], ["by kind", Object.keys(r.kills).filter(function (k) { return k !== "total" && r.kills[k]; }).map(function (k) { return k + " " + r.kills[k]; }).join(", ")], ["Gates passed", r.gates.length]]
             .forEach(function (x) { var tr = el("tr"); tr.appendChild(el("td", {}, x[0])); tr.appendChild(el("td", {}, String(x[1]))); t.appendChild(tr); }); host.appendChild(t);
         var c = el("table"); c.appendChild(el("tr", {}, "<th>s</th><th>what</th><th>change</th><th>squad</th><th>gun</th>"));
         r.changes.forEach(function (x) { c.appendChild(el("tr", {}, "<td>" + x.at + "</td><td>" + x.cause + "</td><td class='" + (x.soldiers < 0 || x.gunChange < 0 ? "bad" : "good") + "'>" + (x.gunChange ? "gun " + (x.gunChange > 0 ? "+" : "") + x.gunChange : (x.soldiers > 0 ? "+" : "") + x.soldiers) + "</td><td>" + x.squad + "</td><td>" + x.gun + "</td>")); });
