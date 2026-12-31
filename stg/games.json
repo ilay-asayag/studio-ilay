@@ -197,14 +197,14 @@
    "key": "solitairewins",
    "title": "Solitaire",
    "poster": "stg/solitairewins.jpg",
-   "version": "v4",
+   "version": "v5",
    "settings": {
     "timerActive": true,
     "timerValue": 300,
     "pauseBudgetSeconds": 900
    },
-   "date": "2026-12-30",
-   "notes": "Solitaire Smash rules and touch. New opening: three rules with moving pictures over the table.",
+   "date": "2026-12-31",
+   "notes": "Solitaire Smash rules and touch. New opening: three rules with moving pictures over the table. The opening comes in once, with no jump.",
    "launch": [
     28,
     3,
@@ -264,7 +264,7 @@
    "key": "spidersolitaire",
    "title": "Spider Throne",
    "poster": "stg/spidersolitaire.jpg",
-   "version": "v7",
+   "version": "v8",
    "settings": {
     "timerActive": true,
     "startCountdownSeconds": 15,
@@ -275,15 +275,15 @@
     "matchDurationSeconds": 0,
     "pauseBudgetSeconds": 840
    },
-   "date": "2026-12-30",
-   "notes": "New opening: three rules with moving pictures over the table. One Continue after a pause.",
+   "date": "2026-12-31",
+   "notes": "New opening: three rules with moving pictures over the table. One Continue after a pause. The opening comes in once, with no jump.",
    "seed": "3,669,700670,900670"
   },
   {
    "key": "tripeaks",
    "title": "TriPeaks Throne",
    "poster": "stg/tripeaks.jpg",
-   "version": "v9",
+   "version": "v10",
    "settings": {
     "timerActive": true,
     "startCountdownSeconds": 15,
@@ -294,15 +294,15 @@
     "matchDurationSeconds": 0,
     "pauseBudgetSeconds": 840
    },
-   "date": "2026-12-30",
-   "notes": "New opening: three rules with moving pictures over the table. One Continue after a pause.",
+   "date": "2026-12-31",
+   "notes": "New opening: three rules with moving pictures over the table. One Continue after a pause. The opening comes in once, with no jump.",
    "seed": "3,1099,701100,901100"
   },
   {
    "key": "twentyone",
    "title": "21 Throne",
    "poster": "stg/twentyone.jpg",
-   "version": "v9",
+   "version": "v10",
    "settings": {
     "timerActive": true,
     "startCountdownSeconds": 15,
@@ -313,8 +313,8 @@
     "matchDurationSeconds": 0,
     "pauseBudgetSeconds": 840
    },
-   "date": "2026-12-30",
-   "notes": "New opening: three rules with moving pictures over the table. One Continue after a pause.",
+   "date": "2026-12-31",
+   "notes": "New opening: three rules with moving pictures over the table. One Continue after a pause. The opening comes in once, with no jump.",
    "seed": "3,1002,701003,901003"
   },
   {
