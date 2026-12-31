@@ -694,7 +694,7 @@
    "key": "horderush",
    "title": "Horde Rush",
    "poster": "stg/horderush.jpg",
-   "version": "v5",
+   "version": "v6",
    "settings": {
     "timerActive": true,
     "startCountdownSeconds": 15,
@@ -705,8 +705,8 @@
     "timerValue": 200,
     "pauseBudgetSeconds": 900
    },
-   "date": "2026-12-30",
-   "notes": "Rules 8: every red gate can be shot, gates fill slowly and stop your shots, the fighter count sits on the squad, crowds up to a thousand, and a last horde you shoot from afar.",
+   "date": "2026-12-31",
+   "notes": "Rules 8: every red gate can be shot, gates fill slowly and stop your shots, the fighter count sits on the squad, crowds up to a thousand, and a last horde you shoot from afar. Fallen zombies stay down and the bonus number pops.",
    "seed": "2,906075,497445,665669,156323"
   },
   {
