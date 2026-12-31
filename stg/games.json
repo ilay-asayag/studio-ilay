@@ -23,7 +23,7 @@
    "key": "fruitblade",
    "title": "Sashimi Master",
    "poster": "stg/fruitblade.jpg",
-   "version": "v11",
+   "version": "v13",
    "settings": {
     "timerActive": true,
     "startCountdownSeconds": 15,
@@ -35,7 +35,7 @@
     "pauseBudgetSeconds": 900,
     "matchDurationSeconds": 100
    },
-   "date": "2026-12-29",
+   "date": "2026-12-31",
    "notes": "Rules 35: the seed picks easy, medium or hard (bombs and hang time). Medium plays exactly as before. Try ?seed=1,765008,281518,148118,51208 for easy and 3,... for hard.",
    "seed": "2,765008,281518,148118,51208"
   },
